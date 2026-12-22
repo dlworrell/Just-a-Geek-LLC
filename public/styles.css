@@ -34,7 +34,7 @@ svg{display:block;overflow:visible}
 .print{display:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip{position:absolute;left:8px;top:-90px;z-index:9;padding:12px 18px;background:var(--navy);color:var(--paper)}
-.skip:focus{top:8px}
+.skip:focus{top:8px;outline-color:var(--navy)}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
 main:focus,.contact:focus{outline:0}
 
