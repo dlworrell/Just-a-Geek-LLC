@@ -4,6 +4,11 @@
 Options -Indexes
 AddType text/vtt .vtt
 
+# The hidden answer that activity.php keeps is for the server only.
+<Files ".activity-cache.json">
+Require all denied
+</Files>
+
 # Refuse the crawlers that robots.txt turns away, plus common bulk copiers.
 # robots.txt itself stays readable so they can see the rules.
 # Google-Extended and Applebot-Extended are missing on purpose: they are only
@@ -19,5 +24,5 @@ RewriteRule !^robots\.txt$ - [F]
 <IfModule mod_headers.c>
 Header set X-Content-Type-Options "nosniff"
 Header set Referrer-Policy "strict-origin-when-cross-origin"
-Header set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+Header set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 </IfModule>

@@ -8,12 +8,23 @@
 {
   const byId = (id) => document.getElementById(id);
 
+  /* ---------- Feature picker: the strip of drawings chooses the big one ---------- */
+  const picks = [...document.querySelectorAll("#thumbs button")];
+  const show = (id) => picks.forEach((pick) => {
+    const on = pick.dataset.stage === id;
+    pick.setAttribute("aria-pressed", on);
+    byId(pick.dataset.stage).hidden = !on;
+  });
+  picks.forEach((pick) => pick.addEventListener("click", () => show(pick.dataset.stage)));
+  byId("thumbs").hidden = false;
+  show("crystal");
+
   /* ---------- Crystal: every atom keeps to its own straight track ----------
      The three axes of the cage move a third of a cycle apart. Mirroring the
      pattern reverses the order in which they follow each other. */
   const ANGLES = [90, 30, -30, -90, 210, 150];
   const AXIS = [0, 1, 2, 0, 1, 2]; // opposite atoms share an axis
-  const atoms = [...document.querySelectorAll(".atom")];
+  const atoms = [...document.querySelectorAll("#crystal .atom")];
   const patternName = () => (hand > 0 ? "Q plus" : "Q minus");
   let hand = 1;
   let running = false;

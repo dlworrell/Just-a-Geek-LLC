@@ -99,7 +99,7 @@ function drawLetter(svg, ch, cells, x, y, i) {
 
 function layOut() {
   const width = $("glyphs").clientWidth;
-  rowLength = Math.max(3, Math.min(12, Math.floor(width / (width < 600 ? 84 : 96))));
+  rowLength = Math.max(3, Math.min(12, Math.floor(width / (width < 600 ? 84 : 78))));
   const braille = toBraille(words);
   const rows = Math.ceil(words.length / rowLength);
   const wide = (rows > 1 ? rowLength : words.length) * STEP;

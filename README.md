@@ -10,12 +10,12 @@ Website code base
 
 ## The page
 
-`public/` is the whole site: static HTML, CSS and JavaScript with no build step
-and no outside requests. To preview it, run `python3 -m http.server -d public`
+`public/` is the whole site: static HTML, CSS and JavaScript with no build step.
+The browser makes no outside requests. To preview it, run `python3 -m http.server -d public`
 and open <http://localhost:8000>. To publish it, copy the contents of `public/`
 into the web root (`public_html` on cPanel).
 
-The Fraunces and Atkinson Hyperlegible fonts in `public/fonts/` are under the
+The Archivo and Atkinson Hyperlegible fonts in `public/fonts/` are under the
 [SIL Open Font License 1.1](LICENSES/OFL-1.1.txt).
 
 Accessibility rules to keep:
@@ -25,6 +25,7 @@ Accessibility rules to keep:
 - The drawing animates once on load, and not at all under the reduced-motion setting.
 - Text is set for dyslexic readers: Atkinson Hyperlegible Next, left-aligned, 1.6
   spacing, about 65 characters a line, bold for emphasis, no italics or all capitals.
+  Headings are Archivo at its widest and heaviest, like a road sign.
   The same rules hold in print, at 12 points. Equations keep standard notation.
 - Pictures have text descriptions, and the page reads without JavaScript.
 
@@ -46,3 +47,11 @@ Changes move `dev-daily` → `fitment` → `main`, and a release is published on
 - `public/phonons/` holds the 3D walkthrough, the animation with its captions, and the paper. The paper's title page leaves out the mailing address on purpose. Check any new copy for it before adding it here.
 - `public/projects.js` runs the three demonstrations. The kernel is `k_smoke` from [llm.asm](https://github.com/dlworrell/llm.asm). The fan status lines follow the draft controller in [fanpico](https://github.com/dlworrell/fanpico/tree/claude/cubix-k80-development/contrib/cubix).
 - Neither the K80 kernels nor the cooling controller has run on real hardware. Change the page's wording when that changes.
+
+### GitHub activity
+
+`public/activity.php` is the only file that runs on the server. It counts public
+commits by `dlworrell` over 30 days, asks GitHub at most every six hours, and uses no token.
+It never reports private repositories. GitHub's commit search skips forks, so list each
+fork to count in `FORKS`. Without PHP the page keeps the dated figures in `index.html`.
+Only commits on a repository's default branch count.
