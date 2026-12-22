@@ -27,6 +27,7 @@ Accessibility rules to keep:
   spacing, about 65 characters a line, bold for emphasis, no italics or all capitals.
   Headings are Archivo at its widest and heaviest, like a road sign.
   The same rules hold in print, at 12 points. Equations keep standard notation.
+- Rollover colours are decoration. Everything they mark is also clear without them.
 - Pictures have text descriptions, and the page reads without JavaScript.
 
 Rules for bots:

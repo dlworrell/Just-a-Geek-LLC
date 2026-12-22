@@ -15,6 +15,12 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   addEventListener("scroll", () => turn(scrollY / 8), { passive: true });
 }
 
+/* ---------- Press a symbol square and it keeps its colour ----------
+   Decoration only, so it is hidden from screen readers and needs no keyboard. */
+document.querySelector(".table").addEventListener("click", (e) => e.target.closest("g")?.classList.toggle("lit"));
+// Safari on iPhone shows pressed colours only when the page listens for touches.
+document.addEventListener("touchstart", () => {}, { passive: true });
+
 /* ---------- Uncontracted Unified English Braille ---------- */
 const LETTERS = [1, 12, 14, 145, 15, 124, 1245, 125, 24, 245, 13, 123, 134, 1345, 135, 1234, 12345, 1235, 234, 2345, 136, 1236, 2456, 1346, 13456, 1356];
 const MARKS = {

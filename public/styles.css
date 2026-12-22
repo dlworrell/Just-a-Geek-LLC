@@ -38,11 +38,11 @@ svg{display:block;overflow:visible}
 main:focus,.contact:focus{outline:0}
 
 .button{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:8px 24px;border:1.5px solid currentColor;border-radius:99px;background:none;color:inherit;font:400 1.125rem/1.2 var(--text);text-decoration:none;cursor:pointer}
-.button:hover{background:var(--navy);border-color:var(--navy);color:var(--paper)}
+
 
 .top{position:relative;overflow:hidden;padding:clamp(14px,2vw,28px) 0}
-.table{position:absolute;top:50%;left:50%;width:100%;height:100%;min-width:820px;min-height:320px;transform:translate(-50%,-50%);opacity:.24}
-.drawing{position:relative;width:100%;height:auto;max-height:58vh}
+.table{position:absolute;top:50%;left:50%;width:100%;height:100%;min-width:820px;min-height:320px;transform:translate(-50%,-50%)}
+.drawing{position:relative;pointer-events:none;width:100%;height:auto;max-height:58vh}
 .tagline{font-weight:700}
 
 /* Magazine: one wide column of features and stories, one narrow column beside it. */
@@ -73,7 +73,6 @@ main:focus,.contact:focus{outline:0}
 .thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
 .thumbs button{display:grid;gap:8px;justify-items:center;padding:14px 10px;border:1px solid var(--navy);background:none;color:inherit;font:700 1rem/1.3 var(--text);cursor:pointer}
 .thumbs svg{width:min(100%,150px);height:auto}
-.thumbs button:hover{background:#eef1f8}
 .thumbs [aria-pressed=true]{outline:5px solid var(--green);outline-offset:-1px;text-decoration:underline;text-underline-offset:5px}
 .thumbs button:focus-visible{outline:3px solid var(--navy);outline-offset:4px}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -111,7 +110,7 @@ input{flex:1;min-height:50px;padding:6px 2px;border:0;border-bottom:1.5px solid 
 .braille{font-size:1.625rem;line-height:1.3}
 
 .contact{background:var(--blue);color:var(--paper);padding:var(--gap) var(--gutter);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(40px,8vw,128px);align-items:center}
-.contact .button:hover{background:var(--paper);border-color:var(--paper);color:var(--navy)}
+
 #reveal{display:grid;gap:20px;justify-items:start}
 #details{display:grid;gap:14px}
 #details a{color:inherit;font-size:clamp(1rem,4.4vw,1.5rem);text-underline-offset:6px;text-decoration-thickness:1px;display:inline-block;padding:8px 0;overflow-wrap:anywhere}
@@ -132,8 +131,8 @@ footer{background:var(--blue);color:var(--paper);padding:0 var(--gutter) 48px;di
 #listing [aria-current]{border-left:6px solid var(--blue);padding-left:15px;font-weight:700}
 
 /* Line work */
-.table *{fill:none;stroke:var(--navy);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.table .cells{stroke-width:1}
+.table path{fill:none;stroke:#c1c6d5;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.table .cell{stroke-width:1;pointer-events:all}
 .magazine svg *,.drawing *,.contact svg *,#glyphs svg *{fill:none;stroke:var(--navy);stroke-linecap:round;stroke-linejoin:round}
 .drawing .guide *{stroke-width:1.1;stroke-dasharray:5 7}
 .drawing .fine *{stroke-width:1.3}
@@ -169,8 +168,40 @@ footer{background:var(--blue);color:var(--paper);padding:0 var(--gutter) 48px;di
 #glyphs .arc{stroke-width:1.2}
 #glyphs text{fill:var(--navy);stroke:none;font:400 17px var(--text);text-anchor:middle}
 
+/* Rollovers in the card colours. Navy reads on green and olive, off-white reads on blue.
+   A tap or the keyboard brings out the same colours as a mouse. */
+.button:hover,.button:focus-visible,.contact .button:hover,.contact .button:focus-visible{background:var(--green);border-color:var(--green);color:var(--navy)}
+.contact .button:focus-visible{outline-color:var(--paper)}
+.button:active{background:var(--olive);border-color:var(--olive)}
+.button:disabled{background:none;border-color:currentColor;color:inherit}
+nav a:hover,nav a:focus-visible{text-decoration-color:var(--green);text-decoration-thickness:6px}
+.cards article,.thumbs button{--on:var(--green);--ink:var(--navy);--dot:var(--navy)}
+.cards article:first-child,.thumbs button:first-child{--on:var(--blue);--ink:var(--paper);--dot:var(--green)}
+.cards article:last-child,.thumbs button:last-child{--on:var(--olive)}
+.cards article:is(:hover,:active,:focus-within),.thumbs button:is(:hover,:active,:focus-visible){background:var(--on);color:var(--ink)}
+.magazine :is(.cards article,.thumbs button):is(:hover,:active,:focus-within) svg *{stroke:var(--ink)}
+.magazine :is(.cards article,.thumbs button):is(:hover,:active,:focus-within) svg :is(.green,.blue){fill:var(--dot);stroke:none}
+.magazine :is(.cards article,.thumbs button):is(:hover,:active,:focus-within) svg .sweep{stroke:none}
+.magazine :is(.cards article,.thumbs button):is(:hover,:active,:focus-within) svg .open{fill:var(--on)}
+.cards article:is(:hover,:active,:focus-within)>svg{border-color:var(--ink)}
+.dialects li{margin:0 -24px;padding-left:24px;padding-right:24px}
+.dialects li:is(:hover,:active){background:var(--blue);color:var(--paper)}
+.magazine .dialects li:is(:hover,:active) svg *{stroke:var(--paper)}
+.magazine .dialects li:is(:hover,:active) svg .green{fill:var(--green);stroke:none}
+.magazine .film:is(:hover,:active) svg .main{fill:var(--green)}
+#listing li:is(:hover,:active){background:var(--olive)}
+#busiest li:is(:hover,:active,:focus-within){background:var(--green);box-shadow:-12px 0 var(--green),12px 0 var(--green)}
+.gate:is(:hover,:active) svg .shape{fill:var(--green)}
+.table g:is(:hover,.lit) path{stroke:var(--navy)}
+.table g:is(:hover,.lit) .cell{fill:var(--green)}
+.table g:nth-child(3n+1):is(:hover,.lit) .cell{fill:var(--olive)}
+.table g:nth-child(3n+2):is(:hover,.lit) path{stroke:var(--paper)}
+.table g:nth-child(3n+2):is(:hover,.lit) .cell{fill:var(--blue)}
+
 /* Everything draws itself once and then stays still. */
 @media(prefers-reduced-motion:no-preference){
+  .button,.cards article,.thumbs button,.dialects li,#listing li,#busiest li{transition:background-color .2s,color .2s}
+  .table path,.gate path,.magazine svg *{transition:fill .2s,stroke .2s}
   .drawing .fine *,.drawing .letter *{stroke-dasharray:1;animation:draw 1.8s ease-in-out both}
   .drawing .letter *{animation-duration:1.5s;animation-delay:.9s}
   .drawing .guide,.drawing .open,.drawing .solid{animation:show .8s 2s both}
@@ -221,6 +252,7 @@ footer{background:var(--blue);color:var(--paper);padding:0 var(--gutter) 48px;di
   .top{overflow:visible}
   .drawing{max-height:none}
   .table{min-width:0;min-height:0}
+  .table .lit .cell{fill:none!important}.table path{stroke:#c1c6d5!important}
   nav,.thumbs,.button{display:none!important}
   .magazine,.main,.side,.cards,.stages{display:block;padding-bottom:0}
   .stage[hidden]{display:grid!important}
