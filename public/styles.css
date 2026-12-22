@@ -93,8 +93,17 @@ main:focus,.contact:focus{outline:0}
 .magazine a:not(.button){color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
 .magazine a:not(.button):hover{text-decoration-thickness:2px}
 .dialects{background:var(--green)}
-.dialects ul{display:grid}
-.dialects li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:18px;align-items:center;padding:16px 0;border-top:1px solid var(--navy)}
+.dialects>ul{display:grid}
+.dialects>ul>li{border-top:1px solid var(--navy)}
+.dialects summary{display:grid;grid-template-columns:72px minmax(0,1fr) 20px;gap:18px;align-items:center;padding:16px 0;cursor:pointer;list-style:none}
+.dialects summary::-webkit-details-marker{display:none}
+.dialects summary::after{content:"";width:12px;height:12px;border:solid currentColor;border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg)}
+.dialects [open]>summary::after{transform:translateY(3px) rotate(225deg)}
+.dialects summary:focus-visible{outline-offset:-4px}
+.dialects details ul{display:grid;gap:18px;padding:14px 0 22px}
+.dialects details a{font-weight:700;display:inline-block;padding:4px 0;overflow-wrap:anywhere}
+.dialects code{display:block;margin-top:6px;font-family:var(--code);font-size:1rem;overflow-wrap:anywhere}
+.dialects code span{white-space:nowrap}
 .film svg{width:100%;height:auto}
 /* Logic circuits between the articles. On wide screens their wires run on to the edges. */
 /* Circuit separators. The middle always shows; wide screens also see the parts on each side. */
@@ -209,10 +218,10 @@ nav a:hover,nav a:focus-visible{text-decoration-color:var(--tangerine);text-deco
 .magazine :is(.cards article,.thumbs button):is(:hover,:active,:focus-within) svg .sweep{stroke:none}
 .magazine :is(.cards article,.thumbs button):is(:hover,:active,:focus-within) svg .open{fill:var(--on)}
 .cards article:is(:hover,:active,:focus-within)>svg{border-color:var(--ink)}
-.dialects li{margin:0 -24px;padding-left:24px;padding-right:24px}
-.dialects li:is(:hover,:active){background:var(--cobalt);color:var(--paper)}
-.magazine .dialects li:is(:hover,:active) svg *{stroke:var(--paper)}
-.magazine .dialects li:is(:hover,:active) svg .green{fill:var(--chartreuse);stroke:none}
+.dialects>ul>li{margin:0 -24px;padding-left:24px;padding-right:24px}
+.dialects>ul>li:is(:hover,:active){background:var(--cobalt);color:var(--paper)}
+.magazine .dialects>ul>li:is(:hover,:active) svg *{stroke:var(--paper)}
+.magazine .dialects>ul>li:is(:hover,:active) svg .green{fill:var(--chartreuse);stroke:none}
 .magazine .film:is(:hover,:active) svg .main{fill:var(--chartreuse)}
 #listing li:is(:hover,:active){background:var(--sunshine)}
 #busiest li:is(:hover,:active,:focus-within){background:var(--tangerine);box-shadow:-12px 0 var(--tangerine),12px 0 var(--tangerine)}
@@ -228,7 +237,7 @@ nav a:hover,nav a:focus-visible{text-decoration-color:var(--tangerine);text-deco
 
 /* Everything draws itself once and then stays still. */
 @media(prefers-reduced-motion:no-preference){
-  .button,.cards article,.thumbs button,.dialects li,#listing li,#busiest li{transition:background-color .2s,color .2s}
+  .button,.cards article,.thumbs button,.dialects>ul>li,#listing li,#busiest li{transition:background-color .2s,color .2s}
   .gate:is(:hover,:active) .pulse{stroke-dasharray:8 12;animation:signal .8s linear infinite}
   .table path,.gate path,.magazine svg *{transition:fill .2s,stroke .2s}
   .drawing .fine *,.drawing .letter *{stroke-dasharray:1;animation:draw 1.8s ease-in-out both}
@@ -304,6 +313,8 @@ nav a:hover,nav a:focus-visible{text-decoration-color:var(--tangerine);text-deco
   .bar,.dialects{background:none;color:var(--navy)}
   .caption{padding-left:12pt}.caption h3,.bar{padding:0}
   .copy{display:block}
+  .dialects details::details-content{content-visibility:visible;block-size:auto}
+  .dialects summary::after{display:none}
   .gate,main>.gate{margin:14pt 0 0;break-after:avoid}.main>.gate{display:none}.gate svg{height:16.1cqw}
   .activity svg{width:55%}
   p{margin-bottom:9pt;orphans:3;widows:3}

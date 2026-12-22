@@ -188,10 +188,26 @@ SPDX-License-Identifier: Apache-2.0
       </section>
       <section class="tile dialects" aria-labelledby="dialects-title">
         <h2 id="dialects-title">Fluent in three dialects</h2>
+        <p>Open one to see a few of Donovan’s scripts. The links go to the code on GitHub.</p>
         <ul>
-          <li><svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle class="dash" cx="100" cy="100" r="92"/><path class="thin" d="M8 100H192M100 8V192"/><circle class="thin" cx="78" cy="100" r="44"/><path class="main" d="M56 62 100 100 56 138M108 138H156"/><circle class="green" cx="100" cy="100" r="6"/></svg><h3>Unix</h3></li>
-          <li><svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle class="dash" cx="100" cy="100" r="92"/><path class="thin" d="M20 20 180 180M180 20 20 180"/><circle class="thin" cx="100" cy="100" r="57"/><path class="main" d="M80 80V60A20 20 0 1 0 60 80H140A20 20 0 1 0 120 60V140A20 20 0 1 0 140 120H60A20 20 0 1 0 80 140Z"/><circle class="green" cx="100" cy="100" r="6"/></svg><h3>Apple</h3></li>
-          <li><svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle class="dash" cx="100" cy="100" r="92"/><path class="thin" d="M12 72 188 40M12 128 188 160M50 20V180M150 20V180"/><path class="main" d="M50 65 150 47V153L50 135ZM50 100H150M94 57V143"/><circle class="green" cx="94" cy="100" r="6"/></svg><h3>Windows</h3></li>
+          <li><details><summary><svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle class="dash" cx="100" cy="100" r="92"/><path class="thin" d="M8 100H192M100 8V192"/><circle class="thin" cx="78" cy="100" r="44"/><path class="main" d="M56 62 100 100 56 138M108 138H156"/><circle class="green" cx="100" cy="100" r="6"/></svg><h3>Unix</h3></summary>
+            <p>Shell scripts for Linux.</p>
+            <ul>
+              <li><a href="https://github.com/dlworrell/openCUDA/blob/main/scripts/diagnose_kepler_host.sh">diagnose_kepler_host.sh</a><p>Lists the processors, PCI slots and NVIDIA cards in a server.</p><code>bash diagnose_kepler_host.sh</code></li>
+              <li><a href="https://github.com/dlworrell/openCUDA/blob/main/scripts/liveusb/build_debian_live.sh">build_debian_live.sh</a><p>Builds a Debian USB stick that starts a server and checks its K80 cards. It needs the rest of its folder.</p><code>bash build_debian_live.sh <span>--check</span></code></li>
+            </ul></details></li>
+          <li><details><summary><svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle class="dash" cx="100" cy="100" r="92"/><path class="thin" d="M20 20 180 180M180 20 20 180"/><circle class="thin" cx="100" cy="100" r="57"/><path class="main" d="M80 80V60A20 20 0 1 0 60 80H140A20 20 0 1 0 120 60V140A20 20 0 1 0 140 120H60A20 20 0 1 0 80 140Z"/><circle class="green" cx="100" cy="100" r="6"/></svg><h3>Apple</h3></summary>
+            <p>Written with standard tools, so they suit the Mac’s Terminal.</p>
+            <ul>
+              <li><a href="https://github.com/dlworrell/repo_templates/blob/main/templates/dev_environment/scripts/dev-setup.sh">dev-setup.sh</a><p>Checks the Git settings of a project folder. It changes nothing unless you ask it to.</p><code>bash dev-setup.sh <span>--check</span></code></li>
+              <li><a href="https://github.com/dlworrell/fanpico/blob/claude/cubix-k80-development/contrib/cubix/efuse_budget.py">efuse_budget.py</a><p>Works out whether one shorted fan would trip only its own fuse.</p><code>python3 efuse_budget.py</code></li>
+            </ul></details></li>
+          <li><details><summary><svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle class="dash" cx="100" cy="100" r="92"/><path class="thin" d="M12 72 188 40M12 128 188 160M50 20V180M150 20V180"/><path class="main" d="M50 65 150 47V153L50 135ZM50 100H150M94 57V143"/><circle class="green" cx="94" cy="100" r="6"/></svg><h3>Windows</h3></summary>
+            <p>Plain Python, with nothing extra to install.</p>
+            <ul>
+              <li><a href="https://github.com/dlworrell/openCUDA/blob/main/scripts/opencuda_doctor.py">opencuda_doctor.py</a><p>Reports the system, compilers and NVIDIA cards it finds, and changes nothing.</p><code>py opencuda_doctor.py</code></li>
+              <li><a href="https://github.com/dlworrell/code-noodling/blob/main/crypto_pipeline/pocklington_cert.py">pocklington_cert.py</a><p>Builds a random prime number with a proof that it is prime, then prints the number.</p><code>py pocklington_cert.py 256</code></li>
+            </ul></details></li>
         </ul>
       </section>
     </div>
