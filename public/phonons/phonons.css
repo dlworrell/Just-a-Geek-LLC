@@ -39,6 +39,7 @@ input[type=range]{flex:1 1 120px;accent-color:var(--blue)}
 output{min-width:5rem;font-variant-numeric:tabular-nums}
 .reading main{padding:0 var(--gutter)}
 .reading section{padding-top:var(--gap);display:grid;gap:18px;max-width:65ch}
+.reading main>.gate{margin-inline:0}
 .reading .equation{font-size:1.25rem}
 .reading footer{margin-top:var(--gap)}
 header .links a{color:inherit}

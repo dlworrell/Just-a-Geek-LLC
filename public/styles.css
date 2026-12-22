@@ -97,11 +97,20 @@ main:focus,.contact:focus{outline:0}
 .dialects li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:18px;align-items:center;padding:16px 0;border-top:1px solid var(--navy)}
 .film svg{width:100%;height:auto}
 /* Logic circuits between the articles. On wide screens their wires run on to the edges. */
-.gate{grid-column:1/-1;display:flex;align-items:center;justify-content:center;margin:clamp(28px,4vw,56px) 0}
-.gate svg{flex:none;width:min(100%,520px);height:auto}
-.gate::before,.gate::after{content:"";flex:1;border-top:2.6px solid var(--navy)}
-.gate::before{height:57.4px;border-bottom:2.6px solid var(--navy)}
-.magazine .gate text{fill:var(--navy);stroke:none;font:700 24px var(--text)}
+/* Circuit separators. The middle always shows; wide screens also see the parts on each side. */
+.gate{container-type:inline-size;grid-column:1/-1;margin:clamp(20px,3vw,44px) 0}
+.magazine .gate svg,.gate svg{overflow:hidden}
+.gate svg{display:block;width:100%;height:max(min(172px,46.5cqw),16.1cqw)}
+main>.gate{margin:var(--gap) var(--gutter) 0}
+.gate svg *{fill:none;stroke:var(--navy);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.gate svg .thin{stroke-width:1.5}
+.gate svg .dash{stroke-width:1.3;stroke-dasharray:5 7}
+.gate svg .shape{fill:var(--paper);stroke-width:4}
+.gate svg .open{fill:var(--paper);stroke-width:2}
+.gate svg .node{fill:var(--navy);stroke:none}
+.gate svg .green{fill:var(--green);stroke:none}
+.gate svg .pulse{stroke:none}
+.gate svg text{fill:var(--navy);stroke:none;font:700 23px var(--text)}
 nav ul{display:flex;flex-wrap:wrap;gap:4px 32px;padding:12px var(--gutter) 0}
 nav a{display:inline-block;padding:10px 0;color:inherit;font-weight:700;text-underline-offset:6px}
 [tabindex="-1"]:focus{outline:0}
@@ -208,6 +217,9 @@ nav a:hover,nav a:focus-visible{text-decoration-color:var(--tangerine);text-deco
 #listing li:is(:hover,:active){background:var(--sunshine)}
 #busiest li:is(:hover,:active,:focus-within){background:var(--tangerine);box-shadow:-12px 0 var(--tangerine),12px 0 var(--tangerine)}
 .gate:is(:hover,:active) svg .shape{fill:var(--chartreuse)}
+.gate:is(:hover,:active) svg .pulse{stroke:var(--tangerine);stroke-width:7}
+.gate:is(:hover,:active) svg .green{fill:var(--tangerine)}
+.gate:is(:hover,:active) svg .open{fill:var(--sunshine)}
 .table g:is(:hover,.lit) path{stroke:var(--navy)}
 .table g:is(:hover,.lit) .cell{fill:var(--tangerine)}
 .table g:nth-child(3n+1):is(:hover,.lit) .cell{fill:var(--sunshine)}
@@ -217,6 +229,7 @@ nav a:hover,nav a:focus-visible{text-decoration-color:var(--tangerine);text-deco
 /* Everything draws itself once and then stays still. */
 @media(prefers-reduced-motion:no-preference){
   .button,.cards article,.thumbs button,.dialects li,#listing li,#busiest li{transition:background-color .2s,color .2s}
+  .gate:is(:hover,:active) .pulse{stroke-dasharray:8 12;animation:signal .8s linear infinite}
   .table path,.gate path,.magazine svg *{transition:fill .2s,stroke .2s}
   .drawing .fine *,.drawing .letter *{stroke-dasharray:1;animation:draw 1.8s ease-in-out both}
   .drawing .letter *{animation-duration:1.5s;animation-delay:.9s}
@@ -225,6 +238,7 @@ nav a:hover,nav a:focus-visible{text-decoration-color:var(--tangerine);text-deco
   #glyphs g{animation:show .45s both;animation-delay:calc(var(--i)*50ms)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@keyframes signal{to{stroke-dashoffset:-20}}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes spin{to{transform:rotate(1turn)}}
 @keyframes show{from{opacity:0}}
@@ -290,7 +304,7 @@ nav a:hover,nav a:focus-visible{text-decoration-color:var(--tangerine);text-deco
   .bar,.dialects{background:none;color:var(--navy)}
   .caption{padding-left:12pt}.caption h3,.bar{padding:0}
   .copy{display:block}
-  .gate{margin:14pt 0 0;break-after:avoid}.gate svg{width:240pt}.gate::before{height:25pt}
+  .gate,main>.gate{margin:14pt 0 0;break-after:avoid}.main>.gate{display:none}.gate svg{height:16.1cqw}
   .activity svg{width:55%}
   p{margin-bottom:9pt;orphans:3;widows:3}
   #listing li{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
