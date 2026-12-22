@@ -39,6 +39,8 @@ input[type=range]{flex:1 1 120px;accent-color:var(--blue)}
 output{min-width:5rem;font-variant-numeric:tabular-nums}
 .reading main{padding:0 var(--gutter)}
 .reading section{padding-top:var(--gap);display:grid;gap:18px;max-width:65ch}
+.listen{display:grid;gap:8px;font-weight:700}
+.listen audio{width:100%;max-width:32rem}
 .reading main>.gate{margin-inline:0}
 .reading .equation{font-size:1.25rem}
 .reading footer{margin-top:var(--gap)}
@@ -60,7 +62,7 @@ footer a{color:inherit;text-underline-offset:4px}
   canvas{height:auto;max-height:90mm;width:auto;max-width:100%}
   .legend{margin-block:9pt}
   .legend li::before{print-color-adjust:exact;-webkit-print-color-adjust:exact}
-  .film details{display:none}
+  .film details,.listen,#all,#all-note{display:none}
   .controls,.lesson>label,#steps,#motion,#speech{display:none}
   .reading section{display:block;max-width:none;padding-top:12pt}
   .reading main{padding:0}
