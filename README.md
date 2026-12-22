@@ -21,6 +21,7 @@ The Archivo and Atkinson Hyperlegible fonts in `public/fonts/` are under the
 Accessibility rules to keep:
 
 - Text meets WCAG 2.2 AA contrast. Never put white text on the card's green or olive.
+- Links to scripts, styles, fonts and recordings end in `?v=3`. Raise the number everywhere when one of those files changes, so nobody keeps an old copy.
 - A control's spoken name is its visible label, so voice control can find it.
 - The drawing animates once on load, and not at all under the reduced-motion setting.
 - Text is set for dyslexic readers: Atkinson Hyperlegible Next, left-aligned, 1.6

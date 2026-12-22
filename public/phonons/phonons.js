@@ -474,14 +474,17 @@ const VIEWS = [
   /* One recording per view, in the same voice as the film and the explanation. */
   const voice = new Audio();
   voice.preload = "none";
+  let version = "v=3";
   $("speech").hidden = false;
   $("speak").addEventListener("click", () => {
-    voice.src = `voice/view-${n + 1}.mp3`;
+    voice.src = `voice/view-${n + 1}.mp3?${version}`;
     voice.defaultPlaybackRate = value("rate"); // loading resets the speed to this
     voice.playbackRate = value("rate");
     $("heard").textContent = "";
     voice.play().catch((error) => {
-      if (error.name !== "AbortError") $("heard").textContent = "The sound could not start. The same words are written above.";
+      if (error.name === "AbortError") return;
+      version = `again=${Date.now()}`; // a browser can keep a "not found" answer
+      $("heard").textContent = "The sound could not start. Please press Read aloud again. The same words are written above.";
     });
   });
   $("rate").addEventListener("change", () => { voice.playbackRate = value("rate"); });
