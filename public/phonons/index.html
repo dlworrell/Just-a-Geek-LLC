@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!--
+SPDX-FileCopyrightText: Donovan Worrell
+
+SPDX-License-Identifier: Apache-2.0
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pseudochiral phonons in 3D | Just a Geek, LLC</title>
+<meta name="description" content="Walk through the mathematics of pseudochiral phonons, one step at a time.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="phonons.css">
+<script src="phonons.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+  <p><a href="../index.html">Just a Geek</a></p>
+  <h1>Pseudochiral phonons</h1>
+  <p>Walk through the mathematics of Donovan Worrell’s paper in 12 steps. Drag the crystal to turn it, or use the buttons under it.</p>
+  <noscript><p>The 3D model needs JavaScript. The animation, its transcript and the paper below do not.</p></noscript>
+</header>
+<main id="main" tabindex="-1">
+<div class="model" hidden>
+<div class="visual">
+  <canvas id="view" role="img" aria-label="Schematic crystal"></canvas>
+  <p id="sceneLabel"></p>
+  <div class="play" role="group" aria-label="Turn the model"><button type="button" class="button" data-view="left">Left</button><button type="button" class="button" data-view="right">Right</button><button type="button" class="button" data-view="up">Up</button><button type="button" class="button" data-view="down">Down</button><button type="button" class="button" data-view="closer">Closer</button><button type="button" class="button" data-view="farther">Farther</button></div>
+  <ul class="legend"><li class="blue">two real E<sub>g</sub> coordinates</li><li class="olive">quadrupolar coupling</li><li class="green">octupolar background or mode phase</li></ul>
+</div>
+<section class="lesson" aria-label="Guided steps">
+  <p id="counter"></p>
+  <div class="play"><button type="button" class="button" id="prev">Back</button><button type="button" class="button" id="next">Next</button><button type="button" class="button" id="play">Play</button></div>
+  <label for="steps">Go to step</label>
+  <select id="steps"></select>
+  <div aria-live="polite">
+  <h2 id="heading"></h2>
+  <p id="summary"></p>
+  </div>
+  <div class="equation" role="group" tabindex="0" aria-label="Equation"><div id="math"></div><div class="spoken" id="spoken"></div></div>
+  <p id="details"></p>
+  <div id="note"></div>
+  <div class="controls">
+    <div class="row"><label for="domain">Domain</label><select id="domain"><option value="1">s = +1</option><option value="-1">s = −1</option></select></div>
+    <div class="row"><label for="coupling">Coupling λ</label><input type="range" id="coupling" min="0" max="0.28" step="0.005" value="0.10"><output id="couplingVal"></output></div>
+    <div class="row"><label for="background">Order</label><input type="range" id="background" min="0" max="1" step="0.01" value="0.85"><output id="backgroundVal"></output></div>
+    <div class="row"><label for="phase">Phase</label><input type="range" id="phase" min="0" max="6.283" step="0.01" value="0"><output id="phaseVal"></output></div>
+    <div class="readout" id="readout" aria-live="off"></div>
+  </div>
+</section>
+</div>
+<section class="film" id="animation" aria-labelledby="film-title">
+  <h2 id="film-title">Watch it in 54 seconds</h2>
+  <video controls preload="metadata" width="1280" height="720" aria-describedby="film-note"><source src="animation.mp4" type="video/mp4"><track kind="captions" src="captions.vtt" srclang="en" label="English" default></video>
+  <p id="film-note">The animation has no sound. The transcript describes everything it shows.</p>
+  <details><summary>Read the transcript</summary>
+      <ol>
+        <li><strong>0–8 seconds.</strong> Two oxygen cages surround stationary magnetic ions. The oxygen atoms move back and forth on straight tracks. In the symmetric reference state, the two E<sub>g</sub> vibration modes share a frequency.</li>
+        <li><strong>8–18 seconds.</strong> A diagram connects octupolar order to quadrupolar correlations, then to phonon self-energy. The linear interaction couples phonons directly to quadrupoles. The octupole acts indirectly through the background.</li>
+        <li><strong>18–32 seconds.</strong> Blue circles show Q plus; gold diamonds show Q minus. Each mode combines Q x with plus or minus i times Q z, divided by the square root of two. The different phases across the cage carry opposite pseudo-angular momentum. No atom moves in a circle.</li>
+        <li><strong>32–44 seconds.</strong> Incoming and scattered light travel in a backscattering geometry along the cubic body diagonal. Two schematic spectra distinguish opposite cross-circular polarization channels.</li>
+        <li><strong>44–54 seconds.</strong> Reversing the sign of octupolar order swaps the modes' frequency ordering. This compares domains; it does not simulate switching. The spectral positions and times are illustrative.</li>
+      </ol>
+  </details>
+</section>
+</main>
+<footer>
+  <p>Companion to Donovan Worrell, <a href="quantum-multipolar-magnetism.pdf"><cite>Quantum Multipolar Magnetism: From Feynman’s Path Integrals to Pseudo-Chiral Lattice Dynamics</cite> (PDF, 3.3 MB)</a>, an independent study draft from October 2026.</p>
+  <p>The source model is by <a href="https://arxiv.org/abs/2506.18978">Sutcliffe, Hart, Chaudhary and Paramekanti</a>, cited as [2] in the paper. Crystal points, octupole marks, arrows and plotted spectra are explanatory symbols, not computed atomic trajectories or experimental data. The displayed values show trends. They are not fitted material parameters.</p>
+</footer>
+</body>
+</html>

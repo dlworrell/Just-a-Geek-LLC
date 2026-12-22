@@ -15,6 +15,7 @@ SPDX-License-Identifier: Apache-2.0
 <link rel="preload" href="fonts/fira-sans-extra-condensed-latin-300-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script src="main.js" defer></script>
+<script src="projects.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -55,7 +56,7 @@ SPDX-License-Identifier: Apache-2.0
       <div>
         <p class="tagline">Saving the world one problem at a time</p>
         <p>Donovan Worrell is drawing up a new website. This is the first sketch.</p>
-        <p><a class="button" href="#contact">Get in touch</a></p>
+        <p class="play"><a class="button" href="#projects">See the projects</a> <a class="button" href="#contact">Get in touch</a></p>
       </div>
     </div>
   </section>
@@ -76,6 +77,103 @@ SPDX-License-Identifier: Apache-2.0
         <h3>Windows</h3>
       </li>
     </ul>
+  </section>
+
+  <section class="board" id="projects" aria-labelledby="board-title">
+    <h2 id="board-title">On the drawing board</h2>
+
+    <article>
+      <svg viewBox="0 0 600 500" role="img" aria-labelledby="crystal-desc">
+        <title id="crystal-desc">Line drawing of six oxygen atoms in a cage around one magnetic ion. Each atom sits on its own short, straight track.</title>
+        <circle class="dash" cx="300" cy="250" r="232"/><circle class="dash" cx="300" cy="250" r="112"/><circle class="dash" cx="300" cy="250" r="188"/>
+        <path class="thin" d="M300.0 100.0L429.9 175.0M429.9 175.0L429.9 325.0M429.9 325.0L300.0 400.0M300.0 400.0L170.1 325.0M170.1 325.0L170.1 175.0M170.1 175.0L300.0 100.0M300.0 100.0L429.9 325.0M429.9 175.0L300.0 400.0M429.9 325.0L170.1 325.0M300.0 400.0L170.1 175.0M170.1 325.0L300.0 100.0M170.1 175.0L429.9 175.0"/><path class="main" d="M300.0 138.0L300.0 62.0M397.0 194.0L462.8 156.0M397.0 306.0L462.8 344.0M300.0 362.0L300.0 438.0M203.0 306.0L137.2 344.0M203.0 194.0L137.2 156.0"/>
+        <circle class="thin" cx="300" cy="250" r="34"/><circle class="green" cx="300" cy="250" r="13"/>
+        <g class="atom"><circle class="open" cx="300.0" cy="100.0" r="13"/></g><g class="atom"><circle class="open" cx="429.9" cy="175.0" r="13"/></g><g class="atom"><circle class="open" cx="429.9" cy="325.0" r="13"/></g><g class="atom"><circle class="open" cx="300.0" cy="400.0" r="13"/></g><g class="atom"><circle class="open" cx="170.1" cy="325.0" r="13"/></g><g class="atom"><circle class="open" cx="170.1" cy="175.0" r="13"/></g>
+      </svg>
+      <div class="copy">
+        <h3>Vibrations with a hidden handedness</h3>
+        <p>Some magnets may hide a pattern that ordinary magnetic measurements miss. A theory published in 2026 predicts a giveaway: two matching vibrations split into a mirrored pair, while every atom still moves in a straight line.</p>
+        <p>Donovan’s paper walks through the mathematics. It reviews the theory of <a href="https://arxiv.org/abs/2506.18978">Sutcliffe, Hart, Chaudhary and Paramekanti</a>. It is not an experiment.</p>
+        <p class="play" id="crystal-play" hidden><button type="button" class="button" id="crystal-run">Start the vibration</button> <button type="button" class="button" id="crystal-swap">Mirror the pattern</button></p>
+        <p id="crystal-status" role="status"></p>
+        <ul class="links">
+          <li><a href="phonons/index.html">Walk through the crystal in 3D</a></li>
+          <li><a href="phonons/index.html#animation">Watch the 54-second animation</a></li>
+          <li><a href="phonons/quantum-multipolar-magnetism.pdf">Read the paper (PDF, 16 pages, 3.3 MB)</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article>
+      <svg viewBox="0 0 600 500" role="img" aria-labelledby="chip-desc">
+        <title id="chip-desc">Line drawing of eight GPUs in a ring around one chip. Arcs join them in pairs, because each of the four K80 cards carries two.</title>
+        <circle class="dash" cx="300" cy="250" r="190"/><path class="thin" d="M526.5 199.8A232 232 0 0 0 350.2 23.5"/><path class="thin" d="M249.8 23.5A232 232 0 0 0 73.5 199.8"/><path class="thin" d="M73.5 300.2A232 232 0 0 0 249.8 476.5"/><path class="thin" d="M350.2 476.5A232 232 0 0 0 526.5 300.2"/>
+        <path class="thin" d="M385.0 214.8L447.8 188.8"/><circle class="main" cx="475.5" cy="177.3" r="30"/><circle class="blue" cx="475.5" cy="177.3" r="7"/><path class="thin" d="M335.2 165.0L361.2 102.2"/><circle class="main" cx="372.7" cy="74.5" r="30"/><circle class="green" cx="372.7" cy="74.5" r="7"/><path class="thin" d="M264.8 165.0L238.8 102.2"/><circle class="main" cx="227.3" cy="74.5" r="30"/><circle class="blue" cx="227.3" cy="74.5" r="7"/><path class="thin" d="M215.0 214.8L152.2 188.8"/><circle class="main" cx="124.5" cy="177.3" r="30"/><circle class="green" cx="124.5" cy="177.3" r="7"/><path class="thin" d="M215.0 285.2L152.2 311.2"/><circle class="main" cx="124.5" cy="322.7" r="30"/><circle class="blue" cx="124.5" cy="322.7" r="7"/><path class="thin" d="M264.8 335.0L238.8 397.8"/><circle class="main" cx="227.3" cy="425.5" r="30"/><circle class="green" cx="227.3" cy="425.5" r="7"/><path class="thin" d="M335.2 335.0L361.2 397.8"/><circle class="main" cx="372.7" cy="425.5" r="30"/><circle class="blue" cx="372.7" cy="425.5" r="7"/><path class="thin" d="M385.0 285.2L447.8 311.2"/><circle class="main" cx="475.5" cy="322.7" r="30"/><circle class="green" cx="475.5" cy="322.7" r="7"/>
+        <path class="thin" d="M252 202V298M252 202H348M276 202V298M252 226H348M300 202V298M252 250H348M324 202V298M252 274H348M348 202V298M252 298H348"/><path class="main" d="M238 188H362V312H238Z"/><circle class="dash" cx="300" cy="250" r="92"/>
+      </svg>
+      <div class="copy">
+        <h3>Language models on 2014 graphics cards</h3>
+        <p>llm.asm runs language models from assembly code. This port brings it to four Tesla K80 cards, which carry eight GPUs between them.</p>
+        <p>Nine GPU programs match their reference results bit for bit on an emulator. None has run on a real K80 yet.</p>
+        <ul class="links">
+          <li><a href="https://github.com/dlworrell/llm.asm">See the K80 port on GitHub</a></li>
+        </ul>
+        <p class="credit">Built on <a href="https://github.com/alesha-pro/llm.asm">llm.asm by alesha-pro</a>, MIT license.</p>
+      </div>
+      <div class="kernel">
+        <h4>The smallest one, line by line</h4>
+        <p>Every thread runs these 11 instructions at once. Each multiplies its own number by 3, adds a base of 7 and stores the answer.</p>
+        <form id="stepper" hidden>
+          <label for="thread">Thread number, 0 to 63</label>
+          <div class="row">
+            <input id="thread" type="number" min="0" max="63" step="1" value="21" required>
+            <button type="submit" class="button" id="step">Run next line</button>
+            <button type="button" class="button" id="again">Start again</button>
+          </div>
+        </form>
+        <p id="step-status" role="status"></p>
+        <ol id="listing">
+          <li><code>K_MOV_C0 R1, 0x44, 0x30</code> <span>Point R1 at the top of the stack.</span></li>
+          <li><code>K_S2R R0, SR_CTAID_X, 0x04</code> <span>Ask which block this thread is in.</span></li>
+          <li><code>K_MOV32I R4, 3, 0x23</code> <span>Put 3 in R4.</span></li>
+          <li><code>K_S2R R3, SR_TID_X, 0x28</code> <span>Ask which seat it has in the block.</span></li>
+          <li><code>K_IMAD_C0 R0, R0, 0x28, R3, 0x04</code> <span>Block times block size, plus seat: the thread number.</span></li>
+          <li><code>K_MOV32I R3, 4, 0x28</code> <span>Put 4 in R3. Each answer takes 4 bytes.</span></li>
+          <li><code>K_ISCADD_CC_C0 R2, R0, 0x140, 2, 0x20</code> <span>Work out where the answer goes, low half.</span></li>
+          <li><code>K_IMAD_R_C0 R4, R0, R4, 0x148, 0x2b</code> <span>Thread number times 3, plus the base.</span></li>
+          <li><code>K_IMAD_U32_HI_X_R_C0 R3, R0, R3, 0x144, 0x28</code> <span>Work out where the answer goes, high half.</span></li>
+          <li><code>K_ST_E R2, 0, R4, 0x04</code> <span>Store the answer in memory.</span></li>
+          <li><code>K_EXIT 0x2e</code> <span>Done.</span></li>
+        </ol>
+      </div>
+    </article>
+
+    <article>
+      <svg viewBox="0 0 600 500" role="img" aria-labelledby="fan-desc">
+        <title id="fan-desc">Line drawing of four fans, one above another. Each blows through its own tapered duct into one graphics card. A dashed sensor line runs from every card to one controller.</title>
+        <path class="dash" d="M566 62V437"/>
+        <g transform="translate(120 62)"><circle class="main" r="54"/><g class="fan" id="fan1"><circle class="sweep" r="50"/><path class="thin" d="M13.0 0.0Q28.2 -19.0 47.0 -10.0"/><path class="thin" d="M10.0 -8.4Q9.4 -32.7 29.6 -37.8"/><path class="thin" d="M2.3 -12.8Q-13.8 -31.1 -1.7 -48.0"/><path class="thin" d="M-6.5 -11.3Q-30.6 -14.9 -32.1 -35.7"/><path class="thin" d="M-12.2 -4.4Q-33.0 8.2 -47.5 -6.7"/><path class="thin" d="M-12.2 4.4Q-20.0 27.5 -40.7 25.4"/><path class="thin" d="M-6.5 11.3Q2.4 33.9 -14.8 45.7"/><path class="thin" d="M2.3 12.8Q23.6 24.5 18.0 44.5"/><path class="thin" d="M10.0 8.4Q33.8 3.6 42.4 22.5"/></g><circle class="green" r="9"/></g>
+        <path class="thin" d="M174 18L260 36H300M174 106L260 88H300"/><path class="main" d="M300 28H520V96H300Z"/><path class="thin" d="M322 45H498M322 62H498M322 79H498"/><path class="dash" d="M520 62H566"/>
+        <g transform="translate(120 187)"><circle class="main" r="54"/><g class="fan" id="fan2"><circle class="sweep" r="50"/><path class="thin" d="M13.0 0.0Q28.2 -19.0 47.0 -10.0"/><path class="thin" d="M10.0 -8.4Q9.4 -32.7 29.6 -37.8"/><path class="thin" d="M2.3 -12.8Q-13.8 -31.1 -1.7 -48.0"/><path class="thin" d="M-6.5 -11.3Q-30.6 -14.9 -32.1 -35.7"/><path class="thin" d="M-12.2 -4.4Q-33.0 8.2 -47.5 -6.7"/><path class="thin" d="M-12.2 4.4Q-20.0 27.5 -40.7 25.4"/><path class="thin" d="M-6.5 11.3Q2.4 33.9 -14.8 45.7"/><path class="thin" d="M2.3 12.8Q23.6 24.5 18.0 44.5"/><path class="thin" d="M10.0 8.4Q33.8 3.6 42.4 22.5"/></g><circle class="green" r="9"/></g>
+        <path class="thin" d="M174 143L260 161H300M174 231L260 213H300"/><path class="main" d="M300 153H520V221H300Z"/><path class="thin" d="M322 170H498M322 187H498M322 204H498"/><path class="dash" d="M520 187H566"/>
+        <g transform="translate(120 312)"><circle class="main" r="54"/><g class="fan" id="fan3"><circle class="sweep" r="50"/><path class="thin" d="M13.0 0.0Q28.2 -19.0 47.0 -10.0"/><path class="thin" d="M10.0 -8.4Q9.4 -32.7 29.6 -37.8"/><path class="thin" d="M2.3 -12.8Q-13.8 -31.1 -1.7 -48.0"/><path class="thin" d="M-6.5 -11.3Q-30.6 -14.9 -32.1 -35.7"/><path class="thin" d="M-12.2 -4.4Q-33.0 8.2 -47.5 -6.7"/><path class="thin" d="M-12.2 4.4Q-20.0 27.5 -40.7 25.4"/><path class="thin" d="M-6.5 11.3Q2.4 33.9 -14.8 45.7"/><path class="thin" d="M2.3 12.8Q23.6 24.5 18.0 44.5"/><path class="thin" d="M10.0 8.4Q33.8 3.6 42.4 22.5"/></g><circle class="green" r="9"/></g>
+        <path class="thin" d="M174 268L260 286H300M174 356L260 338H300"/><path class="main" d="M300 278H520V346H300Z"/><path class="thin" d="M322 295H498M322 312H498M322 329H498"/><path class="dash" d="M520 312H566"/>
+        <g transform="translate(120 437)"><circle class="main" r="54"/><g class="fan" id="fan4"><circle class="sweep" r="50"/><path class="thin" d="M13.0 0.0Q28.2 -19.0 47.0 -10.0"/><path class="thin" d="M10.0 -8.4Q9.4 -32.7 29.6 -37.8"/><path class="thin" d="M2.3 -12.8Q-13.8 -31.1 -1.7 -48.0"/><path class="thin" d="M-6.5 -11.3Q-30.6 -14.9 -32.1 -35.7"/><path class="thin" d="M-12.2 -4.4Q-33.0 8.2 -47.5 -6.7"/><path class="thin" d="M-12.2 4.4Q-20.0 27.5 -40.7 25.4"/><path class="thin" d="M-6.5 11.3Q2.4 33.9 -14.8 45.7"/><path class="thin" d="M2.3 12.8Q23.6 24.5 18.0 44.5"/><path class="thin" d="M10.0 8.4Q33.8 3.6 42.4 22.5"/></g><circle class="green" r="9"/></g>
+        <path class="thin" d="M174 393L260 411H300M174 481L260 463H300"/><path class="main" d="M300 403H520V471H300Z"/><path class="thin" d="M322 420H498M322 437H498M322 454H498"/><path class="dash" d="M520 437H566"/>
+        <circle class="open" cx="566" cy="250" r="16"/><circle class="blue" cx="566" cy="250" r="6"/>
+      </svg>
+      <div class="copy">
+        <h3>Keeping four K80s cool</h3>
+        <p>A Tesla K80 has no fan of its own. This design gives each card in the GPU expander its own fan and duct, with one Pico-class controller watching all four.</p>
+        <p>The fans run at full speed from power-on. If one stops, the controller raises a fault that stays until someone clears it. The design is a draft, tested in simulation. It has not been built yet.</p>
+        <p class="play" id="fan-play" hidden><button type="button" class="button" id="fan-power">Power on</button> <button type="button" class="button" id="fan-stop" hidden>Stop fan 2</button> <button type="button" class="button" id="fan-clear" hidden>Clear the fault</button></p>
+        <p id="fan-status" role="status"></p>
+        <ul class="links">
+          <li><a href="https://github.com/dlworrell/fanpico/tree/claude/cubix-k80-development/contrib/cubix">See the cooling controller on GitHub</a></li>
+        </ul>
+        <p class="credit">Built on <a href="https://github.com/tjko/fanpico">Fanpico by Timo Kokkonen</a>, GPL 3.0 license.</p>
+      </div>
+    </article>
   </section>
 
   <section class="script" aria-labelledby="script-title">
