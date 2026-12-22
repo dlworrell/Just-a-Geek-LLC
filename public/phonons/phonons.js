@@ -436,7 +436,7 @@ const VIEWS = [
   }
   function go(to) {
     n = Math.max(0, Math.min(VIEWS.length - 1, to));
-    if (window.speechSynthesis) speechSynthesis.cancel();
+    voice.pause();
     t = 0;
     $("phase").value = 0;
     $("phaseOut").textContent = "0.00";
@@ -471,21 +471,21 @@ const VIEWS = [
   });
   ["pointerup", "pointercancel"].forEach((name) => scene.addEventListener(name, () => { drag = null; }));
 
-  /* The visitor's own device reads the view aloud, in a New Zealand or British voice if it has one. */
-  if (window.speechSynthesis) {
-    $("speech").hidden = false;
-    $("speak").addEventListener("click", () => {
-      const voices = speechSynthesis.getVoices();
-      const words = new SpeechSynthesisUtterance(`${VIEWS[n].title}. ${VIEWS[n].plain}`);
-      const accent = (code) => voices.find((voice) => voice.lang.replace("_", "-") === code);
-      words.voice = accent("en-NZ") || accent("en-GB") || null;
-      words.lang = words.voice ? words.voice.lang : "en-GB";
-      words.rate = value("rate");
-      speechSynthesis.cancel();
-      speechSynthesis.speak(words);
+  /* One recording per view, in the same voice as the film and the explanation. */
+  const voice = new Audio();
+  voice.preload = "none";
+  $("speech").hidden = false;
+  $("speak").addEventListener("click", () => {
+    voice.src = `voice/view-${n + 1}.mp3`;
+    voice.defaultPlaybackRate = value("rate"); // loading resets the speed to this
+    voice.playbackRate = value("rate");
+    $("heard").textContent = "";
+    voice.play().catch((error) => {
+      if (error.name !== "AbortError") $("heard").textContent = "The sound could not start. The same words are written above.";
     });
-    $("hush").addEventListener("click", () => speechSynthesis.cancel());
-  }
+  });
+  $("rate").addEventListener("change", () => { voice.playbackRate = value("rate"); });
+  $("hush").addEventListener("click", () => voice.pause());
 
   document.querySelector(".model").hidden = false;
   new ResizeObserver(fit).observe(scene);

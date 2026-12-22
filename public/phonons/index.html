@@ -14,7 +14,7 @@ SPDX-License-Identifier: Apache-2.0
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="phonons.css">
-<script src="phonons.js" defer></script>
+<script src="phonons.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -49,7 +49,7 @@ SPDX-License-Identifier: Apache-2.0
   <h2 id="heading"></h2>
   <p id="summary"></p>
   </div>
-  <div id="speech" hidden><div class="row"><button type="button" class="button" id="speak">Read aloud</button><button type="button" class="button" id="hush">Stop reading</button><label for="rate">Speed</label><select id="rate"><option value="0.65">Slow</option><option value="0.8" selected>Easy</option><option value="1">Normal</option></select></div></div>
+  <div id="speech" hidden><div class="row"><button type="button" class="button" id="speak">Read aloud</button><button type="button" class="button" id="hush">Stop reading</button><label for="rate">Speed</label><select id="rate"><option value="0.75">Slow</option><option value="0.9" selected>Easy</option><option value="1">Normal</option></select></div><p id="heard" role="status"></p></div>
   <div class="controls">
     <div class="row" data-control="glyph"><label for="glyph">Shape</label><select id="glyph"><option value="o">Octupole</option><option value="x">First quadrupole</option><option value="z">Second quadrupole</option></select></div>
     <div class="row" data-control="domain"><label for="domain">Domain s</label><select id="domain"><option value="1">+1</option><option value="-1">−1</option></select></div>
