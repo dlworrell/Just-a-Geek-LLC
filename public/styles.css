@@ -12,7 +12,7 @@ SPDX-License-Identifier: Apache-2.0
 
 :root{
   color-scheme:light;
-  --blue:#1e4099;--navy:#002069;--green:#8dc73f;--olive:#a4a070;--paper:#fffdf7;
+  --blue:#1e4099;--navy:#002069;--green:#8dc73f;--olive:#a4a070;--paper:#fffdf7;--sand:#ead7b5;
   --gutter:clamp(20px,6vw,96px);--gap:clamp(72px,11vw,160px);
   --head:"Archivo Expanded","Arial Black",sans-serif;
   --text:"Atkinson Hyperlegible Next",Verdana,sans-serif;
@@ -40,6 +40,8 @@ main:focus,.contact:focus{outline:0}
 .button{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:8px 24px;border:1.5px solid currentColor;border-radius:99px;background:none;color:inherit;font:400 1.125rem/1.2 var(--text);text-decoration:none;cursor:pointer}
 
 
+/* Desert tan, in the header only. */
+.hero,body>header{background:linear-gradient(var(--sand),var(--paper))}
 .top{position:relative;overflow:hidden;padding:clamp(14px,2vw,28px) 0}
 .table{position:absolute;top:50%;left:50%;width:100%;height:100%;min-width:820px;min-height:320px;transform:translate(-50%,-50%)}
 .drawing{position:relative;pointer-events:none;width:100%;height:auto;max-height:58vh}
@@ -131,7 +133,7 @@ footer{background:var(--blue);color:var(--paper);padding:0 var(--gutter) 48px;di
 #listing [aria-current]{border-left:6px solid var(--blue);padding-left:15px;font-weight:700}
 
 /* Line work */
-.table path{fill:none;stroke:#c1c6d5;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.table path{fill:none;stroke:#bfae8c;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .table .cell{stroke-width:1;pointer-events:all}
 .magazine svg *,.drawing *,.contact svg *,#glyphs svg *{fill:none;stroke:var(--navy);stroke-linecap:round;stroke-linejoin:round}
 .drawing .guide *{stroke-width:1.1;stroke-dasharray:5 7}
@@ -236,14 +238,25 @@ nav a:hover,nav a:focus-visible{text-decoration-color:var(--green);text-decorati
   .readout{grid-template-columns:minmax(0,1fr)}
 }
 @media(forced-colors:active){
-  .top,.dialects svg,.magazine svg,.contact svg,#glyphs svg{forced-color-adjust:none;background:var(--paper)}
+  .mark svg,.top,.dialects svg,.magazine svg,.contact svg,#glyphs svg{forced-color-adjust:none;background:var(--paper)}
   .contact svg{background:var(--blue)}
 }
+
+/* The small JAG in the top left corner of the inner pages. */
+.mark{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 20px;justify-self:start;font:900 1.25rem/1.1 var(--head);text-decoration:none}
+.mark svg{width:clamp(180px,20vw,260px);height:auto}
+.mark svg *{fill:none;stroke:var(--navy);stroke-linecap:round;stroke-linejoin:round}
+.mark .guide *{stroke-width:3;stroke-dasharray:12 16}
+.mark .letter path{stroke-width:20}
+.mark .solid *{stroke:none}
+.mark .blue{fill:var(--blue)}.mark .green{fill:var(--green)}.mark .olive{fill:var(--olive)}
+.mark:is(:hover,:focus-visible) span{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
 
 /* On paper: 12 point text, 1.5 spacing, navy lines, and nothing you would have to press. */
 @media print{
   @page{margin:20mm}
-  body{background:none;font-size:12pt;line-height:1.5}
+  body,.hero,body>header{background:none}
+  body{font-size:12pt;line-height:1.5}
   *,*::before,*::after{animation:none!important}
   .skip,.play,form,video,[role=status],#reveal{display:none!important}
   h1{font-size:44pt}h2{font-size:20pt}h3,.caption h3{font-size:14pt}

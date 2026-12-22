@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!--
+SPDX-FileCopyrightText: Donovan Worrell
+
+SPDX-License-Identifier: Apache-2.0
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pseudochiral phonons in 12 steps | Just a Geek, LLC</title>
+<meta name="description" content="Walk through the mathematics of pseudochiral phonons, one step at a time.">
+<meta name="theme-color" content="#ead7b5">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="phonons.css">
+<script src="walkthrough.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+  <a class="mark" href="../index.html">
+    <svg viewBox="50 64 1100 420" aria-hidden="true" focusable="false">
+      <g class="guide"><path d="M50 410H1150"/><circle cx="170" cy="330" r="112"/><circle cx="950" cy="260" r="186"/></g>
+      <g class="letter"><path d="M250 100V330A80 80 0 0 1 90 330"/><path d="M400 410 560 100 720 410M457 300H663"/><path d="M1056 154A150 150 0 1 0 1100 260H950"/></g>
+      <g class="solid"><path class="blue" d="M560 326a34 34 0 0 1 0 68z"/><circle class="green" cx="90" cy="330" r="18"/><circle class="green" cx="950" cy="260" r="14"/><circle class="olive" cx="250" cy="100" r="14"/></g>
+    </svg>
+    <span>Just a Geek</span>
+  </a>
+  <h1>Phonons in 12 steps</h1>
+  <p>Walk through the mathematics of Donovan Worrell’s paper in 12 steps. Drag the crystal to turn it, or use the buttons under it.</p>
+  <ul class="links"><li><a href="index.html">Play with the newer 3D model</a></li></ul>
+  <noscript><p>The 3D model needs JavaScript. The paper below does not.</p></noscript>
+</header>
+<main id="main" tabindex="-1">
+<div class="model" hidden>
+<div class="visual">
+  <canvas id="view" role="img" aria-label="Schematic crystal"></canvas>
+  <p id="sceneLabel"></p>
+  <div class="play" role="group" aria-label="Turn the model"><button type="button" class="button" data-view="left">Left</button><button type="button" class="button" data-view="right">Right</button><button type="button" class="button" data-view="up">Up</button><button type="button" class="button" data-view="down">Down</button><button type="button" class="button" data-view="closer">Closer</button><button type="button" class="button" data-view="farther">Farther</button></div>
+  <ul class="legend"><li class="blue">two real E<sub>g</sub> coordinates</li><li class="olive">quadrupolar coupling</li><li class="green">octupolar background or mode phase</li></ul>
+</div>
+<section class="lesson" aria-label="Guided steps">
+  <p id="counter"></p>
+  <div class="play"><button type="button" class="button" id="prev">Back</button><button type="button" class="button" id="next">Next</button><button type="button" class="button" id="play">Play</button></div>
+  <label for="steps">Go to step</label>
+  <select id="steps"></select>
+  <div aria-live="polite">
+  <h2 id="heading"></h2>
+  <p id="summary"></p>
+  </div>
+  <div class="equation" role="group" tabindex="0" aria-label="Equation"><div id="math"></div><div class="spoken" id="spoken"></div></div>
+  <p id="details"></p>
+  <div id="note"></div>
+  <div class="controls">
+    <div class="row"><label for="domain">Domain</label><select id="domain"><option value="1">s = +1</option><option value="-1">s = −1</option></select></div>
+    <div class="row"><label for="coupling">Coupling λ</label><input type="range" id="coupling" min="0" max="0.28" step="0.005" value="0.10"><output id="couplingVal"></output></div>
+    <div class="row"><label for="background">Order</label><input type="range" id="background" min="0" max="1" step="0.01" value="0.85"><output id="backgroundVal"></output></div>
+    <div class="row"><label for="phase">Phase</label><input type="range" id="phase" min="0" max="6.283" step="0.01" value="0"><output id="phaseVal"></output></div>
+    <div class="readout" id="readout" aria-live="off"></div>
+  </div>
+</section>
+</div>
+</main>
+<footer>
+  <p><a href="index.html#animation">Watch and listen to the animation</a></p>
+  <p>Companion to Donovan Worrell, <a href="quantum-multipolar-magnetism.pdf"><cite>Quantum Multipolar Magnetism: From Feynman’s Path Integrals to Pseudo-Chiral Lattice Dynamics</cite> (PDF, 3.3 MB)</a>, an independent study draft from October 2026.</p>
+  <p>The source model is by <a href="https://arxiv.org/abs/2506.18978">Sutcliffe, Hart, Chaudhary and Paramekanti</a>, cited as [2] in the paper. Crystal points, octupole marks, arrows and plotted spectra are explanatory symbols, not computed atomic trajectories or experimental data. The displayed values show trends. They are not fitted material parameters.</p>
+</footer>
+</body>
+</html>

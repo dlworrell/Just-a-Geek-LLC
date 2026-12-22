@@ -9,8 +9,8 @@ SPDX-License-Identifier: Apache-2.0
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pseudochiral phonons in 3D | Just a Geek, LLC</title>
-<meta name="description" content="Walk through the mathematics of pseudochiral phonons, one step at a time.">
-<meta name="theme-color" content="#fffdf7">
+<meta name="description" content="Play with a 3D model of hidden magnetism and the way it could make a crystal ring.">
+<meta name="theme-color" content="#ead7b5">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="phonons.css">
@@ -19,38 +19,54 @@ SPDX-License-Identifier: Apache-2.0
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <header>
-  <p><a href="../index.html">Just a Geek</a></p>
+  <a class="mark" href="../index.html">
+    <svg viewBox="50 64 1100 420" aria-hidden="true" focusable="false">
+      <g class="guide"><path d="M50 410H1150"/><circle cx="170" cy="330" r="112"/><circle cx="950" cy="260" r="186"/></g>
+      <g class="letter"><path d="M250 100V330A80 80 0 0 1 90 330"/><path d="M400 410 560 100 720 410M457 300H663"/><path d="M1056 154A150 150 0 1 0 1100 260H950"/></g>
+      <g class="solid"><path class="blue" d="M560 326a34 34 0 0 1 0 68z"/><circle class="green" cx="90" cy="330" r="18"/><circle class="green" cx="950" cy="260" r="14"/><circle class="olive" cx="250" cy="100" r="14"/></g>
+    </svg>
+    <span>Just a Geek</span>
+  </a>
   <h1>Pseudochiral phonons</h1>
-  <p>Walk through the mathematics of Donovan Worrell’s paper in 12 steps. Drag the crystal to turn it, or use the buttons under it.</p>
-  <noscript><p>The 3D model needs JavaScript. The animation, its transcript and the paper below do not.</p></noscript>
+  <p>Some magnets hide. This model shows how their crystals could give them away by the way they ring. Drag the crystal, press Play and move the sliders.</p>
+  <ul class="links"><li><a href="explained.html">Read Donovan’s explanation for family and friends</a></li><li><a href="walkthrough.html">Take the 12-step walkthrough</a></li></ul>
+  <noscript><p>The 3D model needs JavaScript. The explanation, the animation, its transcript and the paper do not.</p></noscript>
 </header>
 <main id="main" tabindex="-1">
 <div class="model" hidden>
 <div class="visual">
-  <canvas id="view" role="img" aria-label="Schematic crystal"></canvas>
+  <canvas id="view" role="img" aria-label="Model of the crystal"></canvas>
   <p id="sceneLabel"></p>
+  <div id="motion"><div class="row"><button type="button" class="button" id="play">Play</button><label for="phase">Phase</label><input type="range" id="phase" min="0" max="6.283" step="0.01" value="0"><output id="phaseOut" for="phase">0.00</output></div></div>
   <div class="play" role="group" aria-label="Turn the model"><button type="button" class="button" data-view="left">Left</button><button type="button" class="button" data-view="right">Right</button><button type="button" class="button" data-view="up">Up</button><button type="button" class="button" data-view="down">Down</button><button type="button" class="button" data-view="closer">Closer</button><button type="button" class="button" data-view="farther">Farther</button></div>
-  <ul class="legend"><li class="blue">two real E<sub>g</sub> coordinates</li><li class="olive">quadrupolar coupling</li><li class="green">octupolar background or mode phase</li></ul>
 </div>
-<section class="lesson" aria-label="Guided steps">
+<section class="lesson" aria-label="Views">
   <p id="counter"></p>
-  <div class="play"><button type="button" class="button" id="prev">Back</button><button type="button" class="button" id="next">Next</button><button type="button" class="button" id="play">Play</button></div>
-  <label for="steps">Go to step</label>
+  <div class="play"><button type="button" class="button" id="prev">Back</button><button type="button" class="button" id="next">Next</button></div>
+  <label for="steps">Go to view</label>
   <select id="steps"></select>
   <div aria-live="polite">
   <h2 id="heading"></h2>
   <p id="summary"></p>
   </div>
-  <div class="equation" role="group" tabindex="0" aria-label="Equation"><div id="math"></div><div class="spoken" id="spoken"></div></div>
-  <p id="details"></p>
-  <div id="note"></div>
+  <div id="speech" hidden><div class="row"><button type="button" class="button" id="speak">Read aloud</button><button type="button" class="button" id="hush">Stop reading</button><label for="rate">Speed</label><select id="rate"><option value="0.65">Slow</option><option value="0.8" selected>Easy</option><option value="1">Normal</option></select></div></div>
   <div class="controls">
-    <div class="row"><label for="domain">Domain</label><select id="domain"><option value="1">s = +1</option><option value="-1">s = −1</option></select></div>
-    <div class="row"><label for="coupling">Coupling λ</label><input type="range" id="coupling" min="0" max="0.28" step="0.005" value="0.10"><output id="couplingVal"></output></div>
-    <div class="row"><label for="background">Order</label><input type="range" id="background" min="0" max="1" step="0.01" value="0.85"><output id="backgroundVal"></output></div>
-    <div class="row"><label for="phase">Phase</label><input type="range" id="phase" min="0" max="6.283" step="0.01" value="0"><output id="phaseVal"></output></div>
-    <div class="readout" id="readout" aria-live="off"></div>
-  </div>
+    <div class="row" data-control="glyph"><label for="glyph">Shape</label><select id="glyph"><option value="o">Octupole</option><option value="x">First quadrupole</option><option value="z">Second quadrupole</option></select></div>
+    <div class="row" data-control="domain"><label for="domain">Domain s</label><select id="domain"><option value="1">+1</option><option value="-1">−1</option></select></div>
+    <div class="row" data-control="mode"><label for="mode">Pattern</label><select id="mode"><option value="1">Q+</option><option value="-1">Q−</option></select></div>
+    <div class="row" data-control="lambda"><label for="lambda">Coupling λ</label><input type="range" id="lambda" min="0" max="0.1" step="0.005" value="0.07"><output id="lambdaOut" for="lambda"></output></div>
+    <div class="row" data-control="field"><label for="field">Field h</label><input type="range" id="field" min="0.04" max="0.18" step="0.005" value="0.12"><output id="fieldOut" for="field"></output></div>
+    <div class="row" data-control="gamma"><label for="gamma">Blur γ</label><input type="range" id="gamma" min="0.002" max="0.03" step="0.001" value="0.006"><output id="gammaOut" for="gamma"></output></div>
+    <div class="row" data-control="spread"><label for="spread">Spread</label><input type="range" id="spread" min="0" max="0.5" step="0.05" value="0.25"><output id="spreadOut" for="spread"></output></div>
+    <div class="row" data-control="inc"><label for="inc">Light in</label><select id="inc"><option value="-1">−</option><option value="1">+</option></select></div>
+    <div class="row" data-control="out"><label for="out">Light out</label><select id="out"><option value="1">+</option><option value="-1">−</option></select></div>
+    </div>
+  <div id="chart"><canvas id="plot" role="img" aria-labelledby="plotText"></canvas><p id="plotText"></p></div>
+  <div id="detail"></div>
+  <details><summary>See the math</summary>
+    <div class="equation" role="group" tabindex="0" aria-label="Equation"><div id="math"></div><div class="spoken" id="spoken"></div></div>
+    <p id="note"></p>
+  </details>
 </section>
 </div>
 <section class="film" id="animation" aria-labelledby="film-title">
@@ -70,7 +86,7 @@ SPDX-License-Identifier: Apache-2.0
 </main>
 <footer>
   <p>Companion to Donovan Worrell, <a href="quantum-multipolar-magnetism.pdf"><cite>Quantum Multipolar Magnetism: From Feynman’s Path Integrals to Pseudo-Chiral Lattice Dynamics</cite> (PDF, 3.3 MB)</a>, an independent study draft from October 2026.</p>
-  <p>The source model is by <a href="https://arxiv.org/abs/2506.18978">Sutcliffe, Hart, Chaudhary and Paramekanti</a>, cited as [2] in the paper. Crystal points, octupole marks, arrows and plotted spectra are explanatory symbols, not computed atomic trajectories or experimental data. The displayed values show trends. They are not fitted material parameters.</p>
+  <p>The source model is by <a href="https://arxiv.org/abs/2506.18978">Sutcliffe, Hart, Chaudhary and Paramekanti</a>, cited as [2] in the paper. The model calculates its curves from the paper’s formulas, in units of the bare vibration frequency. The crystal is an ideal shape, and no value is fitted to a real material. Nobody has measured this splitting yet.</p>
 </footer>
 </body>
 </html>

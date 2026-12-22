@@ -1,122 +1,494 @@
 // SPDX-FileCopyrightText: Donovan Worrell
 //
 // SPDX-License-Identifier: Apache-2.0
-(() => {
-'use strict';
-const NS='http://www.w3.org/1998/Math/MathML';
-const m=(s)=>'<math xmlns="'+NS+'" display="block">'+s+'</math>';
-const mi=x=>'<mi>'+x+'</mi>',mn=x=>'<mn>'+x+'</mn>',mo=x=>'<mo>'+x+'</mo>';
-const sub=(a,b)=>'<msub>'+mi(a)+mi(b)+'</msub>';
-const frac=(a,b)=>'<mfrac><mrow>'+a+'</mrow><mrow>'+b+'</mrow></mfrac>';
-const steps=[
- {name:'1 · Scope: QED and the effective crystal',eq:'(1)',title:'The starting models are different',math:m('<msub><mi>ℒ</mi><mi>QED</mi></msub>'+mo('=')+mo('−')+frac(mn('1'),mn('4'))+sub('F','μν')+'<msup><mi>F</mi><mrow><mi>μ</mi><mi>ν</mi></mrow></msup>'+mo('+')+'<mover><mi>ψ</mi><mo>¯</mo></mover><mo>(</mo><mi>i</mi><msup><mi>γ</mi><mi>μ</mi></msup><msub><mi>D</mi><mi>μ</mi></msub><mo>−</mo><mi>m</mi><mo>)</mo><mi>ψ</mi>'),spoken:'Equation one: the Q E D Lagrangian is background context. It does not derive the crystal Hamiltonian.',summary:'Feynman’s path-integral machinery motivates the method. QED gauge invariance does not determine a particular crystal’s multipoles.',details:'The cube is a visual placeholder for the effective lattice model. The next step begins with the thermal trace actually used for the material problem.',note:'Logical boundary: historical mathematical connection, not a direct QED-to-octupole derivation.',kind:'scope'},
- {name:'2 · Thermal trace and sampled backgrounds',eq:'(2)',title:'Represent the thermal quantum system',math:m(sub('Z','β')+mo('=')+'<mi>Tr</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>β</mi><mi>H</mi></mrow></msup>'+mo('=')+'<msub><mo>∫</mo><mtext>periodic</mtext></msub><mi>𝒟φ</mi><msup><mi>e</mi><mrow><mo>−</mo>'+frac(sub('S','E'),mi('ℏ'))+'</mrow></msup>'),spoken:'Z sub beta equals the trace of e to the minus beta H, represented by an integral over periodic bosonic field configurations weighted by e to the minus S E divided by h bar.',summary:'The imaginary-time path integral represents a quantum thermal trace. Periodicity closes bosonic paths; it does not make the system classical.',details:'Faint copies represent possible local backgrounds. In the source model, classical Monte Carlo samples a slow Weiss-field distribution; quantum pseudospin fluctuations around each background remain in the calculation.',note:'The scattered marks are a schematic ensemble, not Monte Carlo output.',kind:'ensemble'},
- {name:'3 · Local multipoles and E_g phonons',eq:'§ IV',title:'Identify slow pseudospins and fast phonons',math:m('<msub><mi>τ</mi><mi>x</mi></msub><mo>,</mo><msub><mi>τ</mi><mi>z</mi></msub><mo>:</mo><mtext> quadrupoles</mtext><mspace width="1em"/><msub><mi>τ</mi><mi>y</mi></msub><mo>:</mo><mtext> octupole</mtext>'),spoken:'Tau x and tau z label quadrupoles. Tau y labels the octupole.',summary:'Two E_g coordinates form a degenerate phonon pair. The octupole is a property of the pseudospin background.',details:'The blue arrows show the two-dimensional mode-coordinate space. They are not arrows tracing physical circular atom motion. The green marks label local time-reversal-odd order.',note:'Fast phonon versus slow pseudospin is an approximation used by the model.',kind:'doublet'},
- {name:'4 · Hamiltonian',eq:'(3)',title:'Separate the pieces of the model',math:m(mi('H')+mo('=')+sub('H','sp')+mo('+')+sub('H','ph')+mo('+')+sub('H','sp−ph')),spoken:'H equals pseudospin Hamiltonian plus phonon Hamiltonian plus pseudospin-phonon interaction.',summary:'The effective Hamiltonian has a pseudospin sector, a phonon sector, and a symmetry-allowed interaction.',details:'The source’s microscopic assumptions, not the QED equation, specify these terms.',note:'The model is for selected non-Kramers doublet materials; this view is not a unit-cell reconstruction.',kind:'hamiltonian'},
- {name:'5 · Linear quadrupole vertex',eq:'(4)',title:'Couple E_g displacement to quadrupoles',math:m(sub('H','sp−ph')+mo('=')+mo('−')+mi('λ')+'<munder><mo>∑</mo><mi>i</mi></munder><munder><mo>∑</mo><mrow><mi>ℓ</mi><mo>=</mo><mi>x</mi><mo>,</mo><mi>z</mi></mrow></munder><mo>(</mo><msub><mi>b</mi><mrow><mi>i</mi><mi>ℓ</mi></mrow></msub><mo>+</mo><msubsup><mi>b</mi><mrow><mi>i</mi><mi>ℓ</mi></mrow><mo>†</mo></msubsup><mo>)</mo><msub><mi>τ</mi><mrow><mi>i</mi><mi>ℓ</mi></mrow></msub>'),spoken:'The interaction is minus lambda, summed over sites i and quadrupole coordinates ell equals x and z, times the phonon displacement operator times tau i ell.',summary:'The permitted linear vertex connects phonon displacement to τₓ and τ_z. There is no direct linear displacement–τᵧ vertex in this model.',details:'Olive links appear only between the E_g coordinates and quadrupolar response. Changing λ below adjusts their illustrative strength.',note:'This is the crucial distinction between quadrupolar coupling and indirect octupolar influence.',kind:'vertex'},
- {name:'6 · Integrate quantum fluctuations',eq:'§ V',title:'The second-order correlator changes the phonon kernel',math:m(sub('S','eff')+mo('=')+sub('S','ph')+mo('+')+'<mo>⟨</mo>'+sub('S','int')+'<mo>⟩</mo>'+mo('−')+frac(mn('1'),mn('2'))+'<mo>(</mo><mo>⟨</mo><msubsup><mi>S</mi><mi>int</mi><mn>2</mn></msubsup><mo>⟩</mo><mo>−</mo><msup><mrow><mo>⟨</mo>'+sub('S','int')+'<mo>⟩</mo></mrow><mn>2</mn></msup><mo>)</mo><mo>+</mo><mi>O</mi><mo>(</mo><msup><mi>λ</mi><mn>3</mn></msup><mo>)</mo>'),spoken:'The effective action is the phonon action plus the mean interaction, minus one half times the connected second-order interaction correlator, plus terms of order lambda cubed.',summary:'Two quadrupole vertices form a connected response. Octupolar order enters through the background-dependent quadrupolar correlator.',details:'The olive bridge illustrates a correlation, not a direct octupole-to-displacement coupling. Thermal averaging of local response follows the sampled backgrounds.',note:'The first-order term shifts equilibrium; the connected second-order term modifies the quadratic phonon kernel.',kind:'correlator'},
- {name:'7 · Inverse response and self-energy',eq:'(5)–(6)',title:'An antisymmetric mixing term splits the pair',math:m('<msub><mi>Σ</mi><mi>s</mi></msub><mo>(</mo><mi>z</mi><mo>;</mo><mi>h</mi><mo>)</mo><mo>=</mo>'+frac('<mn>4</mn><mi>S</mi><msup><mi>λ</mi><mn>2</mn></msup>','<msup><mi>z</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><msup><mi>h</mi><mn>2</mn></msup>')+'<mo>(</mo><mtable><mtr><mtd><mn>2</mn><mi>h</mi></mtd><mtd><mo>−</mo><mn>2</mn><mi>i</mi><mi>s</mi><mi>z</mi></mtd></mtr><mtr><mtd><mn>2</mn><mi>i</mi><mi>s</mi><mi>z</mi></mtd><mtd><mn>2</mn><mi>h</mi></mtd></mtr></mtable><mo>)</mo>'),spoken:'Sigma sub s of z and h equals four S lambda squared divided by z squared minus four h squared, times a two by two matrix. Diagonal entries are two h. Upper-right is minus two i s z. Lower-left is plus two i s z.',summary:'The self-energy has equal diagonal entries and frequency-dependent imaginary off-diagonal mixing. Reversing domain s reverses the mixing signs.',details:'The split spectral markers are illustrative. The exact peaks follow the poles of the inverse Green function, with damping and thermal averages required for a realistic spectrum.',note:'The plotted splitting and slider values are pedagogical, not a numerical fit to a candidate material.',kind:'kernel'},
- {name:'8 · Eigenvectors and splitting',eq:'(7), App. A',title:'Diagonalize the two-dimensional response',math:m('<msup><mi>Q</mi><mo>±</mo></msup><mo>=</mo>'+frac('<msub><mi>Q</mi><mi>x</mi></msub><mo>±</mo><mi>i</mi><msub><mi>Q</mi><mi>z</mi></msub>','<msqrt><mn>2</mn></msqrt>')),spoken:'Q plus or minus equals Q x plus or minus i times Q z, all divided by the square root of two.',summary:'The eigenvectors are complex combinations of two real E_g coordinates. Opposite domains reverse which branch has the higher frequency.',details:'The phase markers live in mode-coordinate space. The lattice points only pulse along a single fixed schematic direction; no atom is shown orbiting. The appendix gives a weak-coupling estimate for the branch separation.',note:'Pseudochirality here means a symmetry phase pattern. It does not mean ordinary circular atomic motion or physical angular momentum.',kind:'eigen'},
- {name:'9 · Crystal rotation and pseudo-angular momentum',eq:'§ VI',title:'Classify modes under a threefold rotation',math:m('<msubsup><mi>C</mi><mn>3</mn><mrow><mo>[</mo><mn>111</mn><mo>]</mo></mrow></msubsup><msup><mi>Q</mi><mo>±</mo></msup><mo>=</mo><msup><mi>e</mi><mrow><mo>±</mo><mi>i</mi><mn>2</mn><mi>π</mi><mo>/</mo><mn>3</mn></mrow></msup><msup><mi>Q</mi><mo>±</mo></msup>'),spoken:'A threefold rotation about the chosen cubic one-one-one axis multiplies Q plus and Q minus by opposite complex phase factors, e to plus or minus i two pi over three.',summary:'Opposite C₃ eigenvalues assign opposite crystal-rotation pseudo-angular momentum about [111].',details:'The diagonal line is the selected [111] axis. The axis illustrates a symmetry operation in the model basis, not physical rotation of atoms through time.',note:'The sign convention depends on the chosen diagonal and basis. Pseudo-angular momentum is a crystal quantum number.',kind:'rotation'},
- {name:'10 · Raman tensors and [111] frame',eq:'§ VII',title:'Rotate the Raman tensors into the optical frame',math:m('<msup><mi>R</mi><mo>′</mo></msup><mo>=</mo><mi>U</mi><mi>R</mi><msup><mi>U</mi><mi>𝖳</mi></msup><mspace width="1em"/><msup><mi>R</mi><mo>′</mo></msup><mo>(</mo><msup><mi>Q</mi><mo>±</mo></msup><mo>)</mo><mo>=</mo>'+frac('<msup><mi>R</mi><mo>′</mo></msup><mo>(</mo><msubsup><mi>E</mi><mi>g</mi><mi>a</mi></msubsup><mo>)</mo><mo>±</mo><mi>i</mi><msup><mi>R</mi><mo>′</mo></msup><mo>(</mo><msubsup><mi>E</mi><mi>g</mi><mi>b</mi></msubsup><mo>)</mo>','<msqrt><mn>2</mn></msqrt>')),spoken:'R prime equals U R U transpose. The rotated tensor for Q plus or minus is the rotated E g a tensor plus or minus i times the rotated E g b tensor, all divided by the square root of two.',summary:'Start with the two real E_g Raman tensors, rotate the coordinates to [111], then form the same complex combinations used for the mode eigenvectors.',details:'In the crystal axes the source writes R(E_g a) as diag(square root of three a, minus square root of three a, zero), and R(E_g b) as diag(minus a, minus a, two a). The coefficient a depends on frequency and separates into a⁺ and a⁻ when time reversal is broken.',note:'Rotating the tensor changes the optical coordinate frame; the diagonal line is the [111] propagation axis.',kind:'tensor'},
- {name:'11 · Helicity-resolved Raman readout',eq:'§ VII',title:'Separate the modes in polarization channels',math:m('<msup><mi>I</mi><mo>±</mo></msup><mo>∝</mo><msup><mrow><mo>|</mo><msubsup><mi>e</mi><mi>s</mi><mo>†</mo></msubsup><msup><mi>R</mi><mo>′</mo></msup><mo>(</mo><msup><mi>Q</mi><mo>±</mo></msup><mo>)</mo><msub><mi>e</mi><mi>i</mi></msub><mo>|</mo></mrow><mn>2</mn></msup>'),spoken:'Raman intensity for a mode is proportional to the squared magnitude of scattered-light polarization conjugate, times the rotated mode Raman tensor, times incident-light polarization.',summary:'With [111] backscattering, the model predicts zero ideal co-circular intensity and Q⁺ and Q⁻ in opposite cross-circular channels.',details:'Two colored spectral peaks represent the polarization-resolved measurement. The channel labels follow the source’s incident/scattered convention. A split spectrum by itself is insufficient because quadrupolar order can also lift E_g degeneracy.',note:'This is a proposed signal. Linewidth, domains, temperature dependence, and independent phase identification must be tested experimentally.',kind:'raman'},
- {name:'12 · Device outlook',eq:'§ VIII',title:'What a memory test would require',math:m('<mtext>write</mtext><mo>→</mo><mtext>retain</mtext><mo>→</mo><mtext>resolve domain</mtext><mo>→</mo><mtext>read</mtext>'),spoken:'A proposed memory would require writing a domain, retaining it, resolving it spatially, and reading it reliably.',summary:'Domain reversal could swap the frequency ordering of the pseudochiral modes, suggesting a possible optical bit readout.',details:'No memory cell or quantum transducer is demonstrated. Writing, retention, spatial resolution, error rates, noise, temperature, and coherent conversion remain separate experiments.',note:'The visualization ends where the theoretical result ends; its device scene is a research checklist.',kind:'outlook'}
+//
+// Donovan's computational model of the paper, in 16 views. The formulas are the
+// ones in the Wolfram notebook that goes with it. Energies are in units of the
+// bare phonon frequency, with S = 1/2. Nothing is fitted to a real material.
+"use strict";
+
+const VIEWS = [
+  {"title": "Scope and effective model", "plain": "This is the crystal: one magnetic atom in the middle and six oxygen atoms around it. The model starts from the crystal’s own symmetry.", "note": "Paper section I-II, Eq. (1). QED is historical context. The crystal Hamiltonian requires local-doublet, exchange and symmetry information; it is not derived from gauge invariance here.", "math": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><msub><mi>ℒ</mi><mi>QED</mi></msub><mo>=</mo><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac><msub><mi>F</mi><mi>μν</mi></msub><msup><mi>F</mi><mrow><mi>μ</mi><mi>ν</mi></mrow></msup><mo>+</mo><mover><mi>ψ</mi><mo>¯</mo></mover><mo>(</mo><mi>i</mi><msup><mi>γ</mi><mi>μ</mi></msup><msub><mi>D</mi><mi>μ</mi></msub><mo>−</mo><mi>m</mi><mo>)</mo><mi>ψ</mi></math>", "spoken": "Equation one: the Q E D Lagrangian is background context. It does not derive the crystal Hamiltonian."},
+  {"title": "Thermal trace and periodic paths", "plain": "Heat makes many histories possible at once. Each loop here is one of them, and every loop ends where it began.", "note": "Paper section III, Eq. (2). The plotted periodic paths are illustrative bosonic configurations, not Monte Carlo samples. Imaginary time is not physical time. Periodic closure enforces a trace, not classical dynamics.", "math": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><msub><mi>Z</mi><mi>β</mi></msub><mo>=</mo><mi>Tr</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>β</mi><mi>H</mi></mrow></msup><mo>=</mo><msub><mo>∫</mo><mtext>periodic</mtext></msub><mi>𝒟φ</mi><msup><mi>e</mi><mrow><mo>−</mo><mfrac><mrow><msub><mi>S</mi><mi>E</mi></msub></mrow><mrow><mi>ℏ</mi></mrow></mfrac></mrow></msup></math>", "spoken": "Z sub beta equals the trace of e to the minus beta H, represented by an integral over periodic bosonic field configurations weighted by e to the minus S E divided by h bar."},
+  {"title": "Quadrupoles and octupoles", "plain": "An ordinary magnet is like an arrow. These shapes are what is left when there is no arrow. Choose the octupole to see the hidden one.", "note": "Paper section IV and VI. This surface is a polynomial in angular-momentum direction space: quadrupoles are quadratic, the octupole is cubic. It is not a charge-density or real-space orbital plot. J is axial under inversion. Time reversal changes J to -J.", "math": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><msub><mi>τ</mi><mi>x</mi></msub><mo>∼</mo><msup><msub><mi>J</mi><mi>x</mi></msub><mn>2</mn></msup><mo>−</mo><msup><msub><mi>J</mi><mi>y</mi></msub><mn>2</mn></msup><mspace width=\"1.2em\"/><msub><mi>τ</mi><mi>z</mi></msub><mo>∼</mo><mn>3</mn><msup><msub><mi>J</mi><mi>z</mi></msub><mn>2</mn></msup><mo>−</mo><msup><mi>J</mi><mn>2</mn></msup><mspace width=\"1.2em\"/><msub><mi>τ</mi><mi>y</mi></msub><mo>∼</mo><mtext>sym</mtext><mo>(</mo><msub><mi>J</mi><mi>x</mi></msub><msub><mi>J</mi><mi>y</mi></msub><msub><mi>J</mi><mi>z</mi></msub><mo>)</mo></math>", "spoken": "Tau x goes as J x squared minus J y squared. Tau z goes as three J z squared minus J squared. Tau y goes as the symmetrized product of J x, J y and J z."},
+  {"title": "Two real Eg displacement patterns", "plain": "The cage can stretch in two different ways. Press Play and watch every atom slide in and out on its own straight line.", "note": "Paper section IV. Ideal six-ligand octahedron: normalized radial Eg basis X=(1,-1,0)/2, Z=(-1,-1,2)/√12. Opposite ligands move oppositely along their bonds. This is a symmetry construction, not a material-specific eigenvector calculation.", "math": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><msub><mi>e</mi><mi>x</mi></msub><mo>=</mo><mfrac><mrow><mo>(</mo><mn>1</mn><mo>,</mo><mo>−</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>)</mo></mrow><mn>2</mn></mfrac><mo>,</mo><msub><mi>e</mi><mi>z</mi></msub><mo>=</mo><mfrac><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>,</mo><mo>−</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>)</mo></mrow><msqrt><mn>12</mn></msqrt></mfrac></math>", "spoken": "The first basis pattern is one, minus one, zero, divided by two. The second is minus one, minus one, two, divided by the square root of twelve."},
+  {"title": "Hamiltonian and allowed vertex", "plain": "The hidden magnetism cannot push on the atoms directly. The rules of time reversal forbid it. Only the four-lobed quadrupoles can.", "note": "Paper equation (3)-(4). H=Hsp+Hph+Hsp-ph; Hsp-ph=-λ(Qx τₓ+Qz τ𝓏). Q and quadrupoles are time-even. τᵧ is time-odd, so a direct linear Q τᵧ vertex is excluded in this setting.", "math": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><msub><mi>H</mi><mi>sp−ph</mi></msub><mo>=</mo><mo>−</mo><mi>λ</mi><mo>(</mo><msub><mi>Q</mi><mi>x</mi></msub><msub><mi>τ</mi><mi>x</mi></msub><mo>+</mo><msub><mi>Q</mi><mi>z</mi></msub><msub><mi>τ</mi><mi>z</mi></msub><mo>)</mo></math>", "spoken": "The interaction equals minus lambda, times Q x tau x plus Q z tau z."},
+  {"title": "Connected second-order response", "plain": "So the hidden order works through a go-between. It takes two pushes, one after the other, for the vibration to feel it.", "note": "Paper section V. -log ⟨exp(−Sint)⟩ = ⟨Sint⟩ - (⟨Sint²⟩-⟨Sint⟩²)/2 + ... . The connected two-vertex quadrupole correlator supplies the quadratic kernel. The first cumulant shifts equilibrium; the second produces self-energy.", "math": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><msub><mi>S</mi><mi>eff</mi></msub><mo>=</mo><msub><mi>S</mi><mi>ph</mi></msub><mo>+</mo><mo>⟨</mo><msub><mi>S</mi><mi>int</mi></msub><mo>⟩</mo><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>(</mo><mo>⟨</mo><msubsup><mi>S</mi><mi>int</mi><mn>2</mn></msubsup><mo>⟩</mo><mo>−</mo><msup><mrow><mo>⟨</mo><msub><mi>S</mi><mi>int</mi></msub><mo>⟩</mo></mrow><mn>2</mn></msup><mo>)</mo><mo>+</mo><mi>O</mi><mo>(</mo><msup><mi>λ</mi><mn>3</mn></msup><mo>)</mo></math>", "spoken": "The effective action is the phonon action plus the mean interaction, minus one half times the connected second-order interaction correlator, plus terms of order lambda cubed."},
+  {"title": "Self-energy and domain reversal", "plain": "Think of this as a correction to the springs between the atoms. Flip the domain and part of the correction changes sign.", "note": "Paper equation (5)-(6). Σ=2 λ²/(z²-4h²) {{2h,-2isz},{2isz,2h}}, with S=1/2. The real/imaginary entries use z=ω+i γ. Reversing s flips the off-diagonal entries. γ is phenomenological broadening.", "math": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><msub><mi>Σ</mi><mi>s</mi></msub><mo>=</mo><mfrac><mrow><mn>2</mn><msup><mi>λ</mi><mn>2</mn></msup></mrow><mrow><msup><mi>z</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><msup><mi>h</mi><mn>2</mn></msup></mrow></mfrac><mo>(</mo><mtable><mtr><mtd><mn>2</mn><mi>h</mi></mtd><mtd><mo>−</mo><mn>2</mn><mi>i</mi><mi>s</mi><mi>z</mi></mtd></mtr><mtr><mtd><mn>2</mn><mi>i</mi><mi>s</mi><mi>z</mi></mtd><mtd><mn>2</mn><mi>h</mi></mtd></mtr></mtable><mo>)</mo></math>", "spoken": "Sigma sub s equals two lambda squared, divided by z squared minus four h squared, times a two by two matrix. The diagonal entries are two h. The upper right is minus two i s z. The lower left is plus two i s z."},
+  {"title": "Complex modes, straight atomic paths", "plain": "The two stretches now take turns, a quarter step apart. The pattern goes around, but no atom does.", "note": "Paper equation (7). q=(1,ip)/√2, p=±1. Real displacements are Re[(ex+ip ez) exp(-it)]/√2. Each ligand moves along one fixed bond: u × du/dt=0 individually. A circle in Q-coordinate space is not an atomic orbit.", "math": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><msub><mi>Q</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>Q</mi><mi>x</mi></msub><mo>+</mo><mi>i</mi><mi>p</mi><msub><mi>Q</mi><mi>z</mi></msub></mrow><msqrt><mn>2</mn></msqrt></mfrac></math>", "spoken": "Q p equals Q x plus i p Q z, divided by the square root of two. The sign p is plus one or minus one."},
+  {"title": "Threefold rotation and PAM", "plain": "Turn the crystal by a third of a turn. The pattern looks the same, only earlier or later. The gold outlines show the turned shape.", "note": "Paper section VI. Active +120 degree rotation about [111] sends x to y to z. In our Eg basis D={{-1/2,√3/2},{-√3/2,-1/2}}. D vₚ=exp(ip 2π/3)vₚ. The rotated instantaneous shape is a phase shift, not a movie of atoms rotating about [111].", "math": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><msubsup><mi>C</mi><mn>3</mn><mrow><mo>[</mo><mn>111</mn><mo>]</mo></mrow></msubsup><msup><mi>Q</mi><mo>±</mo></msup><mo>=</mo><msup><mi>e</mi><mrow><mo>±</mo><mi>i</mi><mn>2</mn><mi>π</mi><mo>/</mo><mn>3</mn></mrow></msup><msup><mi>Q</mi><mo>±</mo></msup></math>", "spoken": "A threefold rotation about the chosen cubic one-one-one axis multiplies Q plus and Q minus by opposite complex phase factors, e to plus or minus i two pi over three."},
+  {"title": "Exact poles and weak-coupling estimate", "plain": "The two patterns now ring at slightly different notes. Move the sliders to pull the notes apart.", "note": "Paper appendix A. Find the phonon-like root near 1 of (1-w)(w²-4h²)-4 λ²(h+p s w)=0. Reject self-energy singularities. Compare with δₚ=-4 λ²(h+p s)/(1-4h²); splitting approximately 8 λ²/abs(1-4h²). Controls stay far from 2h=1.", "math": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>ΔΩ</mi><mo>≈</mo><mfrac><mrow><mn>8</mn><msup><mi>λ</mi><mn>2</mn></msup></mrow><mrow><mo>|</mo><mn>1</mn><mo>−</mo><mn>4</mn><msup><mi>h</mi><mn>2</mn></msup><mo>|</mo></mrow></mfrac></math>", "spoken": "The splitting is about eight lambda squared, divided by the size of one minus four h squared."},
+  {"title": "Raman tensors in the [111] frame", "plain": "Light comes in along the corner-to-corner line. This view sets up how the crystal answers to twisted light.", "note": "Paper section VII. U has rows (1,-1,0)/√2, (1,1,-2)/√6, (1,1,1)/√3. R'=U R U^T. Ra=diag(√3,-√3,0), Rb=diag(-1,-1,2); common amplitude a=1. Rₚ'=(Ra'+ip Rb')/√2.", "math": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><msup><mi>R</mi><mo>′</mo></msup><mo>=</mo><mi>U</mi><mi>R</mi><msup><mi>U</mi><mi>𝖳</mi></msup><mspace width=\"1em\"/><msup><mi>R</mi><mo>′</mo></msup><mo>(</mo><msup><mi>Q</mi><mo>±</mo></msup><mo>)</mo><mo>=</mo><mfrac><mrow><msup><mi>R</mi><mo>′</mo></msup><mo>(</mo><msubsup><mi>E</mi><mi>g</mi><mi>a</mi></msubsup><mo>)</mo><mo>±</mo><mi>i</mi><msup><mi>R</mi><mo>′</mo></msup><mo>(</mo><msubsup><mi>E</mi><mi>g</mi><mi>b</mi></msubsup><mo>)</mo></mrow><mrow><msqrt><mn>2</mn></msqrt></mrow></mfrac></math>", "spoken": "R prime equals U R U transpose. The rotated tensor for Q plus or minus is the rotated E g a tensor plus or minus i times the rotated E g b tensor, all divided by the square root of two."},
+  {"title": "Polarization-resolved spectrum", "plain": "Send in light that twists one way and look for light that twists the other way. Each choice picks out one note. Same twist in and out shows nothing.", "note": "Paper section VII. Fixed-frame Jones vectors e_c=(1,ic,0)/√2; intensity factor |e_out dagger Rₚ' e_in|². In this convention Q+ selects in=-, out=+ and Q- selects in=+, out=-. Both co-circular factors vanish. These are fixed optical-frame labels; propagation-referenced helicity reverses for the outgoing beam. Absolute intensity and frequency-dependent a are not fitted.", "math": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><msub><mi>I</mi><mi>p</mi></msub><mo>∝</mo><msup><mrow><mo>|</mo><msubsup><mi>e</mi><mtext>out</mtext><mo>†</mo></msubsup><msub><mi>R</mi><mi>p</mi></msub><msub><mi>e</mi><mtext>in</mtext></msub><mo>|</mo></mrow><mn>2</mn></msup></math>", "spoken": "The intensity of mode p is proportional to the squared size of e out dagger, times R p, times e in."},
+  {"title": "Quadrupolar comparison", "plain": "Careful: quadrupoles can split the note too. Here both peaks show up in both crossed settings, so two peaks alone prove nothing.", "note": "Paper table 1. Illustrative real-mode comparison: choose a static real diagonal kernel perturbation ±d. Both real Eg modes have equal weight in each cross-circular channel. A frequency doublet alone cannot identify octupolar order. This comparison is not the source's full quadrupolar self-energy.", "math": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><msub><mi>Ω</mi><mi>±</mi></msub><mo>=</mo><mn>1</mn><mo>±</mo><mi>d</mi></math>", "spoken": "The two real modes sit at one plus d and one minus d."},
+  {"title": "Averaging response versus inverse kernel", "plain": "Real crystals are not perfectly even. Averaging the answers is different from answering the average. Raise the field and the spread to pull the two curves apart.", "note": "Paper section III and V. Two illustrative positive field magnitudes h(1±r) with equal weights. Local response: ⟨K⁻¹⟩. Coherent response: ⟨K⟩⁻¹. They generally differ. r is field spread, not temperature; this is not a thermodynamic phase diagram or a Monte Carlo reproduction.", "math": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mo>⟨</mo><msup><mi>K</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>⟩</mo><mo>≠</mo><msup><mrow><mo>⟨</mo><mi>K</mi><mo>⟩</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup></math>", "spoken": "The average of the inverse of K is not the same as the inverse of the average of K."},
+  {"title": "Coherent pump-probe beating", "plain": "Pluck one stretch and the motion passes to the other, then back again, like two linked pendulums.", "note": "Paper section VIII B. Reduced two-phonon-mode propagation: exp(-γ t)[v+ v+ dagger exp(-i Ω+ t)+v- v- dagger exp(-i Ω- t)](1,0). Real coordinates yield a beating displacement; envelopes quantify transfer. This uses phonon-like poles with unit residues, not the full source pump-probe calculation.", "math": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>Q</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mtext>Re</mtext><munder><mo>∑</mo><mi>p</mi></munder><msub><mi>v</mi><mi>p</mi></msub><msubsup><mi>v</mi><mi>p</mi><mo>†</mo></msubsup><msup><mi>e</mi><mrow><mo>−</mo><mi>i</mi><msub><mi>Ω</mi><mi>p</mi></msub><mi>t</mi></mrow></msup><mi>Q</mi><mo>(</mo><mn>0</mn><mo>)</mo></math>", "spoken": "Q at time t is the real part of a sum over both modes. Each mode turns at its own frequency."},
+  {"title": "Device outlook and evidence boundary", "plain": "Two domains could stand for 0 and 1, and light could read them. Nobody has built that. The table shows what is still missing.", "note": "Paper section VIII and conclusion. The binary domains swap spectral ordering. This is a readout concept only. Writing, retention, spatial addressing, read disturbance, error rates and transduction efficiency/noise are unmodeled and need experiments. No simulated device performance is claimed.", "math": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mtext>write</mtext><mo>→</mo><mtext>retain</mtext><mo>→</mo><mtext>resolve domain</mtext><mo>→</mo><mtext>read</mtext></math>", "spoken": "A proposed memory would require writing a domain, retaining it, resolving it spatially, and reading it reliably."},
 ];
-const el=id=>document.getElementById(id),canvas=el('view'),ctx=canvas.getContext('2d');
-document.querySelector('.model').hidden=false;
-let index=0,playing=false,t=0,last=performance.now(),yaw=-.65,pitch=.40,zoom=1,drag=null;
-steps.forEach((s,i)=>{let opt=document.createElement('option');opt.value=i;opt.textContent=s.name;el('steps').append(opt)});
-function update(){
- const s=steps[index];el('heading').textContent=s.title;el('summary').textContent=s.summary;el('details').textContent=s.details;el('math').innerHTML=s.math;el('spoken').textContent=s.spoken;el('note').textContent=s.note;
- el('counter').textContent='Step '+(index+1)+' of '+steps.length;el('steps').value=index;el('prev').disabled=index===0;el('next').disabled=index===steps.length-1;el('sceneLabel').textContent=(s.eq.startsWith('(')?'Equation ':'Paper ')+s.eq+' · '+s.kind;
- el('view').setAttribute('aria-label',s.title+'. '+s.summary+' '+s.note);
- el('couplingVal').textContent=Number(el('coupling').value).toFixed(3);
- el('backgroundVal').textContent=Math.round(el('background').value*100)+'%';
- el('phaseVal').textContent=(t%(2*Math.PI)).toFixed(2)+' rad';
- const l=+el('coupling').value,o=+el('background').value,d=+el('domain').value;
- const estimate=8*l*l/(Math.abs(1-4*.28*.28));
- const which=d>0?'Q⁻':'Q⁺';
- redraw();
- el('readout').textContent=index<6?'Explore the local background, coupling, and phase. Values are dimensionless illustrative controls.':
-  s.kind==='outlook'?'Candidate bit: domain '+(d>0?'+1':'−1')+'; optical readout would need experimental validation.':
-  'Illustrative weak-coupling scale ΔΩ ≈ '+estimate.toFixed(3)+' Ω₀ at S = ½, h = 0.28 Ω₀; order slider scales the drawn contrast only. Domain '+(d>0?'+1':'−1')+' swaps the branch ordering; '+which+' is shown high.';
-}
-el('prev').onclick=()=>{if(index){index--;update()}};
-el('next').onclick=()=>{if(index<steps.length-1){index++;update()}};
-el('steps').onchange=e=>{index=+e.target.value;update()};
-el('play').onclick=()=>{playing=!playing;el('play').textContent=playing?'Pause':'Play';last=performance.now();redraw()};
-el('domain').onchange=update;el('coupling').oninput=update;el('background').oninput=update;
-el('phase').oninput=e=>{t=+e.target.value;update()};
-canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY,yaw,pitch];canvas.setPointerCapture(e.pointerId)};
-canvas.onpointermove=e=>{if(drag){yaw=drag[2]+(e.clientX-drag[0])*.008;pitch=Math.max(-1.25,Math.min(1.25,drag[3]+(e.clientY-drag[1])*.008));redraw()}};
-canvas.onpointerup=()=>drag=null;canvas.onpointercancel=()=>drag=null;
-// Every way to turn the model by dragging also has a button.
-const views={left:()=>{yaw-=.25},right:()=>{yaw+=.25},up:()=>{pitch=Math.min(1.25,pitch+.2)},down:()=>{pitch=Math.max(-1.25,pitch-.2)},closer:()=>{zoom=Math.min(2.2,zoom*1.2)},farther:()=>{zoom=Math.max(.55,zoom/1.2)}};
-document.querySelectorAll('[data-view]').forEach(b=>{b.onclick=()=>{views[b.dataset.view]();redraw()}});
-function resize(){let r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(r.width*d));canvas.height=Math.max(1,Math.round(r.height*d));ctx.setTransform(d,0,0,d,0,0);redraw()}
-new ResizeObserver(resize).observe(canvas);
-const blue='#1e4099',gold='#77723f',pink='#4f7d17',ink='#002069';
-let queued=false;
-function redraw(){if(!queued){queued=true;requestAnimationFrame(draw)}}
-function project(p,w,h){
- const [x,y,z]=p,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
- const a=x*cy-z*sy,b=x*sy+z*cy,v=y*cp-b*sp,depth=y*sp+b*cp;
- const k=Math.min(w,h)*.25*zoom/(1+depth*.12);
- return [w*.48+a*k,h*.47-v*k,k,depth];
-}
-function line(a,b,color,width=1,alpha=1){ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.globalAlpha=1}
-function dot(p,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(p[0],p[1],r,0,7);ctx.fill()}
-function label(txt,x,y,color=ink,size=14){ctx.font=size+'px "Atkinson Hyperlegible Next",Verdana,sans-serif';ctx.fillStyle=color;ctx.fillText(txt,x,y)}
-function arrow(a,b,color,width=2){line(a,b,color,width);let th=Math.atan2(b[1]-a[1],b[0]-a[0]);line(b,[b[0]-10*Math.cos(th-.45),b[1]-10*Math.sin(th-.45)],color,width);line(b,[b[0]-10*Math.cos(th+.45),b[1]-10*Math.sin(th+.45)],color,width)}
-function draw(now){
- queued=false;const dt=Math.min(.05,(now-last)/1000);last=now;
- if(playing){t=(t+dt*1.1)%(2*Math.PI);el('phase').value=t.toFixed(2);el('phaseVal').textContent=t.toFixed(2)+' rad'}
- const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
- ctx.clearRect(0,0,w,h);const mode=steps[index].kind,domain=+el('domain').value,order=+el('background').value,lambda=+el('coupling').value;
- const P=p=>project(p,w,h);
- const box=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]];
- const edges=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
- edges.forEach(([i,j])=>line(P(box[i]),P(box[j]),ink,1,.45));
- for(let z=-1;z<=1;z++)for(let y=-1;y<=1;y++)for(let x=-1;x<=1;x++){
-  let p=[x*.73,y*.73,z*.73],phase=(x+y+z)*.9;
-  let shift=(mode==='doublet'||mode==='vertex'||mode==='correlator'||mode==='kernel'||mode==='eigen'||mode==='rotation'||mode==='raman') ? .035*Math.cos(t+phase):0;
-  // Each schematic site oscillates along one fixed local line: no circular atomic path.
-  let pp=P([p[0]+shift,p[1],p[2]]);
-  dot(pp,Math.max(2.2,3.6*zoom/(1+pp[3]*.1)),x===0&&y===0&&z===0?gold:ink);
-  if(mode==='ensemble'||mode==='doublet'||mode==='hamiltonian'||mode==='outlook'){
-    const coherence=mode==='ensemble'?order:(mode==='outlook'?1:order*.8),pol=(Math.sin(x*12.4+y*6.7+z*10.9)>1-2*coherence)?domain:-domain;
-    let dx=8*pol,dy=-7*pol;line([pp[0]-dx*.5,pp[1]-dy*.5],[pp[0]+dx*.5,pp[1]+dy*.5],pol>0?pink:'#5b6b94',2,0.4+coherence*.5);
+
+{
+  const $ = (id) => document.getElementById(id);
+  const scene = $("view");
+  const ctx = scene.getContext("2d");
+  const chart = $("plot");
+  const px = chart.getContext("2d");
+  const BLUE = "#1e4099";
+  const GREEN = "#4f7d17";
+  const OLIVE = "#77723f";
+  const INK = "#002069";
+  const FAINT = "#8b97b8";
+  const MODE = [BLUE, GREEN];
+  const TAU = 2 * Math.PI;
+
+  /* Which controls each view uses. The rest stay out of the way. */
+  const CONTROLS = [
+    "", "", "glyph domain", "mode", "mode", "mode", "domain lambda field gamma", "mode", "mode",
+    "domain lambda field gamma", "inc out", "domain lambda field gamma inc out", "mode gamma inc out",
+    "mode domain lambda field gamma spread", "lambda field gamma", "domain lambda inc out",
+  ].map((names) => names.split(" "));
+  const STILL = [0, 1, 2, 10, 15]; // views without motion
+  const NO_CHART = [0, 2, 3, 4];
+
+  let n = 7;
+  let t = 0;
+  let playing = false;
+  let yaw = -0.65;
+  let pitch = 0.38;
+  let zoom = 1;
+  let drag = null;
+  let last = 0;
+  let queued = false;
+
+  /* ---------- The physics ---------- */
+  const ex = [0.5, -0.5, 0];
+  const ez = [-1, -1, 2].map((x) => x / Math.sqrt(12));
+  const sites = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+  const value = (id) => Number($(id).value);
+  const settings = () => ({
+    l: value("lambda"), h: value("field"), s: value("domain"), p: value("mode"),
+    g: value("gamma"), r: value("spread"), ci: value("inc"), co: value("out"),
+  });
+
+  // Complex numbers are [real, imaginary].
+  const add = (a, b) => [a[0] + b[0], a[1] + b[1]];
+  const mul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
+  const scale = (a, k) => a.map((x) => x * k);
+  const div = (a, b) => {
+    const d = b[0] ** 2 + b[1] ** 2;
+    return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d];
+  };
+  function kernel(w, h, l, s, p, g = 0) {
+    if (l === 0) return [1 - w, -g];
+    const z = [w, g];
+    const below = add(mul(z, z), [-4 * h * h, 0]);
+    const sigma = scale(div(add([h, 0], scale(z, p * s)), below), 4 * l * l);
+    return add([1 - w, -g], scale(sigma, -1));
   }
- }
- const center=P([0,0,0]),xend=P([1.25,0,0]),zend=P([0,0,1.25]),diag=P([1.2,1.2,1.2]);
- if(mode==='doublet'||mode==='vertex'||mode==='correlator'||mode==='kernel'||mode==='eigen'||mode==='rotation'||mode==='raman'){
-  arrow(center,xend,blue,3);arrow(center,zend,blue,3);label('Qₓ',xend[0]+7,xend[1]-7,blue);label('Qz',zend[0]+7,zend[1]-7,blue);
- }
- if(mode==='vertex'||mode==='correlator'){
-  const a=P([-.5,.55,.4]),b=P([.5,.55,-.4]);line(a,b,gold,1.5+lambda*12,.65);dot(a,5,gold);dot(b,5,gold);label(mode==='vertex'?'λ · quadrupole vertex':'connected ⟨ττ⟩',Math.max(16,center[0]-90),Math.max(40,center[1]-110),gold,13)
- }
- if(mode==='kernel'||mode==='eigen'||mode==='rotation'){
-  const rr=45+lambda*95,cx=center[0],cy=center[1]-110;
-  // Circle represents a phase relation in the abstract two-coordinate basis.
-  ctx.beginPath();ctx.ellipse(cx,cy,rr,rr*.45,0,0,7);ctx.strokeStyle=pink;ctx.lineWidth=1;ctx.stroke();
-  let px=cx+rr*Math.cos(t),py=cy+rr*.45*Math.sin(t)*domain;dot([px,py],6,pink);
-  label('mode-space phase',cx-66,cy-rr*.45-13,pink,13);
- }
- if(mode==='rotation'||mode==='tensor'||mode==='raman'){
-  arrow(center,diag,gold,2);label('[111] optical / C₃ axis',diag[0]+6,diag[1]-5,gold,13);
- }
- if(mode==='raman'){
-  let sx=14,sy=36,width=Math.min(200,w*.4);
-  ctx.fillStyle='#fffdf7';ctx.fillRect(sx-12,sy-34,width+25,157);ctx.strokeStyle=ink;ctx.strokeRect(sx-12,sy-34,width+25,157);
-  label('Raman cross-circular',sx,sy-12,ink,13);
-  const split=lambda*300*order;const heights=[56,72];
-  [0,1].forEach((i)=>{let X=sx+width*.5+(i?domain*split:-domain*split),col=i?pink:blue;line([X,sy+80],[X,sy+80-heights[i]],col,5);label(i?'σ⁻ → σ⁺':'σ⁺ → σ⁻',X-37,sy+105,col,11)});
- }
- if(mode==='outlook'){label('write   →   retain   →   read?',Math.max(25,center[0]-120),Math.max(40,center[1]-105),gold,16)}
- if(mode==='scope'){label('QED context',Math.max(20,center[0]-55),Math.max(40,center[1]-90),gold,16)}
- if(mode==='ensemble'){label('sampled slow backgrounds',Math.max(20,center[0]-110),Math.max(40,center[1]-95),pink,15)}
- if(mode==='hamiltonian'){label('Hsp + Hph + Hsp−ph',Math.max(20,center[0]-90),Math.max(40,center[1]-90),gold,15)}
- if(playing)redraw();
+  const response = (w, h, l, s, p, g) => div([1, 0], kernel(w, h, l, s, p, g));
+  function pole(h, l, s, p) {
+    let lo = 0.65;
+    let hi = 1.25;
+    for (let j = 0; j < 65; j++) {
+      const mid = (lo + hi) / 2;
+      if (kernel(mid, h, l, s, p)[0] > 0) lo = mid; else hi = mid;
+    }
+    return (lo + hi) / 2;
+  }
+  const weight = (p, ci, co) => (ci === -p && co === p ? 2 : 0);
+  const poles = (a) => [pole(a.h, a.l, a.s, 1), pole(a.h, a.l, a.s, -1)];
+
+  /* ---------- Words and tables ---------- */
+  const fix = (x) => x.toFixed(5);
+  const sign = (x) => (x > 0 ? "+" : "−");
+  function table(caption, head, rows) {
+    const cells = (row) => row.map((c, i) => (i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`)).join("");
+    return `<table><caption>${caption}</caption><thead><tr>${head.map((h) => (h ? `<th scope="col">${h}</th>` : "<td></td>")).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${cells(r)}</tr>`).join("")}</tbody></table>`;
+  }
+  function detail(a, ps) {
+    const gap = Math.abs(ps[0] - ps[1]);
+    const notes = () => table("Where the two notes sit", ["", "Q+", "Q−"], [
+      ["Frequency, in Ω₀", fix(ps[0]), fix(ps[1])],
+    ]) + `<p>They are ${fix(gap)} apart. That is ${(gap / (2 * a.g)).toFixed(1)} times the width of a peak.</p>`;
+    switch (n) {
+      case 3: case 7: case 8:
+        return table("Checks", ["Check", "Result"], [
+          ["Each pattern has size one", "eₓ·eₓ = e𝓏·e𝓏 = 1"],
+          ["The two patterns are independent", "eₓ·e𝓏 = 0"],
+          ["Every atom moves on a line", "u × u̇ = 0"],
+          ["A third of a turn", "phase exp(±2πi/3)"],
+        ]);
+      case 4:
+        return table("Which couplings are allowed", ["Coupling", "Under time reversal", "Allowed?"], [
+          ["Qₓτₓ and Q𝓏τ𝓏", "even × even", "Yes"], ["Qτᵧ", "even × odd", "No"],
+        ]);
+      case 6: {
+        const z = [1, a.g];
+        const front = scale(div([1, 0], add(mul(z, z), [-4 * a.h * a.h, 0])), 2 * a.l * a.l);
+        const diagonal = scale(front, 2 * a.h);
+        const off = mul(front, scale(mul([0, -1], z), 2 * a.s));
+        const show = (c) => `${fix(c[0])} ${sign(c[1])} ${fix(Math.abs(c[1]))}i`;
+        return table("Σ at ω = Ω₀", ["", "x", "z"], [
+          ["x", show(diagonal), show(off)], ["z", show(scale(off, -1)), show(diagonal)],
+        ]);
+      }
+      case 9: {
+        const near = (p) => fix(1 - 4 * a.l * a.l * (a.h + p * a.s) / (1 - 4 * a.h * a.h));
+        return notes() + table("Full answer and quick estimate", ["", "Full", "Estimate"], [
+          ["Q+", fix(ps[0]), near(1)], ["Q−", fix(ps[1]), near(-1)],
+          ["Splitting", fix(gap), fix(8 * a.l * a.l / (1 - 4 * a.h * a.h))],
+        ]);
+      }
+      case 10:
+        return table("R′ for Q+, with a = 1", ["Row", "1", "2", "3"], [
+          ["1", "−i/√2", "1/√2", "1"], ["2", "1/√2", "i/√2", "−i"], ["3", "1", "−i", "0"],
+        ]) + "<p>R′ for Q− is the complex conjugate.</p>";
+      case 11: case 12:
+        return (n === 11 ? notes() : "") + table("How strongly each peak shows", ["Light in, light out", n === 11 ? "Q+" : "Pattern Qx", n === 11 ? "Q−" : "Pattern Qz"],
+          [[-1, -1], [-1, 1], [1, -1], [1, 1]].map(([i, o]) => [
+            `${sign(i)} in, ${sign(o)} out`,
+            n === 12 ? Number(i !== o) : weight(1, i, o), n === 12 ? Number(i !== o) : weight(-1, i, o),
+          ]));
+      case 14:
+        return `<p>${gap > 1e-9 ? `The motion goes over and back once every ${(TAU / gap).toFixed(1)} units of time (1/Ω₀).` : "With no coupling, the motion never passes over."}</p>`;
+      case 15:
+        return table("What a memory would need", ["Need", "This model"], [
+          ["Read a domain", "Predicts which note is higher"], ["Write, keep and find it", "Not modeled"],
+          ["Errors, speed, size", "Not measured or predicted"], ["Pass on quantum states", "Needs a bigger model"],
+        ]);
+      default: return "";
+    }
+  }
+
+  function update() {
+    const a = settings();
+    const ps = poles(a);
+    const view = VIEWS[n];
+    $("counter").textContent = `View ${n + 1} of ${VIEWS.length}`;
+    $("steps").value = n;
+    $("heading").textContent = view.title;
+    $("summary").textContent = view.plain;
+    $("math").innerHTML = view.math;
+    $("spoken").textContent = view.spoken;
+    $("note").textContent = view.note;
+    $("prev").disabled = n === 0;
+    $("next").disabled = n === VIEWS.length - 1;
+    document.querySelectorAll("[data-control]").forEach((row) => { row.hidden = !CONTROLS[n].includes(row.dataset.control); });
+    $("motion").hidden = STILL.includes(n);
+    if (STILL.includes(n) && playing) toggle();
+    const patterns = n === 3 || n === 12;
+    $("mode").options[0].text = patterns ? "Qx" : "Q+";
+    $("mode").options[1].text = patterns ? "Qz" : "Q−";
+    ["lambda", "field", "gamma", "spread"].forEach((id) => { $(`${id}Out`).textContent = value(id).toFixed(3); });
+    scene.setAttribute("aria-label", `${view.title}. ${view.plain}`);
+    $("detail").innerHTML = detail(a, ps);
+    $("chart").hidden = NO_CHART.includes(n);
+    fit();
+  }
+
+  /* ---------- Drawing ---------- */
+  function fit() {
+    [[scene, ctx], [chart, px]].forEach(([canvas, pen]) => {
+      const box = canvas.getBoundingClientRect();
+      const d = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = Math.round(box.width * d);
+      canvas.height = Math.round(box.height * d);
+      pen.setTransform(d, 0, 0, d, 0, 0);
+    });
+    if (!$("chart").hidden) plot(settings());
+    redraw();
+  }
+  function redraw() {
+    if (!queued) { queued = true; requestAnimationFrame(draw); }
+  }
+  function project(v) {
+    const [x, y, z] = v;
+    const w = scene.clientWidth;
+    const h = scene.clientHeight;
+    const across = x * Math.cos(yaw) - z * Math.sin(yaw);
+    const back = x * Math.sin(yaw) + z * Math.cos(yaw);
+    const depth = y * Math.sin(pitch) + back * Math.cos(pitch);
+    const k = Math.min(w, h) * 0.27 * zoom / (1 + depth * 0.12);
+    return [w / 2 + across * k, h * 0.5 - (y * Math.cos(pitch) - back * Math.sin(pitch)) * k, depth];
+  }
+  function line(a, b, color, width = 1, dash = []) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.setLineDash(dash);
+    ctx.beginPath();
+    ctx.moveTo(a[0], a[1]);
+    ctx.lineTo(b[0], b[1]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  function dot(p, r, color, ring) {
+    ctx.beginPath();
+    ctx.arc(p[0], p[1], r, 0, TAU);
+    if (color) { ctx.fillStyle = color; ctx.fill(); }
+    if (ring) { ctx.strokeStyle = ring; ctx.lineWidth = 2; ctx.stroke(); }
+  }
+  function label(text, x, y, color = INK, size = 16) {
+    ctx.font = `${size}px "Atkinson Hyperlegible Next",Verdana,sans-serif`;
+    ctx.fillStyle = color;
+    ctx.fillText(text, x, y);
+  }
+  const caption = (text) => { $("sceneLabel").textContent = text; };
+
+  function drawPaths() {
+    caption("Four possible histories. Each closes on itself.");
+    for (let j = 0; j < 4; j++) {
+      let before = null;
+      for (let k = 0; k <= 160; k++) {
+        const u = k / 160;
+        const bump = Math.sin(TAU * u + j) / (1 + j / 4) + 0.2 * Math.cos(2 * TAU * u - j);
+        const r = 0.55 + 0.25 * j;
+        const point = project([r * Math.cos(TAU * u), 0.35 * bump, r * Math.sin(TAU * u)]);
+        if (before) line(before, point, MODE[j % 2], 2.5, j % 2 ? [6, 4] : []);
+        before = point;
+      }
+    }
+  }
+
+  function drawMultipole(a) {
+    const which = $("glyph").value;
+    caption(which === "o" ? "The octupole: eight lobes, and time reversal flips it. Not a picture of electrons."
+      : "A quadrupole: time reversal leaves it alone. Not a picture of electrons.");
+    const strength = ([x, y, z]) => (which === "x" ? x * x - y * y : which === "z" ? (3 * z * z - 1) / 1.6 : a.s * 5 * x * y * z);
+    const points = [];
+    for (let i = 0; i < 2600; i++) { // an even spread of points over the sphere
+      const z = 1 - (2 * i + 1) / 2600;
+      const r = Math.sqrt(1 - z * z);
+      const turn = i * 2.399963;
+      const v = [r * Math.cos(turn), r * Math.sin(turn), z];
+      const f = strength(v);
+      points.push({ p: project(v.map((x) => x * (0.12 + 1.35 * Math.abs(f)))), f });
+    }
+    points.sort((p, q) => q.p[2] - p.p[2]).forEach(({ p, f }) => {
+      const size = 3.1 - p[2] * 0.9;
+      if (f > 0) dot(p, size, BLUE); else dot(p, size, "#8dc73f", GREEN);
+    });
+  }
+
+  function draw(now) {
+    queued = false;
+    if (playing) {
+      t = (t + Math.min(0.05, (now - last) / 1000) * (n === 14 ? 0.35 : 1.6)) % TAU;
+      $("phase").value = t;
+      $("phaseOut").textContent = t.toFixed(2);
+      if (n === 14 || n === 7 || n === 8) plot(settings());
+    }
+    last = now;
+    ctx.clearRect(0, 0, scene.clientWidth, scene.clientHeight);
+    const a = settings();
+    if (n === 1) { drawPaths(); return; }
+    if (n === 2) { drawMultipole(a); return; }
+
+    const ps = poles(a);
+    let qx = Math.cos(t) / Math.SQRT2;
+    let qz = a.p * Math.sin(t) / Math.SQRT2;
+    if (STILL.includes(n)) { qx = 0; qz = 0; }
+    if (n === 3 || n === 12) { qx = a.p === 1 ? Math.cos(t) : 0; qz = a.p === -1 ? Math.cos(t) : 0; }
+    if (n === 14) {
+      const time = 40 * t;
+      const fade = Math.exp(-a.g * time);
+      qx = fade * (Math.cos(ps[0] * time) + Math.cos(ps[1] * time)) / 2;
+      qz = fade * (Math.sin(ps[0] * time) - Math.sin(ps[1] * time)) / 2;
+    }
+    caption(n === 8 ? "Gold outlines show the shape after a third of a turn."
+      : n === 15 ? `Domain ${sign(a.s)}1. Light would read it as ${a.s > 0 ? "one" : "the other"} of two values.`
+        : "Six oxygen atoms around one magnetic atom. Movement is enlarged.");
+
+    const atoms = sites.map((r) => {
+      const axis = r.findIndex((x) => x !== 0);
+      const move = 0.8 * (qx * ex[axis] + qz * ez[axis]);
+      return { r, axis, move, p: project(r.map((x) => x * (1 + move))) };
+    });
+    // The cage: every pair of neighbours, then each atom's own straight track.
+    atoms.forEach((one, i) => atoms.slice(i + 1).forEach((two) => {
+      if (one.axis !== two.axis) line(one.p, two.p, FAINT, 1, [3, 5]);
+    }));
+    atoms.forEach(({ r, p }) => {
+      line(project(r.map((x) => x * 0.55)), project(r.map((x) => x * 1.5)), INK, 1.5);
+      line(project([0, 0, 0]), p, INK, 1);
+    });
+    if (n === 8 || n === 10 || n === 11) {
+      line(project([-1, -1, -1]), project([1, 1, 1]), OLIVE, 3);
+      const tip = project([1, 1, 1]);
+      label("[111]", tip[0] + 8, tip[1], OLIVE);
+    }
+    const middle = { p: project([0, 0, 0]), middle: true };
+    [...atoms, middle].sort((one, two) => two.p[2] - one.p[2]).forEach((atom) => {
+      if (atom.middle) { dot(atom.p, 20 * zoom, "#fffdf7", INK); dot(atom.p, 11 * zoom, OLIVE); return; }
+      const out = atom.move >= 0;
+      dot(atom.p, (15 + 9 * atom.move) * zoom, out ? BLUE : "#8dc73f", out ? BLUE : INK);
+      label(`${"xyz"[atom.axis]}${sign(atom.r[atom.axis])}`, atom.p[0] + 22 * zoom, atom.p[1] + 6);
+    });
+    if (n === 8) {
+      const turned = t + a.p * TAU / 3;
+      const gx = Math.cos(turned) / Math.SQRT2;
+      const gz = a.p * Math.sin(turned) / Math.SQRT2;
+      atoms.forEach(({ r, axis }) => dot(project(r.map((x) => x * (1 + 0.8 * (gx * ex[axis] + gz * ez[axis])))), 20 * zoom, null, OLIVE));
+    }
+    if (playing) redraw();
+  }
+
+  function plot(a) {
+    const ps = poles(a);
+    const w = chart.clientWidth;
+    const h = chart.clientHeight;
+    px.clearRect(0, 0, w, h);
+    let from = 0.85;
+    let to = 1.15;
+    let names = ["Q+", "Q−"];
+    let curves;
+    let words;
+    let marker = null;
+    if (n === 1) {
+      [from, to] = [0, 1];
+      names = ["one history", "another"];
+      curves = [(x) => Math.sin(TAU * x + 1) + 0.2 * Math.cos(2 * TAU * x), (x) => 0.8 * Math.sin(TAU * x + 2)];
+      words = "Two histories, drawn flat. Each ends at the height where it began. Across: imaginary time.";
+    } else if (n === 7 || n === 8) {
+      [from, to] = [0, TAU];
+      names = ["Qx", "Qz"];
+      curves = [(x) => Math.cos(x) / Math.SQRT2, (x) => a.p * Math.sin(x) / Math.SQRT2];
+      words = "The two stretches take turns, a quarter step apart. Across: phase.";
+      marker = t;
+    } else if (n === 14) {
+      [from, to] = [0, 40 * TAU];
+      names = ["Qx", "Qz"];
+      curves = [(x) => Math.exp(-2 * a.g * x) * Math.cos((ps[0] - ps[1]) * x / 2) ** 2, (x) => Math.exp(-2 * a.g * x) * Math.sin((ps[0] - ps[1]) * x / 2) ** 2];
+      words = "How much motion each stretch has. It passes back and forth while it fades. Across: time in 1/Ω₀.";
+      marker = 40 * t;
+    } else if (n === 13) {
+      const fields = [a.h * (1 - a.r), a.h * (1 + a.r)];
+      names = ["average of answers", "answer to average"];
+      curves = [
+        (x) => (response(x, fields[0], a.l, a.s, a.p, a.g)[1] + response(x, fields[1], a.l, a.s, a.p, a.g)[1]) / TAU,
+        (x) => div([1, 0], scale(add(kernel(x, fields[0], a.l, a.s, a.p, a.g), kernel(x, fields[1], a.l, a.s, a.p, a.g)), 0.5))[1] / Math.PI,
+      ];
+      words = "Two field strengths, combined in two ways. Across: frequency in Ω₀.";
+    } else if (n === 12) {
+      const lit = Number(a.ci !== a.co);
+      names = ["Qx", "Qz"];
+      curves = [0.965, 1.035].map((at) => (x) => lit * a.g / Math.PI / ((x - at) ** 2 + a.g * a.g));
+      words = lit ? "Both peaks show, whichever way the light twists. Across: frequency in Ω₀." : "Same twist in and out: no peaks.";
+    } else {
+      const polarized = n === 10 || n === 11 || n === 15;
+      curves = [1, -1].map((p) => (x) => (polarized ? weight(p, a.ci, a.co) : 1) * response(x, a.h, a.l, a.s, p, a.g)[1] / Math.PI);
+      const seen = a.ci === a.co ? "Same twist in and out: no peaks." : `Only Q${sign(a.co)} shows, at ${ps[a.co > 0 ? 0 : 1].toFixed(3)}.`;
+      words = `${polarized ? seen : `Two peaks: Q+ at ${ps[0].toFixed(3)} and Q− at ${ps[1].toFixed(3)}.`} Across: frequency in Ω₀.`;
+    }
+    const data = curves.map((f) => Array.from({ length: 501 }, (_, j) => {
+      const x = from + (to - from) * j / 500;
+      return [x, f(x)];
+    }));
+    const heights = data.flat().map((point) => point[1]);
+    const low = Math.min(0, ...heights) * 1.15;
+    const high = Math.max(0.01, ...heights) * 1.1;
+    const X = (x) => 12 + (x - from) / (to - from) * (w - 24);
+    const Y = (y) => h - 34 - (y - low) / (high - low) * (h - 74);
+    px.strokeStyle = INK;
+    px.lineWidth = 1;
+    px.setLineDash([]);
+    px.beginPath();
+    px.moveTo(12, Y(0));
+    px.lineTo(w - 12, Y(0));
+    px.stroke();
+    px.font = '15px "Atkinson Hyperlegible Next",Verdana,sans-serif';
+    px.fillStyle = INK;
+    [0, 0.5, 1].forEach((k) => {
+      px.textAlign = ["left", "center", "right"][k * 2];
+      px.fillText((from + (to - from) * k).toFixed(to > 10 ? 0 : 2), X(from + (to - from) * k), h - 8);
+    });
+    px.textAlign = "left";
+    data.forEach((points, j) => {
+      px.strokeStyle = MODE[j];
+      px.lineWidth = 3;
+      px.setLineDash(j ? [9, 5] : []);
+      px.beginPath();
+      points.forEach(([x, y], k) => (k ? px.lineTo(X(x), Y(y)) : px.moveTo(X(x), Y(y))));
+      px.stroke();
+      const left = 12 + j * w / 2;
+      px.beginPath();
+      px.moveTo(left, 14);
+      px.lineTo(left + 34, 14);
+      px.stroke();
+      px.fillText(names[j], left + 42, 19);
+    });
+    if (marker !== null) {
+      px.strokeStyle = OLIVE;
+      px.lineWidth = 2;
+      px.setLineDash([]);
+      px.beginPath();
+      px.moveTo(X(marker), 30);
+      px.lineTo(X(marker), h - 30);
+      px.stroke();
+    }
+    if ($("plotText").textContent !== words) $("plotText").textContent = words;
+  }
+
+  /* ---------- Controls ---------- */
+  function toggle() {
+    playing = !playing;
+    $("play").textContent = playing ? "Pause" : "Play";
+    last = performance.now();
+    redraw();
+  }
+  function go(to) {
+    n = Math.max(0, Math.min(VIEWS.length - 1, to));
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    t = 0;
+    $("phase").value = 0;
+    $("phaseOut").textContent = "0.00";
+    update();
+  }
+  VIEWS.forEach((view, i) => $("steps").add(new Option(`${i + 1}. ${view.title}`, i)));
+  $("prev").addEventListener("click", () => go(n - 1));
+  $("next").addEventListener("click", () => go(n + 1));
+  $("steps").addEventListener("change", () => go(value("steps")));
+  $("play").addEventListener("click", toggle);
+  document.querySelectorAll("[data-control] :is(select,input)").forEach((input) => input.addEventListener("input", update));
+  $("phase").addEventListener("input", () => {
+    t = value("phase");
+    $("phaseOut").textContent = t.toFixed(2);
+    if (!$("chart").hidden) plot(settings());
+    redraw();
+  });
+
+  // Every way to turn the model by dragging also has a button.
+  const TURN = {
+    left: () => { yaw -= 0.25; }, right: () => { yaw += 0.25; },
+    up: () => { pitch = Math.min(1.3, pitch + 0.2); }, down: () => { pitch = Math.max(-1.3, pitch - 0.2); },
+    closer: () => { zoom = Math.min(1.8, zoom * 1.2); }, farther: () => { zoom = Math.max(0.55, zoom / 1.2); },
+  };
+  document.querySelectorAll("[data-view]").forEach((button) => button.addEventListener("click", () => { TURN[button.dataset.view](); redraw(); }));
+  scene.addEventListener("pointerdown", (e) => { drag = [e.clientX, e.clientY, yaw, pitch]; scene.setPointerCapture(e.pointerId); });
+  scene.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    yaw = drag[2] + (e.clientX - drag[0]) * 0.008;
+    pitch = Math.max(-1.3, Math.min(1.3, drag[3] + (e.clientY - drag[1]) * 0.008));
+    redraw();
+  });
+  ["pointerup", "pointercancel"].forEach((name) => scene.addEventListener(name, () => { drag = null; }));
+
+  /* The visitor's own device reads the view aloud, in a New Zealand or British voice if it has one. */
+  if (window.speechSynthesis) {
+    $("speech").hidden = false;
+    $("speak").addEventListener("click", () => {
+      const voices = speechSynthesis.getVoices();
+      const words = new SpeechSynthesisUtterance(`${VIEWS[n].title}. ${VIEWS[n].plain}`);
+      const accent = (code) => voices.find((voice) => voice.lang.replace("_", "-") === code);
+      words.voice = accent("en-NZ") || accent("en-GB") || null;
+      words.lang = words.voice ? words.voice.lang : "en-GB";
+      words.rate = value("rate");
+      speechSynthesis.cancel();
+      speechSynthesis.speak(words);
+    });
+    $("hush").addEventListener("click", () => speechSynthesis.cancel());
+  }
+
+  document.querySelector(".model").hidden = false;
+  new ResizeObserver(fit).observe(scene);
+  update();
+  document.fonts.ready.then(fit);
 }
-update();resize();document.fonts.ready.then(redraw);
-})();
