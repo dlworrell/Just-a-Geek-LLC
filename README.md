@@ -15,7 +15,7 @@ and no outside requests. To preview it, run `python3 -m http.server -d public`
 and open <http://localhost:8000>. To publish it, copy the contents of `public/`
 into the web root (`public_html` on cPanel).
 
-The Fira Sans fonts in `public/fonts/` are under the
+The Fraunces and Atkinson Hyperlegible fonts in `public/fonts/` are under the
 [SIL Open Font License 1.1](LICENSES/OFL-1.1.txt).
 
 Accessibility rules to keep:
@@ -23,6 +23,9 @@ Accessibility rules to keep:
 - Text meets WCAG 2.2 AA contrast. Never put white text on the card's green or olive.
 - A control's spoken name is its visible label, so voice control can find it.
 - The drawing animates once on load, and not at all under the reduced-motion setting.
+- Text is set for dyslexic readers: Atkinson Hyperlegible Next, left-aligned, 1.6
+  spacing, about 65 characters a line, bold for emphasis, no italics or all capitals.
+  The same rules hold in print, at 12 points. Equations keep standard notation.
 - Pictures have text descriptions, and the page reads without JavaScript.
 
 Rules for bots:

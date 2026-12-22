@@ -5,10 +5,10 @@ SPDX-License-Identifier: Apache-2.0
 */
 /* Loads after ../styles.css and shares its colours and type. */
 header{padding:clamp(28px,4vw,56px) var(--gutter) 0;display:grid;gap:16px}
-header p{max-width:42rem}
+header p{max-width:65ch}
 header a{color:inherit;text-underline-offset:5px}
-h1{font-size:clamp(3.25rem,8vw,6.5rem)}
-h2{font-size:clamp(2.25rem,3.6vw,3rem)}
+h1{font-size:clamp(2.5rem,7vw,5.5rem)}
+h2{font-size:clamp(1.875rem,3vw,2.5rem)}
 .model{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px clamp(32px,6vw,96px);padding:clamp(28px,4vw,56px) var(--gutter) 0;align-items:start}
 .visual{position:sticky;top:16px;display:grid;gap:16px}
 canvas{display:block;width:100%;height:clamp(300px,58vh,640px);touch-action:pan-y;cursor:grab}
@@ -18,7 +18,7 @@ canvas{display:block;width:100%;height:clamp(300px,58vh,640px);touch-action:pan-
 .lesson{display:grid;gap:18px}
 .lesson [aria-live]{display:grid;gap:18px}
 .button:disabled{border-style:dashed;cursor:default;background:none;color:inherit}
-select{width:100%;min-height:50px;border:0;border-bottom:1.5px solid var(--navy);border-radius:0;background:var(--white);color:inherit;font:400 1.125rem "Fira Sans",system-ui,sans-serif}
+select{width:100%;min-height:50px;border:0;border-bottom:1.5px solid var(--navy);border-radius:0;background:var(--paper);color:inherit;font:400 1.125rem var(--text)}
 .equation{overflow-x:auto;padding:16px 0;border-block:1px solid var(--navy);display:grid;gap:12px}
 .equation math{font-size:1.3rem}
 .spoken,#note,.readout{font-size:1rem}
@@ -31,11 +31,22 @@ output{min-width:5rem;font-variant-numeric:tabular-nums}
 .readout{display:block;min-height:5em}
 .film{padding:var(--gap) var(--gutter);display:grid;gap:20px}
 video{width:100%;max-width:60rem;height:auto;background:#0f1b29}
-.film>p,.film details{max-width:42rem}
-summary{min-height:44px;padding:8px 0;font-weight:600;cursor:pointer}
+.film>p,.film details{max-width:65ch}
+summary{min-height:44px;padding:8px 0;font-weight:700;cursor:pointer}
 .film ol{margin:0;padding:0;list-style:none;display:grid;gap:12px}
 footer{display:grid;padding-top:48px}
-footer p{max-width:60rem}
+footer p{max-width:70ch}
 footer a{color:inherit;text-underline-offset:4px}
 @media(max-width:760px){.model{grid-template-columns:minmax(0,1fr)}.visual{position:static}}
-@media(forced-colors:active){canvas{forced-color-adjust:none;background:#fff}.legend li::before{forced-color-adjust:none}}
+@media(forced-colors:active){canvas{forced-color-adjust:none;background:var(--paper)}.legend li::before{forced-color-adjust:none}}
+@media print{
+  header,.model,.film,footer{padding-left:0;padding-right:0}
+  .model{display:block}
+  .visual{position:static}
+  canvas{height:auto;max-height:90mm;width:auto;max-width:100%}
+  .legend{margin-block:9pt}
+  .legend li::before{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .film details{display:none}
+  .controls,.lesson>label,#steps{display:none}
+  .equation{break-inside:avoid;overflow:visible;margin-block:9pt}
+}

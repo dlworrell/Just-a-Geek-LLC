@@ -66,7 +66,7 @@ function project(p,w,h){
 }
 function line(a,b,color,width=1,alpha=1){ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.globalAlpha=1}
 function dot(p,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(p[0],p[1],r,0,7);ctx.fill()}
-function label(txt,x,y,color=ink,size=14){ctx.font=size+'px "Fira Sans",system-ui,sans-serif';ctx.fillStyle=color;ctx.fillText(txt,x,y)}
+function label(txt,x,y,color=ink,size=14){ctx.font=size+'px "Atkinson Hyperlegible Next",Verdana,sans-serif';ctx.fillStyle=color;ctx.fillText(txt,x,y)}
 function arrow(a,b,color,width=2){line(a,b,color,width);let th=Math.atan2(b[1]-a[1],b[0]-a[0]);line(b,[b[0]-10*Math.cos(th-.45),b[1]-10*Math.sin(th-.45)],color,width);line(b,[b[0]-10*Math.cos(th+.45),b[1]-10*Math.sin(th+.45)],color,width)}
 function draw(now){
  queued=false;const dt=Math.min(.05,(now-last)/1000);last=now;
@@ -107,7 +107,7 @@ function draw(now){
  }
  if(mode==='raman'){
   let sx=14,sy=36,width=Math.min(200,w*.4);
-  ctx.fillStyle='#fff';ctx.fillRect(sx-12,sy-34,width+25,157);ctx.strokeStyle=ink;ctx.strokeRect(sx-12,sy-34,width+25,157);
+  ctx.fillStyle='#fffdf7';ctx.fillRect(sx-12,sy-34,width+25,157);ctx.strokeStyle=ink;ctx.strokeRect(sx-12,sy-34,width+25,157);
   label('Raman cross-circular',sx,sy-12,ink,13);
   const split=lambda*300*order;const heights=[56,72];
   [0,1].forEach((i)=>{let X=sx+width*.5+(i?domain*split:-domain*split),col=i?pink:blue;line([X,sy+80],[X,sy+80-heights[i]],col,5);label(i?'σ⁻ → σ⁺':'σ⁺ → σ⁻',X-37,sy+105,col,11)});

@@ -170,6 +170,7 @@ $("show").addEventListener("click", () => {
     $("details").append(li);
   }
   $("reveal").hidden = true;
+  $("print-note").hidden = true;
   $("details").hidden = false;
   $("details").querySelector("a").focus();
 });
