@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: Apache-2.0
 
 Options -Indexes
+# Only the new page may answer as the home page, never a leftover index.php.
+DirectoryIndex index.html
 AddType text/vtt .vtt
 
 # The hidden answer that activity.php keeps is for the server only.
