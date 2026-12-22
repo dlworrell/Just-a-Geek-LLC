@@ -1,0 +1,118 @@
+/*
+SPDX-FileCopyrightText: Donovan Worrell
+
+SPDX-License-Identifier: Apache-2.0
+*/
+/* Card colours on open white. Green and olive are for marks only, never for text on white. */
+@font-face{font-family:"Fira Sans";font-weight:400;font-display:swap;src:url(fonts/fira-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Fira Sans";font-weight:600;font-display:swap;src:url(fonts/fira-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Fira Sans Extra Condensed";font-weight:300;font-style:italic;font-display:swap;src:url(fonts/fira-sans-extra-condensed-latin-300-italic.woff2) format("woff2")}
+
+:root{
+  color-scheme:light;
+  --blue:#1e4099;--navy:#002069;--green:#8dc73f;--olive:#a4a070;--white:#fff;
+  --gutter:clamp(20px,6vw,96px);--gap:clamp(72px,11vw,160px);
+  --thin:"Fira Sans Extra Condensed","Arial Narrow",sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--navy);font:1.125rem/1.6 "Fira Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}
+ul{list-style:none}
+h1,h2,h3{font-family:var(--thin);font-style:italic;font-weight:300;line-height:1;text-wrap:balance}
+h1{font-size:clamp(4rem,11vw,9.5rem);line-height:.9}
+h2{font-size:clamp(2.5rem,5.4vw,4.5rem)}
+h3{font-size:2.25rem}
+svg{display:block;overflow:visible}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-90px;z-index:9;padding:12px 18px;background:var(--navy);color:var(--white)}
+.skip:focus{top:8px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+main:focus,.contact:focus{outline:0}
+
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:8px 24px;border:1.5px solid currentColor;border-radius:99px;background:none;color:inherit;font:400 1.125rem/1.2 "Fira Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.button:hover{background:var(--navy);border-color:var(--navy);color:var(--white)}
+
+.hero{padding:clamp(28px,4vw,56px) 0 0}
+.drawing{width:100%;height:auto;max-height:64vh}
+.intro{padding:clamp(28px,4vw,56px) var(--gutter) 0;display:grid;grid-template-columns:auto minmax(0,30rem);justify-content:space-between;align-items:end;gap:28px 64px}
+.intro>div{display:grid;gap:14px}
+.tagline{font-weight:600}
+
+.trio,.script{padding:var(--gap) var(--gutter) 0}
+.trio ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,6vw,96px);margin-top:clamp(36px,5vw,72px)}
+.trio li{display:grid;justify-items:center;gap:22px;text-align:center}
+.trio svg{width:min(100%,230px)}
+
+.script{padding-bottom:var(--gap)}
+.copy{display:grid;gap:20px;max-width:38rem;justify-items:start}
+form{width:100%}
+label{display:block;font-weight:600}
+.row{display:flex;gap:16px;align-items:end}
+input{flex:1;min-height:50px;padding:6px 2px;border:0;border-bottom:1.5px solid var(--navy);border-radius:0;background:none;color:inherit;font:400 1.375rem "Fira Sans",system-ui,sans-serif}
+#hint{font-size:1rem;margin-top:10px}
+#glyphs{margin:clamp(36px,5vw,64px) 0}
+#glyphs svg{width:100%;height:auto}
+.readout{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:20px clamp(32px,5vw,80px)}
+.readout dt{font-weight:600}
+.readout dd{overflow-wrap:break-word;font-variant-numeric:tabular-nums}
+.braille{font-size:1.625rem;line-height:1.3}
+
+.contact{background:var(--blue);color:var(--white);padding:var(--gap) var(--gutter);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(40px,8vw,128px);align-items:center}
+.contact .button:hover{background:var(--white);border-color:var(--white);color:var(--navy)}
+#reveal{display:grid;gap:20px;justify-items:start}
+#details{display:grid;gap:14px}
+#details a{color:inherit;font-size:clamp(1rem,4.4vw,1.5rem);text-underline-offset:6px;text-decoration-thickness:1px;display:inline-block;padding:8px 0;overflow-wrap:anywhere}
+footer{background:var(--blue);color:var(--white);padding:0 var(--gutter) 48px;display:flex;flex-wrap:wrap;gap:8px 48px;justify-content:space-between;font-size:1rem}
+
+/* Line work */
+.drawing *,.trio svg *,.contact svg *,#glyphs svg *{fill:none;stroke:var(--navy);stroke-linecap:round;stroke-linejoin:round}
+.drawing .guide *{stroke-width:1.1;stroke-dasharray:5 7}
+.drawing .fine *{stroke-width:1.3}
+.drawing .letter path{stroke-width:5}
+.drawing .solid *{fill:var(--navy);stroke:none}
+.drawing .solid .blue{fill:var(--blue)}.drawing .solid .green{fill:var(--green)}.drawing .solid .olive{fill:var(--olive)}
+.drawing .open *{fill:var(--white);stroke-width:1.6}
+.ring{transform-box:fill-box;transform-origin:center;transform:rotate(var(--turn,0deg))}
+.trio svg .dash,.contact svg .dash{stroke-width:1.2;stroke-dasharray:5 7}
+.trio svg .thin{stroke-width:1}
+.trio svg .main{stroke-width:3.5}
+.trio svg .green,.contact svg .green{fill:var(--green);stroke:none}
+.contact svg *{stroke:var(--white)}
+.contact svg .thin{stroke-width:1.2}.contact svg .main{stroke-width:3}
+.contact svg text{fill:var(--white);stroke:none;font:italic 300 34px var(--thin)}
+#glyphs .axis{stroke-width:1.2}
+#glyphs .r1{stroke-width:2.6}#glyphs .r2{stroke-width:1;stroke-dasharray:3 5}
+#glyphs .bit{stroke-width:2}
+#glyphs .zero,#glyphs .dot{fill:var(--navy);stroke:none}
+#glyphs .pip{fill:var(--green);stroke:none}
+#glyphs .arc{stroke-width:1.2}
+#glyphs text{fill:var(--navy);stroke:none;font:400 17px "Fira Sans",sans-serif;text-anchor:middle}
+
+/* Everything draws itself once and then stays still. */
+@media(prefers-reduced-motion:no-preference){
+  .drawing .fine *,.drawing .letter *{stroke-dasharray:1;animation:draw 1.8s ease-in-out both}
+  .drawing .letter *{animation-duration:1.5s;animation-delay:.9s}
+  .drawing .guide,.drawing .open,.drawing .solid{animation:show .8s 2s both}
+  .drawing .guide{animation-delay:0s}
+  #glyphs g{animation:show .45s both;animation-delay:calc(var(--i)*50ms)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes show{from{opacity:0}}
+
+@media(max-width:760px){
+  .intro,.contact{grid-template-columns:minmax(0,1fr)}
+  .drawing .letter path{stroke-width:8}
+  .drawing .fine *{stroke-width:2.1}
+  .drawing .guide *{stroke-width:2;stroke-dasharray:7 10}
+  .drawing .open *{stroke-width:2.4}
+  .trio h3{font-size:1.75rem}
+  .trio ul{gap:16px}
+  .readout{grid-template-columns:minmax(0,1fr)}
+}
+@media(forced-colors:active){
+  .drawing,.trio svg,.contact svg,#glyphs svg{forced-color-adjust:none;background:#fff}
+  .contact svg{background:var(--blue)}
+}
