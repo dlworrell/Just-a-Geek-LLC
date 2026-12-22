@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<!--
+SPDX-FileCopyrightText: Donovan Worrell
+
+SPDX-License-Identifier: Apache-2.0
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a race gets called | Just a Geek, LLC</title>
+<meta name="description" content="How official counts show when an election is settled, and how we checked the math.">
+<meta name="theme-color" content="#fffdf7">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="elections.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+  <p><a href="../index.html">Just a Geek</a></p>
+  <h1>How a race gets called</h1>
+  <p>A race is settled when the side that is behind can no longer catch up. That takes two numbers: the lead, and the votes still to come.</p>
+</header>
+<main id="main" tabindex="-1">
+<section aria-labelledby="count">
+  <h2 id="count">Where the numbers come from</h2>
+  <p>State election offices post new totals as ballots are counted. Our tool saves each official file from Washington, Alaska and Maine with its date and a digital fingerprint, so any change shows.</p>
+  <p>News organizations call races. The Associated Press <a href="https://www.wbur.org/news/2026/11/02/how-the-associated-press-calls-election-winners">explains how it decides</a>. Election officials certify the result. The tool does neither.</p>
+</section>
+
+<section aria-labelledby="race">
+  <h2 id="race">One real race, count by count</h2>
+  <p>This is a Washington State House race from November 2026: <strong>District 12, position 1</strong>. Circle and Square stand in for the two candidates. The table shows 10 of the 15 different counts the tool saved.</p>
+  <div class="scroll" role="group" tabindex="0" aria-labelledby="table-title">
+  <table>
+  <caption id="table-title">Who led, and what the other side needed</caption>
+  <thead><tr><th scope="col">Count</th><th scope="col">Leader</th><th scope="col">Votes to come</th><th scope="col">Needed to pass</th></tr></thead>
+  <tbody>
+<tr><th scope="row">November 3, election night</th><td>Square by 1,455</td><td>24,488</td><td>12,972 (53.0%)</td></tr>
+<tr><th scope="row">November 5, morning</th><td>Square by 1,010</td><td>18,861</td><td>9,936 (52.7%)</td></tr>
+<tr><th scope="row">November 5, evening</th><td>Circle by 110</td><td>11,173</td><td>5,642 (50.5%)</td></tr>
+<tr><th scope="row">November 6</th><td>Circle by 96</td><td>5,847</td><td>2,972 (50.8%)</td></tr>
+<tr><th scope="row">November 7</th><td>Square by 541</td><td>2,000</td><td>1,271 (63.5%)</td></tr>
+<tr><th scope="row">November 9</th><td>Square by 692</td><td>901</td><td>797 (88.5%)</td></tr>
+<tr><th scope="row">November 10</th><td>Square by 698</td><td>737</td><td>718 (97.4%)</td></tr>
+<tr><th scope="row">November 13</th><td>Square by 893</td><td>342</td><td>Cannot catch up</td></tr>
+<tr><th scope="row">November 17</th><td>Square by 961</td><td>164</td><td>Cannot catch up</td></tr>
+<tr><th scope="row">November 24</th><td>Square by 995</td><td>0</td><td>None left</td></tr>
+  </tbody>
+  </table>
+  </div>
+  <p>The lead changed hands twice. By November 13, Square led by 893 with only 342 votes to come. Even if Circle won every one of them, it would fall short.</p>
+  <p><strong>The votes to come are hindsight.</strong> We worked them out from the last count, and they cover only votes for these two candidates. The official results files did not say how many were left, so nobody could read this table on the night.</p>
+</section>
+
+<section aria-labelledby="rule">
+  <h2 id="rule">The rule</h2>
+  <p>Call the lead M and the votes to come R. To pass, the side behind needs:</p>
+  <p class="rule"><math display="block" aria-label="M plus R, divided by 2, rounded down, plus 1"><mo>⌊</mo><mfrac><mrow><mi>M</mi><mo>+</mo><mi>R</mi></mrow><mn>2</mn></mfrac><mo>⌋</mo><mo>+</mo><mn>1</mn></math></p>
+  <p>In words: add the lead to the votes to come, halve it, round down, and add one. If the answer is more than the votes to come, passing is impossible.</p>
+</section>
+
+<section aria-labelledby="sound">
+  <h2 id="sound">How we made the math sound</h2>
+  <p>The first version made forecasts too easily. We audited it in October 2026 and changed these things:</p>
+  <ol role="list">
+    <li><h3>Keep the clocks apart</h3><p>When votes were counted, posted, downloaded and reported are four different times. Downloading an old file again does not make it new.</p></li>
+    <li><h3>Never match races by name alone</h3><p>Two files can use one name for different things. In the August primary, 244 guessed matches became 298 separate records.</p></li>
+    <li><h3>Unknown is not zero</h3><p>If nobody has said how many votes are left, the tool says “unknown”. It also flags files that do not add up.</p></li>
+    <li><h3>Count new votes once</h3><p>A correction, a recount or a repeated file is not a new batch of votes, so it cannot count as fresh evidence.</p></li>
+    <li><h3>Use whole votes, not a shortcut curve</h3><p>To estimate a chance, the tool adds up every possible split of the votes to come. We checked that sum against 1,080 exact answers and 16 from separate software.</p></li>
+    <li><h3>Ask for a second opinion</h3><p>A separate AI reviewer, not a human expert, found two faults in how new batches were recognized. We fixed both. The repair then passed 28 new cases and all 179 tests.</p></li>
+    <li><h3>Hold back when evidence is missing</h3><p>One failed check is enough to withhold a forecast. Every race in the current reports has its forecast withheld.</p></li>
+  </ol>
+</section>
+
+<section aria-labelledby="unproven">
+  <h2 id="unproven">What is not proven yet</h2>
+  <p>The arithmetic is checked. The forecasts are not. To prove them, we would need past counts, with the votes left as known at the time, and the final results to compare. We have not found a complete set.</p>
+  <p>So the tool is an experiment. It reports counts. It does not predict winners.</p>
+  <ul class="links">
+    <li><a href="https://github.com/dlworrell/code-noodling/blob/main/election-analysis/docs/engineering/audit-acceptance/INDEPENDENT-REVIEW-ACCEPTANCE.md">Read the audit result</a></li>
+    <li><a href="https://github.com/dlworrell/code-noodling/blob/main/election-analysis/docs/engineering/ADR-004-scientific-evidence-contract.md">Read the evidence rules</a></li>
+    <li><a href="https://github.com/dlworrell/code-noodling/blob/main/election-analysis/reports/washington/2026-11-03/election-analysis.md">Open the Washington report</a></li>
+    <li><a href="../index.html#projects">Replay the count on the main page</a></li>
+  </ul>
+</section>
+</main>
+<footer>
+  <p>Vote totals: Washington Secretary of State, <a href="https://results.votewa.gov/results/public/washington">results.votewa.gov</a>, saved from November 3 to December 3, 2026.</p>
+  <p>© 2026 Just a Geek, LLC. The election tool is open source under the Apache 2.0 license.</p>
+</footer>
+</body>
+</html>

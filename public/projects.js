@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 //
-// The three project demonstrations. Nothing moves until someone presses a button.
+// The four project demonstrations. Nothing moves until someone presses a button.
 "use strict";
 
 {
@@ -147,4 +147,57 @@
     byId("fan-stop").focus();
     check();
   });
+
+  /* ---------- Vote count ----------
+     Ten official counts of one real race: Washington, November 2026,
+     Legislative District 12, State Representative position 1. Circle and
+     Square stand in for the two candidates. "Still to come" is hindsight: the
+     last count minus this one. The catch-up number is the election tool's own
+     rule: behind by M with R votes to come, a side needs floor((M + R) / 2) + 1. */
+  const COUNTS = [
+    ["November 3, election night", 23542, 24997],
+    ["November 5, morning", 26578, 27588],
+    ["November 5, evening", 30982, 30872],
+    ["November 6", 33638, 33542],
+    ["November 7", 35243, 35784],
+    ["November 9", 35717, 36409],
+    ["November 10", 35796, 36494],
+    ["November 13", 35896, 36789],
+    ["November 17", 35951, 36912],
+    ["November 24", 36016, 37011],
+  ];
+  const LAST = COUNTS.at(-1)[1] + COUNTS.at(-1)[2];
+  const slips = [...document.querySelectorAll("#votes .slip")];
+  const n = (number) => number.toLocaleString("en-US");
+  let counted = 0;
+  let hindsight = true;
+
+  function tally() {
+    const [when, circle, square] = counted ? COUNTS[counted - 1] : ["", 0, 0];
+    const left = LAST - circle - square;
+    const lead = Math.abs(circle - square);
+    const [ahead, behind] = circle > square ? ["Circle", "Square"] : ["Square", "Circle"];
+    slips.forEach((slip, i) => slip.classList.toggle("counted", i < counted));
+    byId("votes").classList.toggle("unknown", !hindsight);
+    byId("bar-circle").setAttribute("width", circle / LAST * 170);
+    byId("bar-square").setAttribute("width", square / LAST * 170);
+    byId("vote-count").textContent = counted === COUNTS.length ? "Start over" : "Next count";
+    byId("vote-hide").textContent = hindsight ? "Hide the votes to come" : "Show the votes to come";
+    byId("vote-hide").hidden = !counted || !left;
+
+    if (!counted) return "Ready to count.";
+    const score = `${when}. Circle ${n(circle)}, Square ${n(square)}. ${ahead} leads by ${n(lead)}.`;
+    if (!left) return `${score} The lead changed hands twice on the way here.`;
+    if (!hindsight) return `${score} The official file does not say how many votes are to come, so the tool gives no forecast.`;
+    if (lead > left) return `${score} Only ${n(left)} votes are to come, so ${behind} cannot catch up. Now the race can be called.`;
+    return `${score} To pass, ${behind} needs ${n(Math.floor((lead + left) / 2) + 1)} of the ${n(left)} votes to come. Too early to call.`;
+  }
+  const showTally = () => { byId("vote-status").textContent = tally(); };
+
+  byId("vote-play").hidden = false;
+  byId("vote-count").addEventListener("click", () => {
+    counted = counted === COUNTS.length ? 0 : counted + 1;
+    showTally();
+  });
+  byId("vote-hide").addEventListener("click", () => { hindsight = !hindsight; showTally(); });
 }

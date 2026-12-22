@@ -46,7 +46,8 @@ Changes move `dev-daily` → `fitment` → `main`, and a release is published on
 ### Projects on the page
 
 - `public/phonons/` holds the 3D walkthrough, the animation with its captions, and the paper. The paper's title page leaves out the mailing address on purpose. Check any new copy for it before adding it here.
-- `public/projects.js` runs the three demonstrations. The kernel is `k_smoke` from [llm.asm](https://github.com/dlworrell/llm.asm). The fan status lines follow the draft controller in [fanpico](https://github.com/dlworrell/fanpico/tree/claude/cubix-k80-development/contrib/cubix).
+- `public/projects.js` runs the four demonstrations. The kernel is `k_smoke` from [llm.asm](https://github.com/dlworrell/llm.asm). The fan status lines follow the draft controller in [fanpico](https://github.com/dlworrell/fanpico/tree/claude/cubix-k80-development/contrib/cubix).
+- The election demonstration replays ten official counts of one real race (Washington, November 2026, Legislative District 12, position 1) saved by the election tool in [code-noodling](https://github.com/dlworrell/code-noodling/tree/main/election-analysis). `public/elections/` explains the rule and the audit. Both say every forecast in the published reports is withheld. Check that again when the reports change.
 - Neither the K80 kernels nor the cooling controller has run on real hardware. Change the page's wording when that changes.
 
 ### GitHub activity
