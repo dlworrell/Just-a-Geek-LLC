@@ -26,7 +26,7 @@ h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}
 ul{list-style:none}
 cite{font-style:normal}
 h1,h2,h3{font-family:var(--head);font-weight:900;line-height:1.1;text-wrap:balance}
-h1{font-size:clamp(2rem,11.2vw,13rem);line-height:1;white-space:nowrap;letter-spacing:-.02em;padding:clamp(12px,2vw,32px) var(--gutter) 0}
+h1{font-size:clamp(2rem,11.2vw,13rem);line-height:1;letter-spacing:-.02em}
 h2{font-size:clamp(1.5rem,2.6vw,2.25rem)}
 h3{font-size:1.25rem}
 svg{display:block;overflow:visible}
@@ -40,6 +40,13 @@ main:focus,.contact:focus{outline:0}
 
 .button{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:8px 24px;border:1.5px solid currentColor;border-radius:99px;background:none;color:inherit;font:400 1.125rem/1.2 var(--text);text-decoration:none;cursor:pointer}
 
+
+/* The name sits under the drawing and runs from the edge of the J to the edge of the G.
+   --d is the drawn width of the drawing, which stops growing at 58vh tall. */
+.hero{container-type:inline-size}
+.hero>*{--d:min(100cqw,58vh*2.32)}
+#name{font-size:calc(var(--d)*.1196);letter-spacing:-.03em;padding:clamp(8px,1vw,16px) 0 0;margin-left:calc((100cqw - var(--d))/2 + var(--d)*.0382)}
+.hero nav ul{padding-left:max(var(--gutter),calc((100cqw - var(--d))/2 + var(--d)*.0401))}
 
 /* Desert tan, in the header only. */
 .hero,body>header{background:linear-gradient(var(--sand),var(--paper))}
@@ -245,8 +252,9 @@ nav a:hover,nav a:focus-visible{text-decoration-color:var(--tangerine);text-deco
 }
 
 /* The small JAG in the top left corner of the inner pages. */
-.mark{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 20px;justify-self:start;font:900 1.25rem/1.1 var(--head);text-decoration:none}
-.mark svg{width:clamp(180px,20vw,260px);height:auto}
+.mark{margin-bottom:12px;--w:clamp(200px,20vw,280px);display:grid;gap:6px;justify-self:start;font:900 calc(var(--w)*.1277)/1.1 var(--head);letter-spacing:-.03em;white-space:nowrap;text-decoration:none}
+.mark svg{width:var(--w);height:auto}
+.mark span{margin-left:calc(var(--w)*.0253)}
 .mark svg *{fill:none;stroke:var(--navy);stroke-linecap:round;stroke-linejoin:round}
 .mark .guide *{stroke-width:3;stroke-dasharray:12 16}
 .mark .letter path{stroke-width:20}
@@ -261,14 +269,14 @@ nav a:hover,nav a:focus-visible{text-decoration-color:var(--tangerine);text-deco
   body{font-size:12pt;line-height:1.5}
   *,*::before,*::after{animation:none!important}
   .skip,.play,form,video,[role=status],#reveal{display:none!important}
+  .hero>*{--d:100cqw}
   h1{font-size:44pt}h2{font-size:20pt}h3,.caption h3{font-size:14pt}
   h1,h2,h3,h4{break-after:avoid;margin-bottom:8pt!important}
   .print{display:block}
   .cards article>svg{break-after:avoid}
   svg,li,.readout div{break-inside:avoid}
-  .magazine,.contact,footer,nav ul{padding-left:0;padding-right:0}
+  h1,.magazine,.contact,footer,nav ul{padding-left:0;padding-right:0}
   .contact{padding-top:22pt;padding-bottom:0;display:block}
-  h1{padding-left:0;padding-right:0}
   .top{overflow:visible}
   .drawing{max-height:none}
   .table{min-width:0;min-height:0}
