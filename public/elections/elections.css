@@ -14,7 +14,7 @@ section{padding:var(--gap) var(--gutter) 0;display:grid;gap:18px;grid-template-c
 table{width:100%;max-width:60rem;border-collapse:collapse;font-variant-numeric:tabular-nums}
 caption{text-align:left;font-weight:700;padding-bottom:12px}
 th,td{text-align:left;vertical-align:top;padding:10px 20px 10px 0;border-top:1px solid var(--navy)}
-tbody tr:hover :is(th,td){background:var(--green)}
+tbody tr:hover :is(th,td){background:var(--sunshine)}
 .rule{font-size:1.75rem;padding:20px 0;border-block:1px solid var(--navy)}
 .rule math{width:max-content;margin:0}
 ol{margin:0;padding:0;list-style:none;counter-reset:step;display:grid;gap:28px clamp(32px,5vw,80px);grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))}

@@ -13,6 +13,7 @@ SPDX-License-Identifier: Apache-2.0
 :root{
   color-scheme:light;
   --blue:#1e4099;--navy:#002069;--green:#8dc73f;--olive:#a4a070;--paper:#fffdf7;--sand:#ead7b5;
+  --tangerine:#f28500;--cobalt:#0047ab;--sunshine:#ffd93b;--chartreuse:#b5e61d;
   --gutter:clamp(20px,6vw,96px);--gap:clamp(72px,11vw,160px);
   --head:"Archivo Expanded","Arial Black",sans-serif;
   --text:"Atkinson Hyperlegible Next",Verdana,sans-serif;
@@ -174,17 +175,18 @@ footer{background:var(--blue);color:var(--paper);padding:0 var(--gutter) 48px;di
 #glyphs .arc{stroke-width:1.2}
 #glyphs text{fill:var(--navy);stroke:none;font:400 17px var(--text);text-anchor:middle}
 
-/* Rollovers in the card colours. Navy reads on green and olive, off-white reads on blue.
+/* Rollovers in the old site's colours: tangerine, cobalt and sunshine yellow, with a
+   little chartreuse. Navy reads on all but cobalt, off-white reads on cobalt.
    A tap or the keyboard brings out the same colours as a mouse. */
-.button:hover,.button:focus-visible,.contact .button:hover,.contact .button:focus-visible{background:var(--green);border-color:var(--green);color:var(--navy)}
+.button:hover,.button:focus-visible,.contact .button:hover,.contact .button:focus-visible{background:var(--tangerine);border-color:var(--tangerine);color:var(--navy)}
 .contact .button:focus-visible{outline-color:var(--paper)}
-.button:active{background:var(--olive);border-color:var(--olive)}
+.button:active{background:var(--sunshine);border-color:var(--sunshine)}
 .button:disabled{background:none;border-color:currentColor;color:inherit}
-nav a:hover,nav a:focus-visible{text-decoration-color:var(--green);text-decoration-thickness:6px}
-.cards article,.thumbs button{--on:var(--green);--ink:var(--navy);--dot:var(--navy)}
-.cards article:first-child,.thumbs button:first-child{--on:var(--blue);--ink:var(--paper);--dot:var(--green)}
-.cards article:nth-child(3),.thumbs button:nth-child(3){--on:var(--olive)}
-.cards article:nth-child(4),.thumbs button:nth-child(4){--on:var(--navy);--ink:var(--paper);--dot:var(--green)}
+nav a:hover,nav a:focus-visible{text-decoration-color:var(--tangerine);text-decoration-thickness:6px}
+.cards article,.thumbs button{--on:var(--tangerine);--ink:var(--navy);--dot:var(--navy)}
+.cards article:first-child,.thumbs button:first-child{--on:var(--cobalt);--ink:var(--paper);--dot:var(--sunshine)}
+.cards article:nth-child(3),.thumbs button:nth-child(3){--on:var(--sunshine)}
+.cards article:nth-child(4),.thumbs button:nth-child(4){--on:var(--cobalt);--ink:var(--paper);--dot:var(--chartreuse)}
 .cards article:is(:hover,:active,:focus-within),.thumbs button:is(:hover,:active,:focus-visible){background:var(--on);color:var(--ink)}
 .magazine :is(.cards article,.thumbs button):is(:hover,:active,:focus-within) svg *{stroke:var(--ink)}
 .magazine :is(.cards article,.thumbs button):is(:hover,:active,:focus-within) svg :is(.green,.blue){fill:var(--dot);stroke:none}
@@ -192,18 +194,18 @@ nav a:hover,nav a:focus-visible{text-decoration-color:var(--green);text-decorati
 .magazine :is(.cards article,.thumbs button):is(:hover,:active,:focus-within) svg .open{fill:var(--on)}
 .cards article:is(:hover,:active,:focus-within)>svg{border-color:var(--ink)}
 .dialects li{margin:0 -24px;padding-left:24px;padding-right:24px}
-.dialects li:is(:hover,:active){background:var(--blue);color:var(--paper)}
+.dialects li:is(:hover,:active){background:var(--cobalt);color:var(--paper)}
 .magazine .dialects li:is(:hover,:active) svg *{stroke:var(--paper)}
-.magazine .dialects li:is(:hover,:active) svg .green{fill:var(--green);stroke:none}
-.magazine .film:is(:hover,:active) svg .main{fill:var(--green)}
-#listing li:is(:hover,:active){background:var(--olive)}
-#busiest li:is(:hover,:active,:focus-within){background:var(--green);box-shadow:-12px 0 var(--green),12px 0 var(--green)}
-.gate:is(:hover,:active) svg .shape{fill:var(--green)}
+.magazine .dialects li:is(:hover,:active) svg .green{fill:var(--chartreuse);stroke:none}
+.magazine .film:is(:hover,:active) svg .main{fill:var(--chartreuse)}
+#listing li:is(:hover,:active){background:var(--sunshine)}
+#busiest li:is(:hover,:active,:focus-within){background:var(--tangerine);box-shadow:-12px 0 var(--tangerine),12px 0 var(--tangerine)}
+.gate:is(:hover,:active) svg .shape{fill:var(--chartreuse)}
 .table g:is(:hover,.lit) path{stroke:var(--navy)}
-.table g:is(:hover,.lit) .cell{fill:var(--green)}
-.table g:nth-child(3n+1):is(:hover,.lit) .cell{fill:var(--olive)}
+.table g:is(:hover,.lit) .cell{fill:var(--tangerine)}
+.table g:nth-child(3n+1):is(:hover,.lit) .cell{fill:var(--sunshine)}
 .table g:nth-child(3n+2):is(:hover,.lit) path{stroke:var(--paper)}
-.table g:nth-child(3n+2):is(:hover,.lit) .cell{fill:var(--blue)}
+.table g:nth-child(3n+2):is(:hover,.lit) .cell{fill:var(--cobalt)}
 
 /* Everything draws itself once and then stays still. */
 @media(prefers-reduced-motion:no-preference){
