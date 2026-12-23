@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: Donovan Worrell
+# SPDX-License-Identifier: Apache-2.0
+#
+# Search engines may list this site. Its content may not be used to train AI.
+# Assistants that open a page because a person asked are allowed, since some
+# people use them as an accessibility tool.
+# These are requests. .htaccess refuses the crawlers named here if they come anyway.
+
+User-agent: *
+Content-Signal: search=yes, ai-train=no
+Allow: /
+
+# AI training and bulk collection
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: meta-externalagent
+User-agent: Amazonbot
+User-agent: cohere-training-data-crawler
+User-agent: Diffbot
+User-agent: omgili
+User-agent: ImagesiftBot
+User-agent: PetalBot
+Disallow: /
+
+# Marketing and link databases
+User-agent: AhrefsBot
+User-agent: SemrushBot
+User-agent: MJ12bot
+User-agent: DotBot
+User-agent: BLEXBot
+User-agent: DataForSeoBot
+Disallow: /

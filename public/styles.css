@@ -1,0 +1,330 @@
+/*
+SPDX-FileCopyrightText: Donovan Worrell
+
+SPDX-License-Identifier: Apache-2.0
+*/
+/* Card colours on warm off-white. Green and olive are for marks only, never for text on it.
+   Set for dyslexic readers: upright letters, left-aligned lines of 65 characters or so, 1.6 spacing. */
+@font-face{font-family:"Atkinson Hyperlegible Next";font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-400-normal.woff2?v=3) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-700-normal.woff2?v=3) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible Mono";font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-mono-latin-400-normal.woff2?v=3) format("woff2")}
+@font-face{font-family:"Archivo Expanded";font-weight:900;font-display:swap;src:url(fonts/archivo-expanded-black-latin.woff2?v=3) format("woff2")}
+
+:root{
+  color-scheme:light;
+  --blue:#1e4099;--navy:#002069;--green:#8dc73f;--olive:#a4a070;--paper:#fffdf7;--sand:#ead7b5;
+  --tangerine:#f28500;--cobalt:#0047ab;--sunshine:#ffd93b;--chartreuse:#b5e61d;
+  --gutter:clamp(20px,6vw,96px);--gap:clamp(72px,11vw,160px);
+  --head:"Archivo Expanded","Arial Black",sans-serif;
+  --text:"Atkinson Hyperlegible Next",Verdana,sans-serif;
+  --code:"Atkinson Hyperlegible Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--navy);font:1.125rem/1.6 var(--text);overflow-x:clip}
+h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}
+ul{list-style:none}
+cite{font-style:normal}
+h1,h2,h3{font-family:var(--head);font-weight:900;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2rem,11.2vw,13rem);line-height:1;letter-spacing:-.02em}
+h2{font-size:clamp(1.5rem,2.6vw,2.25rem)}
+h3{font-size:1.25rem}
+svg{display:block;overflow:visible}
+[hidden]{display:none!important}
+.print{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-90px;z-index:9;padding:12px 18px;background:var(--navy);color:var(--paper)}
+.skip:focus{top:8px;outline-color:var(--navy)}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+main:focus,.contact:focus{outline:0}
+
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:8px 24px;border:1.5px solid currentColor;border-radius:99px;background:none;color:inherit;font:400 1.125rem/1.2 var(--text);text-decoration:none;cursor:pointer}
+
+
+/* The name sits under the drawing and runs from the edge of the J to the edge of the G.
+   --d is the drawn width of the drawing, which stops growing at 58vh tall. */
+.hero{container-type:inline-size}
+.hero>*{--d:min(100cqw,58vh*2.32)}
+#name{font-size:calc(var(--d)*.1196);letter-spacing:-.03em;padding:clamp(8px,1vw,16px) 0 0;margin-left:calc((100cqw - var(--d))/2 + var(--d)*.0382)}
+.hero nav ul{padding-left:max(var(--gutter),calc((100cqw - var(--d))/2 + var(--d)*.0401))}
+
+/* Desert tan, in the header only. */
+.hero,body>header{background:linear-gradient(var(--sand),var(--paper))}
+.top{position:relative;overflow:hidden;padding:clamp(14px,2vw,28px) 0}
+.table{position:absolute;top:50%;left:50%;width:100%;height:100%;min-width:820px;min-height:320px;transform:translate(-50%,-50%)}
+.drawing{position:relative;pointer-events:none;width:100%;height:auto;max-height:58vh}
+.tagline{font-weight:700}
+
+/* Magazine: one wide column of features and stories, one narrow column beside it. */
+.magazine{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,300px);grid-template-rows:auto 1fr;gap:16px;padding:clamp(20px,3vw,40px) var(--gutter) var(--gap)}
+.main{grid-column:1;grid-row:1/3;display:grid;gap:16px;align-content:start}
+.welcome,.side{grid-column:2}
+.side{display:grid;gap:16px;grid-template-rows:auto 1fr}
+.activity,.kernel,.script{grid-column:1/-1}
+.activity{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px clamp(32px,5vw,80px)}
+.activity>div{display:grid;gap:16px;align-content:start}
+.rate{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px;font-weight:700;font-size:1.25rem}
+.rate strong{font:900 clamp(4rem,9vw,7.5rem)/1 var(--head)}
+.activity svg{width:100%;height:auto}
+.magazine svg .bars{stroke-width:9;stroke-linecap:butt;stroke:var(--blue)}
+#busiest{margin:0;padding:0;list-style:none}
+#busiest li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;padding:12px 0;border-top:1px solid var(--navy)}
+#busiest a{font-weight:700}
+.tile,.stage,.cards article{border:1px solid var(--navy);padding:clamp(20px,2.2vw,32px)}
+.welcome,.film,.dialects{display:grid;gap:14px;align-content:start;padding:24px}
+.welcome h2,.film h2,.dialects h2{font-size:1.5rem}
+.stages{display:grid;gap:16px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:end;padding:0}
+.stage>svg{width:100%;height:auto;padding:clamp(16px,2vw,32px) clamp(16px,2vw,32px) clamp(16px,2vw,32px) 0;align-self:center}
+.caption{padding:0 0 clamp(20px,2.4vw,36px);display:grid;gap:18px;justify-items:start}
+.caption h3{font-size:clamp(1.75rem,3.4vw,3rem)}
+.caption h3,.caption .play,.caption [role=status]{padding-left:clamp(20px,2.4vw,36px)}
+.bar{background:var(--navy);color:var(--paper);padding:10px 20px 10px clamp(20px,2.4vw,36px)}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+.thumbs button{display:grid;gap:8px;justify-items:center;padding:14px 10px;border:1px solid var(--navy);background:none;color:inherit;font:700 1rem/1.3 var(--text);cursor:pointer}
+.thumbs svg{width:min(100%,150px);height:auto}
+.thumbs [aria-pressed=true]{outline:5px solid var(--green);outline-offset:-1px;text-decoration:underline;text-underline-offset:5px}
+.thumbs button:focus-visible{outline:3px solid var(--navy);outline-offset:4px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cards article{display:flex;flex-direction:column;gap:14px;padding:0 clamp(16px,1.6vw,24px) 24px}
+.cards article>svg{width:calc(100% + 2*clamp(16px,1.6vw,24px));height:auto;margin:0 calc(-1*clamp(16px,1.6vw,24px));padding:18px;border-bottom:1px solid var(--navy)}
+.cards h3{font-size:1.25rem;line-height:1.2}
+.cards .links{margin-top:auto}
+.magazine a:not(.button){color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
+.magazine a:not(.button):hover{text-decoration-thickness:2px}
+.dialects{background:var(--green)}
+.dialects>ul{display:grid}
+.dialects>ul>li{border-top:1px solid var(--navy)}
+.dialects summary{display:grid;grid-template-columns:72px minmax(0,1fr) 20px;gap:18px;align-items:center;padding:16px 0;cursor:pointer;list-style:none}
+.dialects summary::-webkit-details-marker{display:none}
+.dialects summary::after{content:"";width:12px;height:12px;border:solid currentColor;border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg)}
+.dialects [open]>summary::after{transform:translateY(3px) rotate(225deg)}
+.dialects summary:focus-visible{outline-offset:-4px}
+.dialects details ul{display:grid;gap:18px;padding:14px 0 22px}
+.dialects details a{font-weight:700;display:inline-block;padding:4px 0;overflow-wrap:anywhere}
+.dialects code{display:block;margin-top:6px;font-family:var(--code);font-size:1rem;overflow-wrap:anywhere}
+.dialects code span{white-space:nowrap}
+.film svg{width:100%;height:auto}
+/* Logic circuits between the articles. On wide screens their wires run on to the edges. */
+/* Circuit separators. The middle always shows; wide screens also see the parts on each side. */
+.gate{container-type:inline-size;grid-column:1/-1;margin:clamp(20px,3vw,44px) 0}
+.magazine .gate svg,.gate svg{overflow:hidden}
+.gate svg{display:block;width:100%;height:max(min(172px,46.5cqw),16.1cqw)}
+main>.gate{margin:var(--gap) var(--gutter) 0}
+.gate svg *{fill:none;stroke:var(--navy);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.gate svg .thin{stroke-width:1.5}
+.gate svg .dash{stroke-width:1.3;stroke-dasharray:5 7}
+.gate svg .shape{fill:var(--paper);stroke-width:4}
+.gate svg .open{fill:var(--paper);stroke-width:2}
+.gate svg .node{fill:var(--navy);stroke:none}
+.gate svg .green{fill:var(--green);stroke:none}
+.gate svg .pulse{stroke:none}
+.gate svg text{fill:var(--navy);stroke:none;font:700 23px var(--text)}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 32px;padding:12px var(--gutter) 0}
+nav a{display:inline-block;padding:10px 0;color:inherit;font-weight:700;text-underline-offset:6px}
+[tabindex="-1"]:focus{outline:0}
+
+.copy{display:grid;gap:20px;max-width:65ch;justify-items:start}
+form{width:100%}
+label{display:block;font-weight:700}
+.row{display:flex;gap:16px;align-items:end}
+input{flex:1;min-height:50px;padding:6px 2px;border:0;border-bottom:1.5px solid var(--navy);border-radius:0;background:none;color:inherit;font:400 1.375rem var(--text)}
+#hint{font-size:1rem;margin-top:10px}
+#glyphs{margin:clamp(36px,5vw,64px) 0}
+#glyphs svg{width:100%;height:auto}
+.readout{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:20px clamp(32px,5vw,80px)}
+.readout dt{font-weight:700}
+.readout dd{overflow-wrap:break-word;font-variant-numeric:tabular-nums}
+.braille{font-size:1.625rem;line-height:1.3}
+
+.contact{background:var(--blue);color:var(--paper);padding:var(--gap) var(--gutter);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(40px,8vw,128px);align-items:center}
+
+#reveal{display:grid;gap:20px;justify-items:start}
+#details{display:grid;gap:14px}
+#details a{color:inherit;font-size:clamp(1rem,4.4vw,1.5rem);text-underline-offset:6px;text-decoration-thickness:1px;display:inline-block;padding:8px 0;overflow-wrap:anywhere}
+footer{background:var(--blue);color:var(--paper);padding:0 var(--gutter) 48px;display:flex;flex-wrap:wrap;gap:8px 48px;justify-content:space-between;font-size:1rem}
+
+.play{display:flex;flex-wrap:wrap;gap:12px}
+[role=status]:empty{display:none}
+#fan-status,#listing code,#step-status{font-family:var(--code);font-size:1rem;overflow-wrap:anywhere}
+.links{display:grid;gap:4px}
+.links a{display:inline-block;padding:6px 0;font-weight:700}
+.credit{font-size:1rem}
+.kernel{display:grid;gap:20px;justify-items:start}
+.kernel p{max-width:65ch}
+.kernel .row{flex-wrap:wrap}
+.kernel input{flex:0 1 8rem}
+#listing{margin:0;padding:0;width:100%;list-style:none}
+#listing li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(20px,4vw,64px);padding:7px 0 7px 20px;border-left:1px solid var(--navy)}
+#listing [aria-current]{border-left:6px solid var(--blue);padding-left:15px;font-weight:700}
+
+/* Line work */
+.table path{fill:none;stroke:#bfae8c;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.table .cell{stroke-width:1;pointer-events:all}
+.magazine svg *,.drawing *,.contact svg *,#glyphs svg *{fill:none;stroke:var(--navy);stroke-linecap:round;stroke-linejoin:round}
+.drawing .guide *{stroke-width:1.1;stroke-dasharray:5 7}
+.drawing .fine *{stroke-width:1.3}
+.drawing .letter path{stroke-width:7}
+.drawing .solid *{fill:var(--navy);stroke:none}
+.drawing .solid .blue{fill:var(--blue)}.drawing .solid .green{fill:var(--green)}.drawing .solid .olive{fill:var(--olive)}
+.drawing .open *{fill:var(--paper);stroke-width:1.6}
+.ring{transform-box:fill-box;transform-origin:center;transform:rotate(var(--turn,0deg))}
+.dialects svg .dash,.contact svg .dash{stroke-width:1.2;stroke-dasharray:5 7}
+.dialects svg .thin{stroke-width:1}
+.dialects svg .main{stroke-width:3.5}
+.contact svg .green{fill:var(--green);stroke:none}
+.magazine svg .dash{stroke-width:1.2;stroke-dasharray:5 7}
+.magazine svg .thin{stroke-width:1.2}
+.magazine svg .main{stroke-width:2.6}
+.magazine svg .open{fill:var(--paper);stroke-width:2.6}
+.magazine svg .green{fill:var(--green);stroke:none}
+.magazine svg .blue{fill:var(--blue);stroke:none}
+.magazine svg .sweep{stroke:none}
+.magazine svg .faint{stroke-width:1.2}
+.magazine .dialects svg .green{fill:var(--navy)}
+.magazine .dialects svg .main{stroke-width:7}.magazine .dialects svg .thin,.magazine .dialects svg .dash{stroke-width:2}
+.fan{transform-box:fill-box;transform-origin:center}
+.slip .tick{display:none}
+.slip.counted .tick{display:inline}
+.magazine .slip.counted .open{fill:var(--green)}
+.unknown .slip:not(.counted) .open{stroke-dasharray:4 5}
+.fan.on{animation:spin .9s linear infinite}
+.contact svg *{stroke:var(--paper)}
+.contact svg .thin{stroke-width:1.2}.contact svg .main{stroke-width:3}
+.contact svg text{fill:var(--paper);stroke:none;font:700 26px var(--text)}
+#glyphs .axis{stroke-width:1.2}
+#glyphs .r1{stroke-width:2.6}#glyphs .r2{stroke-width:1;stroke-dasharray:3 5}
+#glyphs .bit{stroke-width:2}
+#glyphs .zero,#glyphs .dot{fill:var(--navy);stroke:none}
+#glyphs .pip{fill:var(--green);stroke:none}
+#glyphs .arc{stroke-width:1.2}
+#glyphs text{fill:var(--navy);stroke:none;font:400 17px var(--text);text-anchor:middle}
+
+/* Rollovers in the old site's colours: tangerine, cobalt and sunshine yellow, with a
+   little chartreuse. Navy reads on all but cobalt, off-white reads on cobalt.
+   A tap or the keyboard brings out the same colours as a mouse. */
+.button:hover,.button:focus-visible,.contact .button:hover,.contact .button:focus-visible{background:var(--tangerine);border-color:var(--tangerine);color:var(--navy)}
+.contact .button:focus-visible{outline-color:var(--paper)}
+.button:active{background:var(--sunshine);border-color:var(--sunshine)}
+.button:disabled{background:none;border-color:currentColor;color:inherit}
+nav a:hover,nav a:focus-visible{text-decoration-color:var(--tangerine);text-decoration-thickness:6px}
+.cards article,.thumbs button{--on:var(--tangerine);--ink:var(--navy);--dot:var(--navy)}
+.cards article:first-child,.thumbs button:first-child{--on:var(--cobalt);--ink:var(--paper);--dot:var(--sunshine)}
+.cards article:nth-child(3),.thumbs button:nth-child(3){--on:var(--sunshine)}
+.cards article:nth-child(4),.thumbs button:nth-child(4){--on:var(--cobalt);--ink:var(--paper);--dot:var(--chartreuse)}
+.cards article:is(:hover,:active,:focus-within),.thumbs button:is(:hover,:active,:focus-visible){background:var(--on);color:var(--ink)}
+.magazine :is(.cards article,.thumbs button):is(:hover,:active,:focus-within) svg *{stroke:var(--ink)}
+.magazine :is(.cards article,.thumbs button):is(:hover,:active,:focus-within) svg :is(.green,.blue){fill:var(--dot);stroke:none}
+.magazine :is(.cards article,.thumbs button):is(:hover,:active,:focus-within) svg .sweep{stroke:none}
+.magazine :is(.cards article,.thumbs button):is(:hover,:active,:focus-within) svg .open{fill:var(--on)}
+.cards article:is(:hover,:active,:focus-within)>svg{border-color:var(--ink)}
+.dialects>ul>li{margin:0 -24px;padding-left:24px;padding-right:24px}
+.dialects>ul>li:is(:hover,:active){background:var(--cobalt);color:var(--paper)}
+.magazine .dialects>ul>li:is(:hover,:active) svg *{stroke:var(--paper)}
+.magazine .dialects>ul>li:is(:hover,:active) svg .green{fill:var(--chartreuse);stroke:none}
+.magazine .film:is(:hover,:active) svg .main{fill:var(--chartreuse)}
+#listing li:is(:hover,:active){background:var(--sunshine)}
+#busiest li:is(:hover,:active,:focus-within){background:var(--tangerine);box-shadow:-12px 0 var(--tangerine),12px 0 var(--tangerine)}
+.gate:is(:hover,:active) svg .shape{fill:var(--chartreuse)}
+.gate:is(:hover,:active) svg .pulse{stroke:var(--tangerine);stroke-width:7}
+.gate:is(:hover,:active) svg .green{fill:var(--tangerine)}
+.gate:is(:hover,:active) svg .open{fill:var(--sunshine)}
+.table g:is(:hover,.lit) path{stroke:var(--navy)}
+.table g:is(:hover,.lit) .cell{fill:var(--tangerine)}
+.table g:nth-child(3n+1):is(:hover,.lit) .cell{fill:var(--sunshine)}
+.table g:nth-child(3n+2):is(:hover,.lit) path{stroke:var(--paper)}
+.table g:nth-child(3n+2):is(:hover,.lit) .cell{fill:var(--cobalt)}
+
+/* Everything draws itself once and then stays still. */
+@media(prefers-reduced-motion:no-preference){
+  .button,.cards article,.thumbs button,.dialects>ul>li,#listing li,#busiest li{transition:background-color .2s,color .2s}
+  .gate:is(:hover,:active) .pulse{stroke-dasharray:8 12;animation:signal .8s linear infinite}
+  .table path,.gate path,.magazine svg *{transition:fill .2s,stroke .2s}
+  .drawing .fine *,.drawing .letter *{stroke-dasharray:1;animation:draw 1.8s ease-in-out both}
+  .drawing .letter *{animation-duration:1.5s;animation-delay:.9s}
+  .drawing .guide,.drawing .open,.drawing .solid{animation:show .8s 2s both}
+  .drawing .guide{animation-delay:0s}
+  #glyphs g{animation:show .45s both;animation-delay:calc(var(--i)*50ms)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@keyframes signal{to{stroke-dashoffset:-20}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes show{from{opacity:0}}
+
+@media(max-width:1000px){
+  .magazine{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  .main,.welcome,.side{grid-column:1;grid-row:auto}
+  .cards{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+  .stage>svg{padding:16px;order:-1}
+  .thumbs{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .thumbs button{padding:10px 4px;font-size:.9375rem}
+  .contact,.stage,.activity{grid-template-columns:minmax(0,1fr)}
+  .drawing .letter path{stroke-width:10}
+  .drawing .fine *{stroke-width:2.1}
+  .drawing .guide *{stroke-width:2;stroke-dasharray:7 10}
+  .drawing .open *{stroke-width:2.4}
+  #listing li{grid-template-columns:minmax(0,1fr)}
+  .readout{grid-template-columns:minmax(0,1fr)}
+}
+@media(forced-colors:active){
+  .mark svg,.top,.dialects svg,.magazine svg,.contact svg,#glyphs svg{forced-color-adjust:none;background:var(--paper)}
+  .contact svg{background:var(--blue)}
+}
+
+/* The small JAG in the top left corner of the inner pages. */
+.mark{margin-bottom:12px;--w:clamp(200px,20vw,280px);display:grid;gap:6px;justify-self:start;font:900 calc(var(--w)*.1277)/1.1 var(--head);letter-spacing:-.03em;white-space:nowrap;text-decoration:none}
+.mark svg{width:var(--w);height:auto}
+.mark span{margin-left:calc(var(--w)*.0253)}
+.mark svg *{fill:none;stroke:var(--navy);stroke-linecap:round;stroke-linejoin:round}
+.mark .guide *{stroke-width:3;stroke-dasharray:12 16}
+.mark .letter path{stroke-width:20}
+.mark .solid *{stroke:none}
+.mark .blue{fill:var(--blue)}.mark .green{fill:var(--green)}.mark .olive{fill:var(--olive)}
+.mark:is(:hover,:focus-visible) span{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+
+/* On paper: 12 point text, 1.5 spacing, navy lines, and nothing you would have to press. */
+@media print{
+  @page{margin:20mm}
+  body,.hero,body>header{background:none}
+  body{font-size:12pt;line-height:1.5}
+  *,*::before,*::after{animation:none!important}
+  .skip,.play,form,video,[role=status],#reveal{display:none!important}
+  .hero>*{--d:100cqw}
+  h1{font-size:44pt}h2{font-size:20pt}h3,.caption h3{font-size:14pt}
+  h1,h2,h3,h4{break-after:avoid;margin-bottom:8pt!important}
+  .print{display:block}
+  .cards article>svg{break-after:avoid}
+  svg,li,.readout div{break-inside:avoid}
+  h1,.magazine,.contact,footer,nav ul{padding-left:0;padding-right:0}
+  .contact{padding-top:22pt;padding-bottom:0;display:block}
+  .top{overflow:visible}
+  .drawing{max-height:none}
+  .table{min-width:0;min-height:0}
+  .table .lit .cell{fill:none!important}.table path{stroke:#c1c6d5!important}
+  nav,.thumbs,.button{display:none!important}
+  .magazine,.main,.side,.cards,.stages{display:block;padding-bottom:0}
+  .stage[hidden]{display:grid!important}
+  .stage{margin-bottom:12pt;break-inside:avoid}
+  .tile,.cards article{border:0;padding:0;margin:18pt 0 0;display:block}
+  .cards article>svg,.film svg{width:150pt;margin:0;padding:0 0 8pt;border:0}
+  .bar,.dialects{background:none;color:var(--navy)}
+  .caption{padding-left:12pt}.caption h3,.bar{padding:0}
+  .copy{display:block}
+  .dialects details::details-content{content-visibility:visible;block-size:auto}
+  .dialects summary::after{display:none}
+  .gate,main>.gate{margin:14pt 0 0;break-after:avoid}.main>.gate{display:none}.gate svg{height:16.1cqw}
+  .activity svg{width:55%}
+  p{margin-bottom:9pt;orphans:3;widows:3}
+  #listing li{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .contact,footer{background:none;color:var(--navy)}
+  .contact svg{width:42%;margin-bottom:12pt}
+  .contact svg .thin,.contact svg .dash,.contact svg .main{stroke:var(--navy)}
+  .contact svg text{fill:var(--navy)}
+  footer{padding:12pt 0 0;gap:0}
+  .activity{break-inside:avoid}
+  .links a::after,.credit a::after{content:" (" attr(href) ")";font-weight:400;overflow-wrap:anywhere}
+  .links a:is([href^="phonons"],[href^="elections"],[href^="../"])::after{content:""}
+}
