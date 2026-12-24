@@ -1,0 +1,27 @@
+name: Site tests
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - dev-daily
+      - fitment
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  activity:
+    name: GitHub activity script
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check PHP syntax
+        run: php -l public/activity.php
+      - name: Test caching, retries and counting
+        run: php tests/activity_test.php

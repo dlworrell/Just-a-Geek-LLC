@@ -59,3 +59,6 @@ commits by `dlworrell` over 30 days, asks GitHub at most every six hours, and us
 It never reports private repositories. GitHub's commit search skips forks, so list each
 fork to count in `FORKS`. Without PHP the page keeps the dated figures in `index.html`.
 Only commits on a repository's default branch count.
+
+`php tests/activity_test.php` (PHP 8) checks its caching, retries and counting without
+contacting GitHub. The Site tests workflow runs it on every pull request.
