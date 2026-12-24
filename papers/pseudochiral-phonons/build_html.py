@@ -216,10 +216,10 @@ Made by papers/pseudochiral-phonons/build_html.py. Change the LaTeX, not this fi
 <title>{title} | Just a Geek, LLC</title>
 <meta name="description" content="{subtitle}, by {macro("paperauthor")}.">
 <meta name="theme-color" content="#ead7b5">
-<link rel="icon" href="../icon.svg?v=3" type="image/svg+xml">
-<link rel="stylesheet" href="../styles.css?v=3">
-<link rel="stylesheet" href="phonons.css?v=3">
-<link rel="stylesheet" href="paper.css?v=3">
+<link rel="icon" href="../icon.svg?v=4" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css?v=4">
+<link rel="stylesheet" href="phonons.css?v=4">
+<link rel="stylesheet" href="paper.css?v=4">
 </head>
 <body class="reading">
 <a class="skip" href="#main">Skip to main content</a>
