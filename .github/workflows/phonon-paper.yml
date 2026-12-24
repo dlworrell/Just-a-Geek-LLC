@@ -1,8 +1,8 @@
 name: Build the phonon paper
 
-# Builds the PDF from its LaTeX source, checks it for PDF/UA-2 and keeps it as
-# a download. It also checks the copy on the site against the source. It never
-# changes the site.
+# Builds the paper, its listening edition and its web page from LaTeX, checks the
+# PDFs for PDF/UA-2 and keeps them as a download. It also checks the copies on
+# the site against the sources. It never changes the site.
 
 on:
   workflow_dispatch:
@@ -10,6 +10,9 @@ on:
     paths:
       - 'papers/pseudochiral-phonons/**'
       - 'public/phonons/quantum-multipolar-magnetism.pdf'
+      - 'public/phonons/listening-edition.pdf'
+      - 'public/phonons/paper.html'
+      - 'public/phonons/walkthrough.html'
       - '.github/workflows/phonon-paper.yml'
 
 permissions:
@@ -39,62 +42,66 @@ jobs:
           docker pull -q "$VERAPDF"
           docker run --rm "$TEXLIVE" lualatex --version | head -1
 
-      - name: Build the PDF
+      - name: Build the paper
         run: |
           docker run --rm --network none -e STRICT=0 -v "$PWD:/paper" -w /paper "$TEXLIVE" ./build.sh
+          docker run --rm --network none -v "$PWD/listening:/paper" -w /paper "$TEXLIVE" bash -c \
+            'for pass in 1 2 3; do lualatex -interaction=nonstopmode -halt-on-error Pseudochiral_Phonons_Listening.tex > pass.txt || { tail -60 pass.txt; exit 1; }; done'
           sudo chown -R "$(id -u):$(id -g)" .
-          if grep -E 'Overfull \\[hv]box' Quantum_Multipolar_Magnetism.log; then
-            echo '::error::Text runs past its margin.'
+          if grep -HE 'Overfull \\[hv]box|Missing character' *.log listening/*.log; then
+            echo '::error::Text runs past its margin, or a letter is missing from the font.'
             exit 1
           fi
 
-      - name: Check it for PDF/UA-2
+      - name: Check all four PDFs for PDF/UA-2
         run: |
-          docker run --rm --network none -v "$PWD:/paper:ro" "$VERAPDF" \
-            --flavour ua2 --format xml /paper/Quantum_Multipolar_Magnetism.pdf > Validation_PDFUA2.xml || true
-          grep -E 'isCompliant|<details' Validation_PDFUA2.xml
-          grep -q 'isCompliant="true"' Validation_PDFUA2.xml
-
-      - name: Check the copy on the site for PDF/UA-2
-        run: |
-          docker run --rm --network none -v "$GITHUB_WORKSPACE/public/phonons:/site:ro" "$VERAPDF" \
-            --flavour ua2 --format xml /site/quantum-multipolar-magnetism.pdf > Validation_site_copy.xml || true
-          grep -E 'isCompliant|<details' Validation_site_copy.xml
-          grep -q 'isCompliant="true"' Validation_site_copy.xml
+          mkdir check
+          cp Quantum_Multipolar_Magnetism.pdf listening/Pseudochiral_Phonons_Listening.pdf check/
+          cp "$GITHUB_WORKSPACE"/public/phonons/{quantum-multipolar-magnetism,listening-edition}.pdf check/
+          failed=0
+          for pdf in check/*.pdf; do
+            docker run --rm --network none -v "$PWD/check:/check:ro" "$VERAPDF" --flavour ua2 --format xml "/$pdf" > "${pdf%.pdf}.xml" || true
+            echo "$pdf"
+            grep -oE 'isCompliant="[a-z]+"|<details [^>]*>' "${pdf%.pdf}.xml" || true
+            grep -q 'isCompliant="true"' "${pdf%.pdf}.xml" || failed=1
+          done
+          cp check/Quantum_Multipolar_Magnetism.xml Validation_PDFUA2.xml
+          exit "$failed"
 
       - name: Check tags, tables and equations
         run: |
           python3 -m pip install --disable-pip-version-check --no-input pypdf==6.17.0
           python3 inspect_accessibility.py
 
-      - name: Check for a mailing address, and that the site copy matches
+      - name: Check for a mailing address, and that the site copies match
         run: |
-          sudo apt-get install -y -qq poppler-utils > /dev/null
-          pdftotext Quantum_Multipolar_Magnetism.pdf paper.txt
-          pdftotext "$GITHUB_WORKSPACE/public/phonons/quantum-multipolar-magnetism.pdf" site.txt
-          test -s paper.txt && test -s site.txt
-          if grep -HE '\b[A-Z]{2},? +[0-9]{5}\b' paper.txt site.txt; then
-            echo '::error::A PDF holds a state and ZIP code. Remove the address.'
-            exit 1
-          fi
-          tr -s '[:space:]' '\n' < paper.txt > paper.words
-          tr -s '[:space:]' '\n' < site.txt > site.words
-          if ! diff paper.words site.words; then
-            echo '::error::The copy on the site does not have the same words as the source. Publish the new build.'
-            exit 1
-          fi
-          echo "Same $(wc -l < paper.words) words in both."
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils pandoc > /dev/null
+          words() { pdftotext "check/$1.pdf" - | tr -s '[:space:]' '\n' > "check/$1.words"; test -s "check/$1.words"; }
+          for name in Quantum_Multipolar_Magnetism quantum-multipolar-magnetism Pseudochiral_Phonons_Listening listening-edition; do words "$name"; done
+          for file in check/*.words "$GITHUB_WORKSPACE/public/phonons/paper.html"; do
+            if tr '\n' ' ' < "$file" | grep -qE '\b[A-Z]{2},? +[0-9]{5}\b'; then
+              echo "::error::$file holds a state and ZIP code. Remove the address."
+              exit 1
+            fi
+          done
+          diff check/Quantum_Multipolar_Magnetism.words check/quantum-multipolar-magnetism.words
+          diff check/Pseudochiral_Phonons_Listening.words check/listening-edition.words
+          python3 -m pip install --disable-pip-version-check --no-input lxml==6.1.3
+          pandoc --version | head -1
+          python3 build_html.py
+          git diff --exit-code -- "$GITHUB_WORKSPACE/public/phonons/paper.html"
+          echo 'Every edition on the site matches its source.'
 
-      - name: Keep the PDF and its reports
+      - name: Keep the files and reports
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: phonon-paper
           path: |
-            papers/pseudochiral-phonons/Quantum_Multipolar_Magnetism.pdf
-            papers/pseudochiral-phonons/Validation_PDFUA2.xml
-            papers/pseudochiral-phonons/Validation_site_copy.xml
+            papers/pseudochiral-phonons/check/
             papers/pseudochiral-phonons/Accessibility_checks.json
-            papers/pseudochiral-phonons/Quantum_Multipolar_Magnetism.log
+            papers/pseudochiral-phonons/*.log
+            public/phonons/paper.html
           if-no-files-found: error
           retention-days: 30

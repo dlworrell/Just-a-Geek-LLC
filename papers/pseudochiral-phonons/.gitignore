@@ -7,6 +7,5 @@
 MathML/
 Accessibility_checks.json
 Validation_*.xml
-*.words
-paper.txt
-site.txt
+check/
+pass.txt
