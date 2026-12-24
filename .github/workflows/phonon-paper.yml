@@ -1,21 +1,24 @@
 name: Build the phonon paper
 
 # Builds the PDF from its LaTeX source, checks it for PDF/UA-2 and keeps it as
-# a download. It never changes the site.
+# a download. It also checks the copy on the site against the source. It never
+# changes the site.
 
 on:
   workflow_dispatch:
   pull_request:
     paths:
       - 'papers/pseudochiral-phonons/**'
+      - 'public/phonons/quantum-multipolar-magnetism.pdf'
       - '.github/workflows/phonon-paper.yml'
 
 permissions:
   contents: read
 
 env:
-  TEXLIVE: texlive/texlive:latest-full
-  VERAPDF: verapdf/cli:latest
+  # TeX Live 2026 and veraPDF 1.30.4, pulled 2026-12-24.
+  TEXLIVE: texlive/texlive@sha256:24face11dc1c64a6e650356a90ea8624d28ebabd83c2d5d7e4f611816d204b68
+  VERAPDF: verapdf/cli@sha256:63368707c56282f201d51c04b6697e0f25ba80fae48a855955cecb31512f2d88
 
 jobs:
   build:
@@ -34,7 +37,6 @@ jobs:
         run: |
           docker pull -q "$TEXLIVE"
           docker pull -q "$VERAPDF"
-          docker image inspect --format '{{index .RepoDigests 0}}' "$TEXLIVE" "$VERAPDF"
           docker run --rm "$TEXLIVE" lualatex --version | head -1
 
       - name: Build the PDF
@@ -50,23 +52,38 @@ jobs:
         run: |
           docker run --rm --network none -v "$PWD:/paper:ro" "$VERAPDF" \
             --flavour ua2 --format xml /paper/Quantum_Multipolar_Magnetism.pdf > Validation_PDFUA2.xml || true
-          grep -E '<releaseDetails id="core"|isCompliant|<details' Validation_PDFUA2.xml
+          grep -E 'isCompliant|<details' Validation_PDFUA2.xml
           grep -q 'isCompliant="true"' Validation_PDFUA2.xml
+
+      - name: Check the copy on the site for PDF/UA-2
+        run: |
+          docker run --rm --network none -v "$GITHUB_WORKSPACE/public/phonons:/site:ro" "$VERAPDF" \
+            --flavour ua2 --format xml /site/quantum-multipolar-magnetism.pdf > Validation_site_copy.xml || true
+          grep -E 'isCompliant|<details' Validation_site_copy.xml
+          grep -q 'isCompliant="true"' Validation_site_copy.xml
 
       - name: Check tags, tables and equations
         run: |
           python3 -m pip install --disable-pip-version-check --no-input pypdf==6.17.0
           python3 inspect_accessibility.py
 
-      - name: Check that no mailing address is in it
+      - name: Check for a mailing address, and that the site copy matches
         run: |
           sudo apt-get install -y -qq poppler-utils > /dev/null
           pdftotext Quantum_Multipolar_Magnetism.pdf paper.txt
-          test -s paper.txt
-          if grep -qE '\b[A-Z]{2},? +[0-9]{5}\b' paper.txt; then
-            echo '::error::The PDF holds a state and ZIP code. Remove the address.'
+          pdftotext "$GITHUB_WORKSPACE/public/phonons/quantum-multipolar-magnetism.pdf" site.txt
+          test -s paper.txt && test -s site.txt
+          if grep -HE '\b[A-Z]{2},? +[0-9]{5}\b' paper.txt site.txt; then
+            echo '::error::A PDF holds a state and ZIP code. Remove the address.'
             exit 1
           fi
+          tr -s '[:space:]' '\n' < paper.txt > paper.words
+          tr -s '[:space:]' '\n' < site.txt > site.words
+          if ! diff paper.words site.words; then
+            echo '::error::The copy on the site does not have the same words as the source. Publish the new build.'
+            exit 1
+          fi
+          echo "Same $(wc -l < paper.words) words in both."
 
       - name: Keep the PDF and its reports
         if: always()
@@ -76,6 +93,7 @@ jobs:
           path: |
             papers/pseudochiral-phonons/Quantum_Multipolar_Magnetism.pdf
             papers/pseudochiral-phonons/Validation_PDFUA2.xml
+            papers/pseudochiral-phonons/Validation_site_copy.xml
             papers/pseudochiral-phonons/Accessibility_checks.json
             papers/pseudochiral-phonons/Quantum_Multipolar_Magnetism.log
           if-no-files-found: error

@@ -17,7 +17,9 @@ bottom of the run's page. It holds the PDF and its test reports.
 **On a computer:** install TeX Live 2026 and veraPDF, then run `./build.sh`.
 Older TeX Live versions do not work.
 
-To publish a new build, replace the PDF named above in a pull request.
+To publish a new build, replace the PDF named above in a pull request. The build
+also checks that the copy on the site passes PDF/UA-2 and has the same words as
+the source, so change the source and the PDF together.
 
 ## Keep in mind
 
