@@ -24,6 +24,7 @@ Accessibility rules to keep:
 - Links to scripts, styles, fonts and recordings end in `?v=4`. Raise the number everywhere when one of those files changes, so nobody keeps an old copy.
 - A control's spoken name is its visible label, so voice control can find it.
 - The drawing animates once on load, and not at all under the reduced-motion setting.
+- `logo-canvas.webp` and `logo-floor.webp` are the canvas drop cloths in the logo. Both were computer-generated for this site, and no photograph was used.
 - Text is set for dyslexic readers: Atkinson Hyperlegible Next, left-aligned, 1.6
   spacing, about 65 characters a line, bold for emphasis, no italics or all capitals.
   Headings are Archivo at its widest and heaviest, like a road sign.
@@ -52,6 +53,7 @@ Changes move `dev-daily` → `fitment` → `main`, and a release is published on
 - `public/projects.js` runs the four demonstrations. The kernel is `k_smoke` from [llm.asm](https://github.com/dlworrell/llm.asm). The fan status lines follow the draft controller in [fanpico](https://github.com/dlworrell/fanpico/tree/claude/cubix-k80-development/contrib/cubix).
 - The election demonstration replays ten official counts of one real race (Washington, November 2026, Legislative District 12, position 1) saved by the election tool in [code-noodling](https://github.com/dlworrell/code-noodling/tree/main/election-analysis). `public/elections/` explains the rule and the audit. Both say every forecast in the published reports is withheld. Check that again when the reports change.
 - Unix, Apple and Windows on the main page each open to two of Donovan's scripts, linked to the file in its own public repository. Check the links when a script moves.
+- `public/about/` holds the About page and the art gallery. The pictures in `art/` are copies from the portfolio folder in Donovan's Dropbox, with the same folder names: up to 1024 px, plus a `-small.jpg` for the page, with camera and file details removed. The photographs in `photos/` are Donovan's. `navy.jpg` is a retouched copy of the original print, supplied by Donovan, with the damaged cloth of the uniform rebuilt from a public domain US Navy photo (Brandie Nix, Recruit Training Command, DVIDS 10090483; no endorsement implied). The pictures and client quotes in `jag/` come from the JAG company resume; contact details in it stay off the site. New art in Dropbox does not appear by itself. Add both sizes, a list entry with a written description, and the new number of pieces. Donovan says the music in `films/` is in the public domain. The films have no speech, so they need no captions. `flying-toasters.mp4` has no sound.
 - Neither the K80 kernels nor the cooling controller has run on real hardware. Change the page's wording when that changes.
 
 ### GitHub activity

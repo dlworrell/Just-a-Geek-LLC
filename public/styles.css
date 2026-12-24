@@ -41,18 +41,32 @@ main:focus,.contact:focus{outline:0}
 .button{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:8px 24px;border:1.5px solid currentColor;border-radius:99px;background:none;color:inherit;font:400 1.125rem/1.2 var(--text);text-decoration:none;cursor:pointer}
 
 
-/* The name sits under the drawing and runs from the edge of the J to the edge of the G.
-   --d is the drawn width of the drawing, which stops growing at 58vh tall. */
+/* The logo is one block, letters and name together. --d is its width and --x its left edge.
+   The G and the introduction end at the right margin, and the menu starts at the left one. */
 .hero{container-type:inline-size}
-.hero>*{--d:min(100cqw,58vh*2.32)}
-#name{font-size:calc(var(--d)*.1196);letter-spacing:-.03em;padding:clamp(8px,1vw,16px) 0 0;margin-left:calc((100cqw - var(--d))/2 + var(--d)*.0382)}
-.hero nav ul{padding-left:max(var(--gutter),calc((100cqw - var(--d))/2 + var(--d)*.0401))}
+.hero>*{--d:min(100cqw,max(62cqw,560px),52vh*2.85);--x:clamp(0px,100cqw - var(--gutter) - var(--d)*.9363,100cqw - var(--d))}
+.lockup{position:relative;width:var(--d);margin-left:var(--x)}
+#name{margin:calc(var(--d)*.004) 0 0 calc(var(--d)*.0325);padding:0;font-size:calc(var(--d)*.0877);line-height:1;letter-spacing:-.03em;white-space:nowrap;text-shadow:0 0 3px #f3e6cf,0 0 3px #f3e6cf,0 0 5px #f3e6cf,0 0 5px #f3e6cf}
+/* The logo is a button: its blue paint turns orange under the pointer, with a green line below,
+   and a press leaves it yellow until the next press. */
+#paint{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer}
+#paint::after{content:"";position:absolute;left:3.25%;right:6.4%;bottom:-10px;height:6px;border-radius:3px}
+.lockup:has(#paint:focus-visible){--coat:var(--tangerine)}
+#paint:focus-visible::after{background:var(--green)}
+@media(hover:hover){
+  .lockup:has(#paint:hover){--coat:var(--tangerine)}
+  #paint:hover::after{background:var(--green)}
+}
+.lockup:has(#paint:is(:active,[aria-pressed=true])){--coat:var(--sunshine)}
+#paint:is(:active,[aria-pressed=true])::after{background:var(--green)}
+.intro{margin:clamp(10px,1vw,16px) var(--gutter) 0 auto;max-width:640px;font-size:1.375rem;line-height:1.45;text-align:right}
+.intro a{white-space:nowrap;color:inherit;font-weight:700;text-underline-offset:6px}
 
 /* Desert tan, in the header only. */
 .hero,body>header{background:linear-gradient(var(--sand),var(--paper))}
 .top{position:relative;overflow:hidden;padding:clamp(14px,2vw,28px) 0}
 .table{position:absolute;top:50%;left:50%;width:100%;height:100%;min-width:820px;min-height:320px;transform:translate(-50%,-50%)}
-.drawing{position:relative;pointer-events:none;width:100%;height:auto;max-height:58vh}
+.drawing{position:relative;display:block;pointer-events:none;width:100%;height:auto}
 .tagline{font-weight:700}
 
 /* Magazine: one wide column of features and stories, one narrow column beside it. */
@@ -164,10 +178,27 @@ footer{background:var(--blue);color:var(--paper);padding:0 var(--gutter) 48px;di
 .magazine svg *,.drawing *,.contact svg *,#glyphs svg *{fill:none;stroke:var(--navy);stroke-linecap:round;stroke-linejoin:round}
 .drawing .guide *{stroke-width:1.1;stroke-dasharray:5 7}
 .drawing .fine *{stroke-width:1.3}
-.drawing .letter path{stroke-width:7}
+.drawing .letter path{stroke-width:5}
 .drawing .solid *{fill:var(--navy);stroke:none}
 .drawing .solid .blue{fill:var(--blue)}.drawing .solid .green{fill:var(--green)}.drawing .solid .olive{fill:var(--olive)}
 .drawing .open *{fill:var(--paper);stroke-width:1.6}
+.drawing .iso path{stroke-width:2}
+.drawing .iso .hidden{stroke-dasharray:7 6;stroke-width:1.4}
+.drawing .scene *{stroke-width:2.6}
+.drawing .scene :is(.tan,.sun,.lime,.blue,.paint,.board,.side,.mud){stroke:none}
+.drawing .scene .stud{fill:#f3d9a4;stroke-width:2}
+.drawing .scene .back{fill:#d9b877;stroke-width:1.5}
+.drawing .scene .side{fill:#c9c2ae}.drawing .scene .board{fill:#e4e0d2}.drawing .scene .edge{stroke-width:5}
+.drawing .scene .mud{fill:var(--paper)}.drawing .scene .tape{stroke:#c9c2ae;stroke-width:1.5}
+.drawing .scene :is(.paint,.lime){fill:var(--coat,var(--cobalt))}
+.drawing .scene .shell{stroke-width:3}
+.drawing .scene .tan{fill:var(--tangerine)}.drawing .scene .sun{fill:var(--sunshine)}.drawing .scene .tin{fill:var(--paper)}.drawing .scene .blue{fill:var(--blue)}
+.drawing .scene .steel{fill:var(--olive)}
+.drawing .scene .rail{stroke-width:15}.drawing .scene .wood{stroke:var(--sand);stroke-width:9}
+.drawing .scene .rail.thin{stroke-width:11}.drawing .scene .wood.thin{stroke-width:5.5}
+.drawing .thinl{stroke-width:1.5}
+.drawing text{fill:var(--navy);stroke:#f3e6cf;stroke-width:5;paint-order:stroke;font:700 20px var(--text)}
+.drawing .stage{font:900 24px var(--head)}
 .ring{transform-box:fill-box;transform-origin:center;transform:rotate(var(--turn,0deg))}
 .dialects svg .dash,.contact svg .dash{stroke-width:1.2;stroke-dasharray:5 7}
 .dialects svg .thin{stroke-width:1}
@@ -207,7 +238,11 @@ footer{background:var(--blue);color:var(--paper);padding:0 var(--gutter) 48px;di
 .contact .button:focus-visible{outline-color:var(--paper)}
 .button:active{background:var(--sunshine);border-color:var(--sunshine)}
 .button:disabled{background:none;border-color:currentColor;color:inherit}
-nav a:hover,nav a:focus-visible{text-decoration-color:var(--tangerine);text-decoration-thickness:6px}
+/* Links fill with an old site colour. The words stay navy or off-white, so they always read clearly. */
+:is(nav,p) a:not(.button):is(:hover,:active,:focus-visible){background:var(--on,var(--tangerine));color:var(--ink,var(--navy));box-shadow:0 0 0 6px var(--on,var(--tangerine));text-decoration-thickness:3px}
+nav li:nth-child(4n+2) a{--on:var(--cobalt);--ink:var(--paper)}
+nav li:nth-child(4n+3) a{--on:var(--sunshine)}
+nav li:nth-child(4n+4) a{--on:var(--chartreuse)}
 .cards article,.thumbs button{--on:var(--tangerine);--ink:var(--navy);--dot:var(--navy)}
 .cards article:first-child,.thumbs button:first-child{--on:var(--cobalt);--ink:var(--paper);--dot:var(--sunshine)}
 .cards article:nth-child(3),.thumbs button:nth-child(3){--on:var(--sunshine)}
@@ -237,11 +272,13 @@ nav a:hover,nav a:focus-visible{text-decoration-color:var(--tangerine);text-deco
 
 /* Everything draws itself once and then stays still. */
 @media(prefers-reduced-motion:no-preference){
+  .drawing .paint,.drawing .lime,.mark .paint{transition:fill .2s}
   .button,.cards article,.thumbs button,.dialects>ul>li,#listing li,#busiest li{transition:background-color .2s,color .2s}
   .gate:is(:hover,:active) .pulse{stroke-dasharray:8 12;animation:signal .8s linear infinite}
   .table path,.gate path,.magazine svg *{transition:fill .2s,stroke .2s}
   .drawing .fine *,.drawing .letter *{stroke-dasharray:1;animation:draw 1.8s ease-in-out both}
   .drawing .letter *{animation-duration:1.5s;animation-delay:.9s}
+  .drawing :is(.scene,.iso,.notes){animation:show .8s 2.2s both}
   .drawing .guide,.drawing .open,.drawing .solid{animation:show .8s 2s both}
   .drawing .guide{animation-delay:0s}
   #glyphs g{animation:show .45s both;animation-delay:calc(var(--i)*50ms)}
@@ -253,6 +290,8 @@ nav a:hover,nav a:focus-visible{text-decoration-color:var(--tangerine);text-deco
 @keyframes show{from{opacity:0}}
 
 @media(max-width:1000px){
+  /* The measurements would be too small to read here. */
+  .drawing .notes{display:none}
   .magazine{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
   .main,.welcome,.side{grid-column:1;grid-row:auto}
   .cards{grid-template-columns:minmax(0,1fr)}
@@ -262,7 +301,8 @@ nav a:hover,nav a:focus-visible{text-decoration-color:var(--tangerine);text-deco
   .thumbs{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
   .thumbs button{padding:10px 4px;font-size:.9375rem}
   .contact,.stage,.activity{grid-template-columns:minmax(0,1fr)}
-  .drawing .letter path{stroke-width:10}
+  .intro{margin-left:var(--gutter);font-size:1.1875rem;text-align:left}
+  .drawing .letter path{stroke-width:8}
   .drawing .fine *{stroke-width:2.1}
   .drawing .guide *{stroke-width:2;stroke-dasharray:7 10}
   .drawing .open *{stroke-width:2.4}
@@ -275,15 +315,18 @@ nav a:hover,nav a:focus-visible{text-decoration-color:var(--tangerine);text-deco
 }
 
 /* The small JAG in the top left corner of the inner pages. */
-.mark{margin-bottom:12px;--w:clamp(200px,20vw,280px);display:grid;gap:6px;justify-self:start;font:900 calc(var(--w)*.1277)/1.1 var(--head);letter-spacing:-.03em;white-space:nowrap;text-decoration:none}
+.mark{margin-bottom:12px;--w:clamp(200px,20vw,280px);display:grid;gap:4px;justify-self:start;font:900 calc(var(--w)*.0877)/1.1 var(--head);letter-spacing:-.03em;white-space:nowrap;text-decoration:none}
 .mark svg{width:var(--w);height:auto}
-.mark span{margin-left:calc(var(--w)*.0253)}
+.mark span{margin-left:calc(var(--w)*.0325)}
 .mark svg *{fill:none;stroke:var(--navy);stroke-linecap:round;stroke-linejoin:round}
-.mark .guide *{stroke-width:3;stroke-dasharray:12 16}
-.mark .letter path{stroke-width:20}
-.mark .solid *{stroke:none}
-.mark .blue{fill:var(--blue)}.mark .green{fill:var(--green)}.mark .olive{fill:var(--olive)}
-.mark:is(:hover,:focus-visible) span{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.mark .letter{stroke-width:15}
+.mark .thin{stroke-width:7}.mark .wood{stroke-width:11;stroke:#a8782c}
+.mark .symbols *{stroke:#bfae8c;stroke-width:1.9}.mark .hidden{stroke-width:5;stroke-dasharray:16 14}
+.mark :is(.side,.paint){stroke:none}
+.mark .side{fill:#c9c2ae}.mark .board{fill:var(--paper)}.mark .paint{fill:var(--coat,var(--cobalt))}
+.mark:is(:hover,:focus-visible){--coat:var(--tangerine)}
+.mark:is(:hover,:focus-visible) span{text-decoration:underline var(--green) 5px;text-underline-offset:6px}
+.mark:active{--coat:var(--sunshine)}
 
 /* On paper: 12 point text, 1.5 spacing, navy lines, and nothing you would have to press. */
 @media print{
@@ -291,17 +334,17 @@ nav a:hover,nav a:focus-visible{text-decoration-color:var(--tangerine);text-deco
   body,.hero,body>header{background:none}
   body{font-size:12pt;line-height:1.5}
   *,*::before,*::after{animation:none!important}
-  .skip,.play,form,video,[role=status],#reveal{display:none!important}
+  #paint,.skip,.play,form,video,[role=status],#reveal{display:none!important}
   .hero>*{--d:100cqw}
   h1{font-size:44pt}h2{font-size:20pt}h3,.caption h3{font-size:14pt}
   h1,h2,h3,h4{break-after:avoid;margin-bottom:8pt!important}
   .print{display:block}
   .cards article>svg{break-after:avoid}
   svg,li,.readout div{break-inside:avoid}
+  .intro{margin-left:0;font-size:12pt;text-align:left}
   h1,.magazine,.contact,footer,nav ul{padding-left:0;padding-right:0}
   .contact{padding-top:22pt;padding-bottom:0;display:block}
   .top{overflow:visible}
-  .drawing{max-height:none}
   .table{min-width:0;min-height:0}
   .table .lit .cell{fill:none!important}.table path{stroke:#c1c6d5!important}
   nav,.thumbs,.button{display:none!important}
