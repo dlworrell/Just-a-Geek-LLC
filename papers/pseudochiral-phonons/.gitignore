@@ -1,0 +1,9 @@
+*.aux
+*.log
+*.out
+*.toc
+*.pdf
+*-luamml-mathml.html
+MathML/
+Accessibility_checks.json
+Validation_PDFUA2.xml

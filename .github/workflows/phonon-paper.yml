@@ -1,0 +1,82 @@
+name: Build the phonon paper
+
+# Builds the PDF from its LaTeX source, checks it for PDF/UA-2 and keeps it as
+# a download. It never changes the site.
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'papers/pseudochiral-phonons/**'
+      - '.github/workflows/phonon-paper.yml'
+
+permissions:
+  contents: read
+
+env:
+  TEXLIVE: texlive/texlive:latest-full
+  VERAPDF: verapdf/cli:latest
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: papers/pseudochiral-phonons
+    steps:
+      - name: Check out the source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Get the tools
+        run: |
+          docker pull -q "$TEXLIVE"
+          docker pull -q "$VERAPDF"
+          docker image inspect --format '{{index .RepoDigests 0}}' "$TEXLIVE" "$VERAPDF"
+          docker run --rm "$TEXLIVE" lualatex --version | head -1
+
+      - name: Build the PDF
+        run: |
+          docker run --rm --network none -e STRICT=0 -v "$PWD:/paper" -w /paper "$TEXLIVE" ./build.sh
+          sudo chown -R "$(id -u):$(id -g)" .
+          if grep -E 'Overfull \\[hv]box' Quantum_Multipolar_Magnetism.log; then
+            echo '::error::Text runs past its margin.'
+            exit 1
+          fi
+
+      - name: Check it for PDF/UA-2
+        run: |
+          docker run --rm --network none -v "$PWD:/paper:ro" "$VERAPDF" \
+            --flavour ua2 --format xml /paper/Quantum_Multipolar_Magnetism.pdf > Validation_PDFUA2.xml || true
+          grep -E '<releaseDetails id="core"|isCompliant|<details' Validation_PDFUA2.xml
+          grep -q 'isCompliant="true"' Validation_PDFUA2.xml
+
+      - name: Check tags, tables and equations
+        run: |
+          python3 -m pip install --disable-pip-version-check --no-input pypdf==6.17.0
+          python3 inspect_accessibility.py
+
+      - name: Check that no mailing address is in it
+        run: |
+          sudo apt-get install -y -qq poppler-utils > /dev/null
+          pdftotext Quantum_Multipolar_Magnetism.pdf paper.txt
+          test -s paper.txt
+          if grep -qE '\b[A-Z]{2},? +[0-9]{5}\b' paper.txt; then
+            echo '::error::The PDF holds a state and ZIP code. Remove the address.'
+            exit 1
+          fi
+
+      - name: Keep the PDF and its reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: phonon-paper
+          path: |
+            papers/pseudochiral-phonons/Quantum_Multipolar_Magnetism.pdf
+            papers/pseudochiral-phonons/Validation_PDFUA2.xml
+            papers/pseudochiral-phonons/Accessibility_checks.json
+            papers/pseudochiral-phonons/Quantum_Multipolar_Magnetism.log
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,397 @@
+% Single-source accessible build. Requires LaTeX 2026-06-01 or newer.
+% Run ./build.sh; LuaLaTeX creates visual mathematics and MathML from this source.
+\DocumentMetadata{
+ lang=en-US,
+ pdfversion=2.0,
+ pdfstandard=ua-2,
+ tagging=on,
+ tagging-setup={math/setup={mathml-SE,mathml-AF}}
+}
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{unicode-math}
+\setmathfont{Latin Modern Math}
+\usepackage{amsmath,graphicx,array,tabularx,booktabs,float,microtype,needspace}
+\usepackage[hidelinks]{hyperref}
+% Latin Modern is the OpenType continuation of Computer Modern. Distinguish
+% navigation and headings in Sans while keeping the mathematical body Roman.
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.5ex\@plus -1ex\@minus -.2ex}{2.3ex\@plus .2ex}%
+  {\normalfont\Large\bfseries\sffamily}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex\@minus -.2ex}{1.5ex\@plus .2ex}%
+  {\normalfont\large\bfseries\sffamily}}
+\makeatother
+% Paper-specific identity is defined once and reused in the visible title and PDF metadata.
+\newcommand{\papertitle}{Pseudochiral Phonons as a Raman Probe of Octupolar Magnetic Order}
+\newcommand{\papersubtitle}{A Pedagogical Review of a Theoretical Model}
+\newcommand{\paperauthor}{Donovan Worrell}
+\newcommand{\paperdate}{October 2026}
+\hypersetup{pdftitle={\papertitle: \papersubtitle},pdfauthor={\paperauthor},pdfdisplaydoctitle=true}
+
+% Supplementary files are embedded during the same LaTeX compilation.
+\ExplSyntaxOn
+\cs_new_protected:Npn \paper_embed_supplement:nnnn #1 #2 #3 #4
+ {
+  \group_begin:
+  \pdfdict_put:nnn {l_pdffile/Filespec}{AFRelationship}{/Supplement}
+  \pdf_string_from_unicode:nnN {utf16/hex}{#4}\l_tmpa_tl
+  \pdfdict_put:nne {l_pdffile/Filespec}{Desc}{\l_tmpa_tl}
+  \pdfdict_put:nne {l_pdffile}{Subtype}{\pdf_name_from_unicode_e:n{#3}}
+  \pdffile_embed_file:nnn {Animation/#1}{#1}{paper-supplement-#2}
+  \pdfmanagement_add:nnx {Catalog}{AF}{\pdf_object_ref:n{paper-supplement-#2}}
+  \pdfmanagement_add:nnx {Catalog/Names/EmbeddedFiles}{#1}
+    {\pdf_object_ref:n{paper-supplement-#2}}
+  \group_end:
+ }
+\paper_embed_supplement:nnnn {Octupolar_Phonons_Explained.mp4}{video}{video/mp4}{Animation 1: 54-second explanation of pseudochiral phonons and the proposed Raman probe}
+\paper_embed_supplement:nnnn {Transcript.txt}{transcript}{text/plain}{Descriptive transcript of Animation 1 for text and audio reading}
+\paper_embed_supplement:nnnn {Captions.vtt}{captions}{text/vtt}{Timed English descriptions for Animation 1}
+\paper_embed_supplement:nnnn {Mathematics.xml}{math}{application/xml}{MathML representations and spoken descriptions of the equations in Animation 1}
+\ExplSyntaxOff
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+% 12pt article has a 14.5pt normal baseline; this gives a 24pt body baseline.
+\linespread{1.6551724138}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlength{\emergencystretch}{2em}
+% Keep these scientific and reference terms whole in PDF text extraction.
+\hyphenation{illustrates approximately pseudochiral written lecture}
+\clubpenalty=10000
+\widowpenalty=10000
+\makeatletter\renewcommand{\l@section}{\@dottedtocline{1}{0em}{3em}}\makeatother
+% Optional section placement rules: enabled for this manuscript to preserve
+% its reviewed pagination. Set false when reusing the source as a template.
+\newif\ifstrictsectionplacement
+\strictsectionplacementtrue
+\newcommand{\EnsureSectionRoom}{\Needspace{.34\textheight}}
+\newcommand{\PaperSectionPageBreak}{\ifstrictsectionplacement\clearpage\fi}
+\AddToHook{cmd/section/before}{\ifstrictsectionplacement\EnsureSectionRoom\fi}
+
+\begin{document}
+\pdfbookmark[0]{\papertitle: \papersubtitle}{bookmark:title}
+\begin{titlepage}
+\centering\vspace*{1in}
+\tagpdfsetup{para/tag=H1}
+{\Large\bfseries\sffamily\papertitle\par}
+\vspace{0.2in}
+{\large\itshape\sffamily\papersubtitle\par}
+\tagpdfsetup{para/tag=P}
+\vspace{0.7in}
+By\\\paperauthor
+\vfill
+Submitted for Independent Study Framework\\\paperdate\\[2em]
+{\small INDEPENDENT STUDY DRAFT - Review of a theoretical model. Experimental confirmation and device performance are outside its scope.}
+\end{titlepage}
+\tableofcontents
+\clearpage
+
+
+\section*{Abstract}\addcontentsline{toc}{section}{Abstract}
+This review summarizes and pedagogically explains a theoretical proposal for detecting hidden octupolar magnetic order through helicity-resolved Raman spectroscopy. In the model of Sutcliffe et al. \cite{ref2}, twofold-degenerate \(E_g\) phonons couple linearly to quadrupolar pseudospin components, while octupolar order enters indirectly through the quadrupolar fluctuation response. The resulting second-order phonon self-energy can lift the \(E_g\) degeneracy and, in a ferro-octupolar background, produce complex pseudochiral combinations of real displacement coordinates. These modes carry opposite crystal-rotation pseudo-angular momentum; they are not ordinary circular atomic motion.
+
+The review distinguishes the general path-integral and effective-action framework from the specific microscopic assumptions of the multipolar crystal model. Within the fast-phonon and spin-wave approximations of the source model, the proposed experimental signature is a temperature-dependent splitting of pseudochiral phonon modes in opposite cross-circular Raman channels. A split spectrum alone is not sufficient to establish octupolar order, because quadrupolar order can also lift the \(E_g\) degeneracy.
+
+The review briefly discusses possible device motivations, including multipolar memory readout and pseudochiral phonon interfaces, while emphasizing that these remain speculative. Experimental confirmation, independent identification of the magnetic phase, linewidth resolution, domain control, writing, retention, and coherent transduction metrics are outside the demonstrated scope of the theoretical model.
+
+
+\section{Introduction}
+
+Hidden multipolar order can be difficult to detect because it may not produce ordinary magnetic-dipole signatures. This review examines a theoretical proposal by Sutcliffe et al. \cite{ref2} for probing ferro-octupolar order through helicity-resolved Raman spectroscopy of pseudochiral \(E_g\) phonons. It is a pedagogical review of a theoretical model, not experimental confirmation or a demonstrated device.
+
+Feynman’s space-time formulation provides historical context for the mathematical methods used in many-body physics \cite{ref1}. In 1965, Feynman shared the Nobel Prize in Physics with Julian Schwinger and Sin-Itiro Tomonaga for their work in quantum electrodynamics (QED). The technical multipolar results discussed here are from Sutcliffe et al. \cite{ref2}. The University of Toronto article \cite{ref3} is a public summary of that study, not independent corroboration of its methodology. The connection is the reuse of a mathematical framework; QED gauge invariance alone does not derive a crystal's multipolar Hamiltonian.
+
+
+\section{Path-Integral Background and Scope of the Effective Model}
+
+The fundamental quantum electrodynamic interactions that dictate how moving charges generate and respond to fields are governed by the local \(U(1)\) gauge-invariant QED Lagrangian density:
+
+
+\begin{equation}\label{eq:1}
+\mathcal L_{QED}=-\frac14 F_{\mu\nu}F^{\mu\nu}+\bar\psi(i\gamma^\mu D_\mu-m)\psi
+\end{equation}
+
+where:
+
+
+\begin{itemize}
+\item \(F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu\) is the antisymmetric electromagnetic field-strength tensor for the photon gauge field \(A_\mu\).
+\item \(\psi\) and \(\bar\psi\) are the relativistic electron Dirac spinor and its adjoint, with bare mass \(m\).
+\item \(D_\mu=\partial_\mu+ieA_\mu\) is the gauge-covariant derivative, where \(e\) is the coupling parameter.
+\end{itemize}
+
+Equation (1) supplies QED background, not the starting point of a derivation of the effective crystal model. The latter is specified by its local doublets, symmetry, exchange interactions, and phonon coupling \cite{ref2}.
+
+
+\section{Many-Body Systems And Path-Integral Configurational Space}
+
+The canonical thermal partition function is a trace, with \(\beta=1/(k_BT)\):
+
+
+\begin{equation}\label{eq:2}
+Z_\beta=\mathrm{Tr}\,e^{-\beta H}=\int_{\rm periodic}\mathcal D\phi\,e^{-S_E/\hbar}
+\end{equation}
+
+Here the imaginary-time interval has length \(\beta\hbar\); bosonic fields obey periodic boundary conditions. Equation (2) states a general thermal construction. No chemical potential is introduced, so the ensemble is not called grand canonical.
+
+The functional measure \(\mathcal D\phi\) in Eq. (2) ranges over configurations satisfying \(\phi(\tau+\beta\hbar)=\phi(\tau)\). This periodicity is specific to bosonic fields; fermionic fields instead obey antiperiodic boundary conditions. Closing the imaginary-time paths is a kinematic requirement for reproducing the operator trace, not evidence that the physics has become classical.
+
+
+In the model of \cite{ref2}, non-Kramers doublets contain quadrupolar and Ising octupolar components. Fast phonons respond to local quantum pseudospin fluctuations about a slowly varying background, whose thermal distribution is sampled by Monte Carlo. Imaginary time and the fast/slow approximation are distinct steps; Wick rotation does not by itself make an arbitrary quantum problem classical.
+
+The fast/slow separation in \cite{ref2} can be understood as a separation of timescales, analogous in spirit to Born-Oppenheimer reasoning. The phonon energy scale is parametrically larger than the pseudospin exchange scales, \(\Omega_0\gg J_0,J_1\), so the local pseudospin background is effectively static on the vibrational timescale. Its Weiss field is generated by neighboring pseudospins, rather than fixed by hand. Classical Monte Carlo sampling of the pseudospin lattice supplies its equilibrium, temperature-dependent distribution: nearly uniform deep in the ordered phase and randomly distributed in the high-temperature paramagnet. The phonon response is averaged over this sampled distribution, rather than evaluated at a single mean-field value. Quantum fluctuations about each sampled background are still retained \cite{ref2}.
+
+Three steps must therefore be distinguished. First, the imaginary-time representation of a well-defined thermal trace, written schematically in Eq. (2), introduces no classical approximation by itself. It is the thermal formulation associated with analytic continuation to imaginary time; it should not be confused with an assumption that quantum fluctuations vanish. Second, treating the slowly varying pseudospin background as a classical, Monte Carlo-sampled field is a genuine approximation applied to that slow component. Third, quantum pseudospin fluctuations around the background remain explicit in the source's leading-order spin-wave treatment \cite{ref2}. Discarding those fluctuations would require a separate justification that their effects are negligible, which the source does not assume.
+
+
+\section{Microscopic Electron-Phonon Interaction Hamiltonian}
+
+Reference \cite{ref2} discusses Ba2CaOsO6 and PrV2Al20 as candidate platforms. Their inclusion is not an assertion that this proposed Raman experiment has established octupolar order in each material.
+
+
+The effective model separates pseudospin, phonon, and interaction terms:
+
+
+\begin{equation}\label{eq:3}
+H=H_{\rm sp}+H_{\rm ph}+H_{\rm sp-ph}
+\end{equation}
+
+Using the source's pseudospin convention, \(\tau_x\) and \(\tau_z\) represent quadrupoles and \(\tau_y\) represents the octupole. In units \(\hbar=1\), the symmetry-allowed linear coupling is
+
+
+\begin{equation}\label{eq:4}
+H_{\rm sp-ph}=-\lambda\sum_i\sum_{\ell=x,z}(b_{i\ell}+b^\dagger_{i\ell})\tau_{i\ell}
+\end{equation}
+
+The displacement quadratures are \(Q_{i\ell}=b_{i\ell}+b^\dagger_{i\ell}\). There is no linear \(\tau_y\) displacement vertex here: an odd octupole multiplied by an even displacement would be odd under time reversal. Octupolar order affects the dynamics of the quadrupoles through the pseudospin background and its quantum fluctuations; it is not inserted as an additional linear coupling.
+
+
+\section{Degeneracy Breaking And The Self-Energy Matrix Of Pseudochiral Phonons}
+
+For a fixed local Weiss field \(h\), the source rotates the pseudospin axes and expands the quantum fluctuations about that background. Write the dimensionless interaction action as \(S_{\rm int}\) and average only over those spin fluctuations. Integrating them out gives the cumulant expansion:
+
+
+\[S_{\rm eff}=S_{\rm ph}+\langle S_{\rm int}\rangle_{\rm sp}-\frac12(\langle S_{\rm int}^2\rangle_{\rm sp}-\langle S_{\rm int}\rangle_{\rm sp}^2)+O(\lambda^3).\]
+
+
+The first-order term shifts the equilibrium displacement. The connected second-order quadrupolar correlator supplies the quadratic phonon kernel. Thus two quadrupole vertices, rather than a direct octupole vertex, generate the response. For the local phonon spectrum, the source averages the resulting local Green functions over thermal backgrounds. For its distinct coherent pump--probe response, it instead averages the inverse kernels before inversion \cite{ref2}. These operations generally yield different spectra.
+
+
+For the normal-boson matrix convention used in \cite{ref2}, let \(z\) be the complex frequency and let \(h>0\) be the magnitude of a uniform local Weiss field. The inverse response can be written
+
+
+\begin{equation}\label{eq:5}
+\mathcal G^{-1}(z;h)=(\Omega_0-z)I-\Sigma(z;h)
+\end{equation}
+
+For a pure octupolar background, \(s=\pm1\) specifies its orientation along \(\tau_y\). Substitution of \(\theta=\pi/2\) and \(\phi=s\pi/2\) into the source's inverse-kernel expressions gives
+
+
+\begin{equation}\label{eq:6}
+\Sigma_s(z;h)=\frac{4S\lambda^2}{z^2-4h^2}\begin{pmatrix}2h&-2isz\\2isz&2h\end{pmatrix}
+\end{equation}
+
+\noindent\textit{Spoken form:} The self-energy has equal diagonal terms and imaginary off-diagonal terms. Reversing the octupolar domain reverses the signs of the off-diagonal terms.
+
+Here \(S=1/2\) in the source's convention. Equation (6) is a specialization of \cite{ref2}, Eqs. (10)-(12), not a new microscopic derivation. It retains both diagonal terms and the frequency-dependent, order-\(\lambda^2\) mixing. Retarded response requires \(z=\omega+i0^+\), and this expression applies within the source's spin-wave and fast-phonon approximations.
+
+
+The mixing reverses when \(s\) changes sign. Its eigenvectors are complex combinations of \(Q_x\) and \(Q_z\), whereas the quadrupolar case gives real combinations. These \(E_g\) pseudochiral modes carry a crystal-rotation pseudo-angular momentum, not ordinary mechanical angular momentum; their atoms do not trace circles \cite{ref2}.
+
+
+\PaperSectionPageBreak
+\section[Multipolar Universal Symmetries And Structural Handedness]{Multipolar Universal Symmetries And Structural \texorpdfstring{\mbox{Handedness}}{Handedness}}
+
+Table 1 separates general multipole labels from results of the \(E_g\) model in \cite{ref2}. The dipolar column is retained for orientation only; its phonon and Raman properties are not established here. Inversion entries refer to the local even-parity operators in the centrosymmetric setting, not to every possible ordered texture.
+
+\noindent\textit{Table summary:} Table 1 compares dipolar, quadrupolar, and octupolar order by rank, time-reversal symmetry, inversion behavior, phonon-mode geometry, and Raman signature. The central contrast is that the model gives real nonchiral \(E_g\) combinations for quadrupolar order and complex pseudochiral combinations with opposite cross-circular Raman signatures for ferro-octupolar order.
+
+
+\begin{table}[H]
+\caption{Comparative Analysis of Multipolar Magnetic Orders}
+\label{tab:multipolar}
+\linespread{1}\small\renewcommand{\arraystretch}{1.4}
+\tagpdfsetup{table/header-rows={1},table/header-columns={1}}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}*{3}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+\textbf{Property} & \textbf{Standard Magnet} & \textbf{Quadrupolar} & \textbf{Octupolar} \\
+\midrule
+
+\textbf{Magnetic Order Type:} & Dipolar & Quadrupolar & Octupolar \\
+
+\textbf{Rank:} & 1 (general label) & 2 \cite{ref2} & 3 \cite{ref2} \\
+
+\textbf{Time-Reversal Symmetry (T):} & Odd magnetic moment; ordered texture dependent & Even order parameter; model preserves T & Odd order parameter; ferro order breaks T \\
+
+\textbf{Inversion Symmetry (\(\mathcal P\)):} & Local axial dipole is even; texture dependent & Even local operator in the stated setting & Even local operator in the stated setting \\
+
+\textbf{Phonon Eigenmode Geometry:} & Not evaluated in this review & Real, nonchiral \(E_g\) combinations \cite{ref2} & Complex pseudochiral combinations; no circular atomic motion \cite{ref2} \\
+
+\textbf{Raman Spectral Split Signature:} & No dipolar splitting claim made; separate evidence required & Model predicts degeneracy lifting; resolution depends on damping \cite{ref2} & Opposite cross-circular channels proposed as a probe \cite{ref2} \\
+
+\bottomrule\end{tabularx}\end{table}
+
+The rank and time-reversal assignments follow from the specific pseudospin operators: \(\tau_x\propto J_x^2-J_y^2\) and \(\tau_z\propto 3J_z^2-J(J+1)\) are quadrupolar combinations, while \(\tau_y\propto\overline{J_xJ_yJ_z}\) is octupolar, with the overbar denoting operator symmetrization \cite{ref2}. Under time reversal, \(\mathbf J\mapsto-\mathbf J\), so these real, symmetrized quadratic combinations are time-reversal even and the cubic combination is time-reversal odd. Thus \((\tau_x,\tau_z)\) are time-reversal-even rank-2 objects (Table 1, ``Rank'' and ``Time-Reversal Symmetry'' rows, Quadrupolar column), while \(\tau_y\) is a time-reversal-odd rank-3 object (the same rows, Octupolar column). These are properties of the local operators, independent of whether either multipole orders.
+
+``Structural handedness'' is made concrete by a crystal-rotation quantum number. The Supplement of \cite{ref2} considers the cubic double perovskite \(\mathrm{Ba}_2\mathrm{MgOsO}_6\), with space group \(Fm\overline{3}m\), whose point group has threefold rotational symmetry about the four cubic body diagonals. For rotation about \([111]\), its displacement-basis convention gives \(C_3^{[111]}Q^\pm=e^{\pm i2\pi/3}Q^\pm\); the assignment of signs changes with the chosen diagonal. The two modes therefore carry opposite pseudo-angular momentum (PAM) about the chosen axis (Table 1, ``Phonon Eigenmode Geometry'' row, Octupolar column). PAM is a crystal-rotation quantum number, not an expectation value of physical angular momentum. This is the distinction protected by the ``no circular atomic motion'' qualifier in that table cell and in Section V.
+
+The inversion row can be understood from the axial-vector character of angular momentum: \(\mathcal P\mathbf J\mathcal P^{-1}=\mathbf J\). Consequently, both the quadrupolar and octupolar products above are even under local inversion where that operation is a site symmetry. The centrosymmetric double-perovskite example \(\mathrm{Ba}_2\mathrm{MgOsO}_6\) in the Supplement of \cite{ref2} supplies such a setting for the Os-centered octahedron. The even local parity is independent of time-reversal parity (Table 1, ``Inversion Symmetry'' row, Quadrupolar and Octupolar columns). This is symmetry reasoning about the local operators; it does not establish that every candidate material has an inversion-symmetric magnetic-ion site, or that an ordered texture preserves inversion at the lattice scale.
+
+\PaperSectionPageBreak
+\section{Optical Polarization Mechanics In Helicity-Resolved Raman Spectroscopy}
+
+Define normalized combinations of the two \(E_g\) displacement coordinates:
+
+
+\begin{equation}\label{eq:7}
+Q^\pm=\frac{Q_x\pm iQ_z}{\sqrt2}
+\end{equation}
+
+Equation (7) specifies mode combinations, not a polarizability tensor. In \cite{ref2}, their phase pattern under a threefold crystal rotation gives opposite pseudo-angular momenta. Helicity-resolved Raman spectroscopy is proposed to distinguish the two modes in opposite cross-circular polarization channels. A quantitative Raman intensity calculation needs the actual mode-dependent scattering tensors and optical geometry.
+
+
+
+The Supplement of \cite{ref2} supplies the scattering tensors explicitly. In the crystallographic \((x,y,z)\) frame, the two real \(E_g\) basis tensors are
+\[
+\begin{aligned}
+R(E_g^a)&=\operatorname{diag}(\sqrt3a,-\sqrt3a,0),\\
+R(E_g^b)&=\operatorname{diag}(-a,-a,2a),
+\end{aligned}
+\]
+with \(a\equiv a(\omega)\) a frequency-dependent coefficient. Here \(E_g^a\) and \(E_g^b\) correspond to the displacement basis used for \(Q_x\) and \(Q_z\). To align the third axis with the \([111]\) propagation direction, the source uses an orthonormal frame with
+\[
+\hat e_1=\frac{(1,-1,0)}{\sqrt2},\qquad
+\hat e_2=\frac{(1,1,-2)}{\sqrt6},\qquad
+\hat e_3=\frac{(1,1,1)}{\sqrt3}.
+\]
+If \(U\) has these vectors as its rows, the rotated tensors are \(R'=URU^{\mathsf T}\). The normalized mode tensors follow by linearity: \(R'(Q^\pm)=[R'(E_g^a)\pm iR'(E_g^b)]/\sqrt2\), with any common normalization absorbed consistently into the Raman amplitude. Once time-reversal symmetry is broken, the source uses separate coefficients \(a^\pm\equiv a^\pm(\omega)\), each peaked at its respective mode frequency \(\Omega^\pm\). This connects the Raman amplitude to the frequency splitting in Section V and supplies the mode-dependent tensors required above \cite{ref2}.
+
+The proposed geometry is backscattering with light along a cubic \([111]\) axis, so PAM is referenced to the same diagonal discussed in Section VI. The Raman intensity is obtained from the mode tensor and the incident and scattered polarizations; in a Jones-vector convention, its polarization factor is \(|\boldsymbol e_s^\dagger R'(Q^\pm)\boldsymbol e_i|^2\). The outgoing polarization is conjugated in this convention. Using the Supplement's left/right circular-channel labels, both pseudochiral modes have zero co-circular intensity in the ideal geometry. Their allowed cross-circular channels are opposite: the source gives \(Q^+\) in the \((\sigma^+,\sigma^-)\) contraction and \(Q^-\) in the \((\sigma^-,\sigma^+)\) contraction, with channel strengths proportional to \(|a^+(\omega)|^2\) and \(|a^-(\omega)|^2\), respectively. The other cross-circular channel is silent for each ideal mode. Channel labels must be used consistently with the incident/scattered propagation and polarization convention. These selection rules specify which mode appears in which channel; they are not merely a prediction of two spectral peaks \cite{ref2}, Supplement, Eqs. (12)-(13).
+
+For scale, \cite{ref2} estimates ferro-octupolar-order-induced splitting of order \(1\,\mathrm{meV}\), and gives approximately \(1.5\,\mathrm{meV}\) for the parameters used in its low-temperature calculation. The paper compares this scale with chiral-phonon splittings reported in dipolar magnets. This is a theoretical estimate, not a measured splitting in the candidate octupolar materials. Experimental resolution also depends on temperature and phonon linewidth, as discussed in Table 1.
+
+\subsection{Supplementary Animation}
+
+Animation 1 is a 54-second explanatory companion to Eqs. (4)-(7) and the Raman proposal in \cite{ref2}. It follows the indirect quadrupole-mediated coupling, the two pseudochiral phase patterns, their polarization selection, and the reversal of frequency ordering between opposite octupolar domains.
+
+\begin{center}\linespread{1}\selectfont
+\includegraphics[width=\linewidth,alt={Preview of Animation 1: two oxygen cages viewed along the cubic body diagonal. Blue circles identify one pseudochiral mode and gold diamonds the opposite mode. Each oxygen atom oscillates on a straight radial track about its equilibrium position; the difference is in the relative timing across atoms. The magnetic ion at the center remains fixed in this illustrative displacement model.}]{Animation_Preview.png}
+\end{center}
+\noindent\textit{Animation preview:} Opposite phase patterns of the pseudochiral modes. This illustrates a prediction rather than reported experimental footage.
+
+\href{animation.mp4}{Open companion animation (MP4, 54 seconds).}
+
+\noindent\textit{Accessibility note:} Animation 1 is accompanied by English captions, a descriptive transcript, and a mathematics companion. It is illustrative, not experimental footage. If the PDF reader cannot open the video, use the MP4 or the player page in the accompanying document package.
+
+The atomic displacement basis follows the six-oxygen example in the Supplement of \cite{ref2}. Motion is slowed and enlarged. Peak positions, linewidths, and transitions are illustrative, not measured data or a numerical solution of the full kernel. The final interpolation compares domains and does not model switching dynamics. Two peaks alone do not establish octupolar order; quadrupolar order can also lift degeneracy.
+
+
+\section{Speculative Device Outlook and Required Tests}
+
+Reference \cite{ref2} predicts an optical signature of multipolar order, not a working device. A useful first test is helicity-resolved Raman spectroscopy across the ordering transition, with an independent check of the magnetic phase. Resolving the predicted opposite cross-circular responses while measuring linewidth, domain structure, and temperature dependence would establish whether the signature can serve as a practical readout. The two concepts below require further steps beyond that test.
+
+\subsection{Multipolar Non-Volatile RAM (Multi-MRAM)}
+
+The opposite orientations of ferro-octupolar order reverse the frequency ordering of the two pseudochiral modes in the model of \cite{ref2}. This suggests a possible binary state and a polarization-sensitive optical readout. For an individually addressed bit, the measurement would need to resolve one written domain against neighboring domains and distinguish its state with an adequate signal-to-noise ratio despite phonon linewidth and background scattering. A bulk Raman spectrum alone does not establish bit-level readout.
+
+A memory demonstration would also need a controllable way to write and reverse a domain, measured retention and error rates at an operating temperature, and a repeatable read operation that does not disturb the state. Density, switching energy, speed, cell-to-cell interference, and dipolar stray fields would need measurement in a patterned device. The present model supplies none of these performance values; it does not establish sub-nanometer bit spacing, immunity to magnetic interference, or radiation hardness.
+
+\subsection{Pseudochiral Phonon Interfaces and Transduction}
+
+The source also examines an optical pump--probe response in which exciting one \(E_g\) coordinate can produce beat dynamics involving the other; damping limits the observable evolution \cite{ref2}. This offers a concrete route to test coherent control of the coupled lattice modes. It does not by itself demonstrate transfer of a quantum state between external systems.
+
+A quantum transducer would require a specified input port, an output port, and an interaction that connects them through the material. In particular, microwave-to-optical conversion would need an additional coupling mechanism and frequency-matching scheme beyond the Raman probe analyzed here. Measurements would then have to establish conversion efficiency, bandwidth, added noise, coherence, and operation under realistic damping and temperature conditions. The cited work predicts none of those device metrics; topological protection is likewise outside its model.
+
+
+\section{Conclusion}
+
+Feynman's path-integral work \cite{ref1} provides the historical connection to the methods used in the multipolar model of \cite{ref2}; QED itself does not derive that crystal Hamiltonian. In the model, fast phonons respond to a thermal distribution of slowly varying pseudospin backgrounds while quantum pseudospin fluctuations around each background remain in the response. The University of Toronto article \cite{ref3} summarizes this study for a public audience and is not an independent technical result.
+
+The symmetry-allowed linear vertex couples the phonons to quadrupoles. Octupolar order enters indirectly through the pseudospin response and yields, in the stated approximations, pseudochiral \(E_g\) combinations with opposite crystal-rotation pseudo-angular momenta. Their atoms do not execute circular trajectories. The proposed test is a temperature- and helicity-resolved Raman signal in opposite cross-circular channels; a split spectrum alone is insufficient because quadrupolar order can also lift the degeneracy \cite{ref2}.
+
+Measurements that identify the magnetic phase independently, resolve the channel contrast and linewidth, and test its temperature and domain dependence would assess this prediction. Only after such evidence would the memory and transduction concepts in Section VIII warrant device tests of writing, retention, spatial readout, noise, and coherent conversion. Neither experimental confirmation of this Raman signature nor device performance is established by this review.
+
+
+% Appendix A uses the same tagged LaTeX math pipeline as the main text.
+\appendix
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+\setcounter{equation}{0}
+\section{Quadrupole-Mediated Phonon Self-Energy in a Ferro-Octupolar Background}
+\label{app:self-energy}
+
+This appendix diagonalizes the pure-octupolar self-energy in Eq.~(6) and derives a weak-coupling estimate of the mode splitting. It follows the normal-boson convention and approximations of Sutcliffe et al.~\cite{ref2}; it is not a new microscopic derivation.
+
+For a domain label \(s=\pm1\), write the self-energy as a scalar prefactor multiplying a matrix:
+
+\begin{equation}
+\Sigma_s(z;h)=\frac{4S\lambda^2}{z^2-4h^2}M_s(z),
+\qquad
+M_s(z)=\begin{pmatrix}2h&-2isz\\2isz&2h\end{pmatrix}.
+\label{eq:app-matrix}
+\end{equation}
+
+\noindent\textit{Spoken form:} The matrix has equal diagonal entries. Its off-diagonal entries are imaginary, and their signs reverse with the octupolar domain \(s\).
+
+Direct multiplication gives two eigenvectors and their corresponding eigenvalues:
+
+\begin{equation}
+\begin{aligned}
+v_+(s)&=\frac{1}{\sqrt{2}}\begin{pmatrix}1\\is\end{pmatrix},
+& M_s(z)v_+(s)&=(2h+2z)v_+(s),\\
+v_-(s)&=\frac{1}{\sqrt{2}}\begin{pmatrix}1\\-is\end{pmatrix},
+& M_s(z)v_-(s)&=(2h-2z)v_-(s).
+\end{aligned}
+\label{eq:app-eigenmodes}
+\end{equation}
+
+The vectors are complex combinations of the two real displacement coordinates. For \(s=+1\), \(v_+\) and \(v_-\) correspond to \(Q^+\) and \(Q^-\), respectively, in the coordinate convention of Eq.~(7), where \(Q^\pm=(Q_x\pm iQ_z)/\sqrt{2}\). For \(s=-1\), the correspondence swaps. In neither domain do these combinations describe circular atomic trajectories.
+
+In this eigenbasis, the two inverse-response branches are
+
+\begin{equation}
+g_\pm^{-1}(z;h)=\Omega_0-z-\frac{4S\lambda^2}{z^2-4h^2}(2h\pm2z).
+\label{eq:app-inverse}
+\end{equation}
+
+\noindent\textit{Spoken form:} Each branch has the bare inverse response \(\Omega_0-z\), shifted by its eigenvalue of the self-energy. The mode frequencies are the roots of \(g_\pm^{-1}(z;h)=0\).
+
+For weak spin-phonon coupling, write the pole as \(z_\pm=\Omega_0+\delta_\pm\), with \(|\delta_\pm|\ll\Omega_0\), and evaluate the self-energy at the bare frequency. To leading order this gives
+
+\begin{equation}
+\delta_\pm\simeq-\frac{4S\lambda^2(2h\pm2\Omega_0)}{\Omega_0^2-4h^2}.
+\label{eq:app-shifts}
+\end{equation}
+
+Subtracting the two shifts yields the leading-order splitting magnitude:
+
+\begin{equation}
+\Delta\Omega\equiv|\delta_+-\delta_-|\simeq\frac{16S\lambda^2\Omega_0}{|\Omega_0^2-4h^2|}.
+\label{eq:app-splitting}
+\end{equation}
+
+For the source convention \(S=1/2\), this becomes \(\Delta\Omega\simeq8\lambda^2\Omega_0/|\Omega_0^2-4h^2|\). In the fast-phonon limit \(\Omega_0\gg2h\), the estimate reduces to
+
+\begin{equation}
+\Delta\Omega\simeq\frac{8\lambda^2}{\Omega_0}.
+\label{eq:app-fast-limit}
+\end{equation}
+
+These estimates neglect linewidths and higher-order corrections. The weak-coupling expansion is not valid near the resonance \(\Omega_0=2h\); there, the roots of the full response kernel must be evaluated instead. Thermal averaging and damping also affect whether a predicted splitting is experimentally resolvable. Accordingly, the expressions above are model-based pole estimates, not measured values.
+
+
+\PaperSectionPageBreak\phantomsection\addcontentsline{toc}{section}{References}\begin{thebibliography}{9}
+
+\bibitem{ref1} R. Feynman, "The development of the space-time view of quantum electrodynamics," Nobel Lecture, Dec. 11, 1965. \url{https://www.nobelprize.org/prizes/physics/1965/feynman/lecture/}
+
+\bibitem{ref2} R. Sutcliffe, K. Hart, S. Chaudhary, and A. Paramekanti, "Pseudochiral Phonons from Octupolar Magnetic Order," Phys. Rev. Lett., vol. 137, no. 3, p. 036703, Jul. 2026. doi: \href{https://doi.org/10.1103/n11w-csdh}{10.1103/n11w-csdh}. Open author version: \url{https://arxiv.org/html/2506.18978v2}
+
+\bibitem{ref3} University of Toronto Department of Physics, "U of T physicists identify octupolar magnetism with implications for quantum technologies," University of Toronto Physics News, Sep. 29, 2026. Public summary of \cite{ref2}. \href{https://www.physics.utoronto.ca/news-and-events/news/physics-news/u-of-t-physicists-identify-octupolar-magnetism-with-implications-for-quantum-technologies/}{University of Toronto article}
+
+\end{thebibliography}\end{document}
