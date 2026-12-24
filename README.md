@@ -21,7 +21,7 @@ The Archivo and Atkinson Hyperlegible fonts in `public/fonts/` are under the
 Accessibility rules to keep:
 
 - Text meets WCAG 2.2 AA contrast. Never put white text on the card's green or olive.
-- Links to scripts, styles, fonts and recordings end in `?v=3`. Raise the number everywhere when one of those files changes, so nobody keeps an old copy.
+- Links to scripts, styles, fonts and recordings end in `?v=4`. Raise the number everywhere when one of those files changes, so nobody keeps an old copy.
 - A control's spoken name is its visible label, so voice control can find it.
 - The drawing animates once on load, and not at all under the reduced-motion setting.
 - Text is set for dyslexic readers: Atkinson Hyperlegible Next, left-aligned, 1.6
@@ -38,7 +38,9 @@ Rules for bots:
 - `public/.htaccess` makes Apache refuse the crawlers that robots.txt names.
   Keep the two lists in step.
 - The phone number and email are scrambled in `main.js` and appear only after a
-  button press. Do not write them out in any file in this public repository.
+  button press. Do not write them out in any file in this public repository. The
+  one exception is the phone number in `index.html`, spelled in words inside
+  `<noscript>`, so readers without JavaScript can still call.
 
 ## Releasing
 
@@ -46,7 +48,7 @@ Changes move `dev-daily` → `fitment` → `main`, and a release is published on
 
 ### Projects on the page
 
-- `public/phonons/` holds the 3D model (`phonons.js`, 16 views, the same formulas as Donovan's Wolfram notebook, each read aloud by `voice/view-N.mp3`), Donovan's explanation for family (`explained.html`, read aloud in `voice/` by the Kokoro voice `bf_emma`), the earlier 12-step walkthrough (`walkthrough.html`), the animation with its captions, and the paper. The animation's voice reads the transcript on the page word for word. It was made with the British voice `bf_emma` of the [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) speech model (Apache 2.0). If the transcript changes, make the voice and `captions.vtt` again. The paper's title page leaves out the mailing address on purpose. Check any new copy for it before adding it here.
+- `public/phonons/` holds the 3D model (`phonons.js`, 16 views, the same formulas as Donovan's Wolfram notebook, each read aloud by `voice/view-N.mp3`), Donovan's explanation for family (`explained.html`, read aloud in `voice/` by the Kokoro voice `bf_emma`), the earlier 12-step walkthrough (`walkthrough.html`), the animation with its captions, and the paper. The animation's voice reads the transcript on the page word for word. It was made with the British voice `bf_emma` of the [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) speech model (Apache 2.0). If the transcript changes, make the voice and `captions.vtt` again. The paper is the October 9, 2026 version. Its file keeps the older name, `quantum-multipolar-magnetism.pdf`, so existing links work. The paper's title page leaves out the mailing address on purpose. Check any new copy for it before adding it here. Its animation link must point to `animation.mp4`. `paper.html` is the same paper as a web page, made from the LaTeX by `papers/pseudochiral-phonons/build_html.py`; do not edit it by hand. `listening-edition.pdf` has the mathematics in words.
 - `public/projects.js` runs the four demonstrations. The kernel is `k_smoke` from [llm.asm](https://github.com/dlworrell/llm.asm). The fan status lines follow the draft controller in [fanpico](https://github.com/dlworrell/fanpico/tree/claude/cubix-k80-development/contrib/cubix).
 - The election demonstration replays ten official counts of one real race (Washington, November 2026, Legislative District 12, position 1) saved by the election tool in [code-noodling](https://github.com/dlworrell/code-noodling/tree/main/election-analysis). `public/elections/` explains the rule and the audit. Both say every forecast in the published reports is withheld. Check that again when the reports change.
 - Unix, Apple and Windows on the main page each open to two of Donovan's scripts, linked to the file in its own public repository. Check the links when a script moves.
@@ -59,3 +61,10 @@ commits by `dlworrell` over 30 days, asks GitHub at most every six hours, and us
 It never reports private repositories. GitHub's commit search skips forks, so list each
 fork to count in `FORKS`. Without PHP the page keeps the dated figures in `index.html`.
 Only commits on a repository's default branch count.
+
+`node --test tests/site_test.mjs` (Node 22) checks the Braille and binary, the
+phonon model against the Wolfram notebook and the paper's formulas, and the
+catch-up number against the ten recorded counts.
+
+`php tests/activity_test.php` (PHP 8) checks its caching, retries and counting without
+contacting GitHub. The Site tests workflow runs both on every pull request.

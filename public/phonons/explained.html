@@ -11,10 +11,10 @@ SPDX-License-Identifier: Apache-2.0
 <title>Hidden Magnetism You Can Hear in a Crystal’s Vibrations | Just a Geek, LLC</title>
 <meta name="description" content="Donovan Worrell explains the paper on hidden magnetism for family and friends.">
 <meta name="theme-color" content="#ead7b5">
-<link rel="icon" href="../icon.svg?v=3" type="image/svg+xml">
-<link rel="stylesheet" href="../styles.css?v=3">
-<link rel="stylesheet" href="phonons.css?v=3">
-<script src="listen.js?v=3" defer></script>
+<link rel="icon" href="../icon.svg?v=4" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css?v=4">
+<link rel="stylesheet" href="phonons.css?v=4">
+<script src="listen.js?v=4" defer></script>
 </head>
 <body class="reading">
 <a class="skip" href="#main">Skip to main content</a>
@@ -39,7 +39,7 @@ SPDX-License-Identifier: Apache-2.0
 <main id="main" tabindex="-1">
 <section aria-labelledby="the-big-picture">
 <h2 id="the-big-picture">The big picture</h2>
-<div class="listen"><p id="listen-1">Listen to this part, 2 min 28 s</p><audio controls preload="none" src="voice/1.mp3?v=3" aria-labelledby="listen-1 the-big-picture"></audio></div>
+<div class="listen"><p id="listen-1">Listen to this part, 2 min 28 s</p><audio controls preload="none" src="voice/1.mp3?v=4" aria-labelledby="listen-1 the-big-picture"></audio></div>
 <p>The paper is a pedagogical review, not a new experiment. It walks through a theoretical proposal by Sutcliffe, Hart, Chaudhary and Paramekanti for detecting a kind of magnetic order that conventional magnetic measurements essentially cannot see, by listening instead to how the crystal vibrates. The review is careful to label itself as such: it is an explanation of a model, not experimental confirmation and not a working device.</p>
 <p>Start with what you already know. An ordinary magnet orders its <strong>dipoles</strong>: every atom carries a little arrow (a magnetic moment), and below some temperature all the arrows line up. That dipole pattern is easy to detect, because it produces a field you can measure with a compass, a SQUID, or neutron scattering.</p>
 <p>But a magnetic moment distribution does not have to be describable by an arrow. Just as an electric charge distribution can be expanded into monopole, dipole, quadrupole, octupole and so on, a magnetic moment distribution on an atom can carry higher <strong>multipoles</strong>: rank-2 quadrupoles, rank-3 octupoles. When those higher multipoles are the things that order, the material undergoes a genuine phase transition, with a sharp feature in heat capacity, while producing almost no ordinary magnetic signature.</p>
@@ -51,7 +51,7 @@ SPDX-License-Identifier: Apache-2.0
 </div>
 <section aria-labelledby="the-greek-letter-cast-in-plain-language">
 <h2 id="the-greek-letter-cast-in-plain-language">The Greek-letter cast, in plain language</h2>
-<div class="listen"><p id="listen-2">Listen to this part, 6 min 26 s</p><audio controls preload="none" src="voice/2.mp3?v=3" aria-labelledby="listen-2 the-greek-letter-cast-in-plain-language"></audio></div>
+<div class="listen"><p id="listen-2">Listen to this part, 6 min 26 s</p><audio controls preload="none" src="voice/2.mp3?v=4" aria-labelledby="listen-2 the-greek-letter-cast-in-plain-language"></audio></div>
 <p>The review’s mathematics is mostly bookkeeping for a handful of symbols, so it is worth meeting them individually before seeing the equations.</p>
 <p><strong>τ (tau), the pseudospin.</strong> This is the single most important symbol in the paper, and it is not a real spin. The osmium ion’s lowest energy states form a <strong>non-Kramers doublet</strong>: two states, degenerate, with no magnetic dipole moment. Because there are exactly two of them, you can describe the ion’s state with the same algebra you’d use for a spin-½, using Pauli-like operators τˣ, τʸ, τᶻ.</p>
 <p>The physical meaning of each component is what matters. The pseudospin-½ operators (τˣ, τᶻ) transform as a two-dimensional electric quadrupole while τʸ transforms as a magnetic octupole, so ordering of (τˣ, τᶻ) and of τʸ correspond respectively to quadrupolar and Ising-type octupolar order. The review spells out why, in terms of the angular momentum operators <strong>J</strong>: τˣ and τᶻ are built from <strong>quadratic</strong> combinations of J (things like J²ₓ − J²ᵧ and 3J²𝓏 − J(J+1)), while τʸ is built from the <strong>cubic</strong> symmetrized product JₓJᵧJ𝓏.</p>
@@ -72,7 +72,7 @@ SPDX-License-Identifier: Apache-2.0
 </div>
 <section aria-labelledby="why-that-self-energy-makes-the-vibration-handed">
 <h2 id="why-that-self-energy-makes-the-vibration-handed">Why that self-energy makes the vibration “handed”</h2>
-<div class="listen"><p id="listen-3">Listen to this part, 3 min 28 s</p><audio controls preload="none" src="voice/3.mp3?v=3" aria-labelledby="listen-3 why-that-self-energy-makes-the-vibration-handed"></audio></div>
+<div class="listen"><p id="listen-3">Listen to this part, 3 min 28 s</p><audio controls preload="none" src="voice/3.mp3?v=4" aria-labelledby="listen-3 why-that-self-energy-makes-the-vibration-handed"></audio></div>
 <p>Here is the payoff, and it is readable without doing the algebra. For a pure octupolar background the self-energy comes out as a 2×2 matrix (2×2 because the Eg phonon is a <strong>doublet</strong>, two degenerate vibrations) with the structure described by the review as having <strong>equal diagonal terms and imaginary off-diagonal terms, with reversing the octupolar domain reversing the signs of the off-diagonal terms.</strong> The prefactor is 4Sλ²/(z² − 4h²), the diagonal entries are 2h, and the off-diagonals are ∓2isz.</p>
 <p>Those imaginary, antisymmetric off-diagonal entries are the entire physical result. When you diagonalize a real symmetric matrix you get real eigenvectors: the two vibrations remain two ordinary back-and-forth motions, just at slightly different frequencies. That is what quadrupolar order produces. But when the off-diagonal elements are <strong>imaginary</strong>, the eigenvectors are necessarily <strong>complex</strong> combinations of the two displacement coordinates, and that is the mathematical signature of handedness. The review writes them explicitly:</p>
 <div class="equation"><math display="block" aria-label="Q plus or minus equals Q x plus or minus i times Q z, all divided by the square root of two"><mrow><msub><mi>Q</mi><mo>±</mo></msub><mo>=</mo><mfrac><mrow><msub><mi>Q</mi><mi>x</mi></msub><mo>±</mo><mi>i</mi><msub><mi>Q</mi><mi>z</mi></msub></mrow><msqrt><mn>2</mn></msqrt></mfrac></mrow></math></div>
@@ -86,7 +86,7 @@ SPDX-License-Identifier: Apache-2.0
 </div>
 <section aria-labelledby="how-you-would-actually-see-it-helicity-resolved-raman">
 <h2 id="how-you-would-actually-see-it-helicity-resolved-raman">How you would actually see it: helicity-resolved Raman</h2>
-<div class="listen"><p id="listen-4">Listen to this part, 2 min 36 s</p><audio controls preload="none" src="voice/4.mp3?v=3" aria-labelledby="listen-4 how-you-would-actually-see-it-helicity-resolved-raman"></audio></div>
+<div class="listen"><p id="listen-4">Listen to this part, 2 min 36 s</p><audio controls preload="none" src="voice/4.mp3?v=4" aria-labelledby="listen-4 how-you-would-actually-see-it-helicity-resolved-raman"></audio></div>
 <p>Raman scattering, in one sentence: you shine a laser on a crystal, almost all the light bounces back unchanged, but a tiny fraction gives up a quantum of energy to a lattice vibration and comes back red-shifted by exactly the phonon frequency. The process involves absorption of photons exciting the material to a virtual state, after which it relaxes into a higher vibrational state and emits lower-energy photons, the Stokes process.</p>
 <p><strong>Helicity-resolved</strong> means you control the circular polarization (left or right) of both the incoming and the outgoing light, giving four channels: two co-circular and two cross-circular.</p>
 <p>The review works through the optics explicitly rather than just asserting a result. Each Eg mode has a Raman scattering tensor R, given in the crystal frame as diag(√3a, −√3a, 0) and diag(−a, −a, 2a) with a frequency-dependent coefficient a(ω). To compare with an experiment that sends light along the cubic [111] diagonal, you rotate into an orthonormal frame whose third axis is (1,1,1)/√3, via R′ = URUᵀ, and then form the complex combinations R′(Q±) = [R′(Eᵃ<sub>g</sub>) ± iR′(Eᵇ<sub>g</sub>)]/√2.</p>
@@ -99,7 +99,7 @@ SPDX-License-Identifier: Apache-2.0
 </div>
 <section aria-labelledby="does-the-effect-have-a-measurable-size">
 <h2 id="does-the-effect-have-a-measurable-size">Does the effect have a measurable size?</h2>
-<div class="listen"><p id="listen-5">Listen to this part, 2 min 13 s</p><audio controls preload="none" src="voice/5.mp3?v=3" aria-labelledby="listen-5 does-the-effect-have-a-measurable-size"></audio></div>
+<div class="listen"><p id="listen-5">Listen to this part, 2 min 13 s</p><audio controls preload="none" src="voice/5.mp3?v=4" aria-labelledby="listen-5 does-the-effect-have-a-measurable-size"></audio></div>
 <p>A theory is only useful here if the predicted splitting exceeds the width of the spectral lines. The appendix of the review does the estimate honestly. Treating the coupling perturbatively, it writes each pole as z± = Ω₀ + δ±, evaluates the self-energy at the bare frequency, and subtracts the two shifts to get the splitting:</p>
 <div class="equation"><math display="block" aria-label="Delta Omega is about sixteen S lambda squared Omega zero, divided by the size of Omega zero squared minus four h squared"><mrow><mi>ΔΩ</mi><mo>≃</mo><mfrac><mrow><mn>16</mn><mi>S</mi><msup><mi>λ</mi><mn>2</mn></msup><msub><mi>Ω</mi><mn>0</mn></msub></mrow><mrow><mo>|</mo><msubsup><mi>Ω</mi><mn>0</mn><mn>2</mn></msubsup><mo>−</mo><mn>4</mn><msup><mi>h</mi><mn>2</mn></msup><mo>|</mo></mrow></mfrac></mrow></math></div>
 <p>With the model’s convention S = ½, and in the fast-phonon limit Ω₀ ≫ 2h, this collapses to the memorable result ΔΩ ≃ 8λ²/Ω₀. The structure is instructive by itself: the splitting grows as the <strong>square</strong> of the coupling (two quadrupole vertices, as the diagram demanded), and it shrinks for stiffer phonons, because a fast, stiff oscillator is harder for a slow magnetic background to perturb.</p>
@@ -112,7 +112,7 @@ SPDX-License-Identifier: Apache-2.0
 </div>
 <section aria-labelledby="where-the-paper-draws-its-lines">
 <h2 id="where-the-paper-draws-its-lines">Where the paper draws its lines</h2>
-<div class="listen"><p id="listen-6">Listen to this part, 2 min 43 s</p><audio controls preload="none" src="voice/6.mp3?v=3" aria-labelledby="listen-6 where-the-paper-draws-its-lines"></audio></div>
+<div class="listen"><p id="listen-6">Listen to this part, 2 min 43 s</p><audio controls preload="none" src="voice/6.mp3?v=4" aria-labelledby="listen-6 where-the-paper-draws-its-lines"></audio></div>
 <p>The review’s most valuable habit, and the thing that separates it from the press coverage, is its insistence on separating what is derived from what is hoped for. Three examples are worth noting.</p>
 <p>First, it opens with the QED Lagrangian, ℒ = −¼F<sub>μν</sub>F<sup>μν</sup> + ψ̄(iγ<sup>μ</sup>D<sub>μ</sub> − m)ψ, with the field-strength tensor F<sub>μν</sub> = ∂<sub>μ</sub>A<sub>ν</sub> − ∂<sub>ν</sub>A<sub>μ</sub>, the Dirac spinor ψ, and the gauge-covariant derivative D<sub>μ</sub> = ∂<sub>μ</sub> + ieA<sub>μ</sub>. But it immediately states that <strong>this supplies background, not the starting point of a derivation of the crystal model</strong>, and that QED gauge invariance alone does not derive a crystal’s multipolar Hamiltonian. The connection to Feynman’s work is the reuse of a mathematical framework, nothing stronger.</p>
 <p>Second, it separates three logically independent steps that are easy to blur: writing a thermal trace in imaginary time introduces no classical approximation at all; treating the slow pseudospin background as a Monte Carlo-sampled classical field is a genuine approximation applied only to that slow component; and the quantum pseudospin fluctuations around that background remain explicit in the leading-order spin-wave treatment.</p>
@@ -125,14 +125,14 @@ SPDX-License-Identifier: Apache-2.0
 </div>
 <section aria-labelledby="the-one-paragraph-version">
 <h2 id="the-one-paragraph-version">The one-paragraph version</h2>
-<div class="listen"><p id="listen-7">Listen to this part, 1 min 15 s</p><audio controls preload="none" src="voice/7.mp3?v=3" aria-labelledby="listen-7 the-one-paragraph-version"></audio></div>
+<div class="listen"><p id="listen-7">Listen to this part, 1 min 15 s</p><audio controls preload="none" src="voice/7.mp3?v=4" aria-labelledby="listen-7 the-one-paragraph-version"></audio></div>
 <p>A class of insulators has atoms whose ground state carries no magnetic arrow at all, only higher-order magnetic shape, and when those octupoles align the material enters a magnetically ordered phase that standard probes cannot see. Symmetry forbids the octupole from pushing directly on the crystal’s vibrations, so it acts through a second-order process involving two quadrupole couplings instead, each costing a factor of λ.</p>
 <p>The net effect is a correction Σ to the vibrational response whose off-diagonal entries are imaginary and change sign with the magnetic domain, which forces the two degenerate Eg vibrations to recombine into complex, oppositely “handed” partners Q± carrying opposite crystal pseudo-angular momentum, without the atoms ever tracing circles. Those partners appear in opposite cross-circular Raman channels and are dark in the co-circular ones, with a predicted splitting of roughly 1 to 1.5 meV that reverses when the domain flips.</p>
 <p>Two peaks alone would not prove anything, since quadrupolar order splits the doublet too, but the channel assignment and its reversal would. Nobody has measured it yet.</p>
 </section>
 </main>
 <footer>
-  <p>The full paper: <a href="quantum-multipolar-magnetism.pdf"><cite>Quantum Multipolar Magnetism: From Feynman’s Path Integrals to Pseudo-Chiral Lattice Dynamics</cite> (PDF, 3.3 MB)</a>.</p>
+  <p>The full paper: <a href="paper.html"><cite>Pseudochiral Phonons as a Raman Probe of Octupolar Magnetic Order: A Pedagogical Review of a Theoretical Model</cite></a> (<a href="quantum-multipolar-magnetism.pdf">PDF, 1.5 MB</a>).</p>
   <p>The theory is by <a href="https://arxiv.org/abs/2506.18978">Sutcliffe, Hart, Chaudhary and Paramekanti</a>.</p>
 </footer>
 </body>
