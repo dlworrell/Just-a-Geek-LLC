@@ -1,0 +1,107 @@
+name: Build the phonon paper
+
+# Builds the paper, its listening edition and its web page from LaTeX, checks the
+# PDFs for PDF/UA-2 and keeps them as a download. It also checks the copies on
+# the site against the sources. It never changes the site.
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'papers/pseudochiral-phonons/**'
+      - 'public/phonons/quantum-multipolar-magnetism.pdf'
+      - 'public/phonons/listening-edition.pdf'
+      - 'public/phonons/paper.html'
+      - 'public/phonons/walkthrough.html'
+      - '.github/workflows/phonon-paper.yml'
+
+permissions:
+  contents: read
+
+env:
+  # TeX Live 2026 and veraPDF 1.30.4, pulled 2026-12-24.
+  TEXLIVE: texlive/texlive@sha256:24face11dc1c64a6e650356a90ea8624d28ebabd83c2d5d7e4f611816d204b68
+  VERAPDF: verapdf/cli@sha256:63368707c56282f201d51c04b6697e0f25ba80fae48a855955cecb31512f2d88
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: papers/pseudochiral-phonons
+    steps:
+      - name: Check out the source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Get the tools
+        run: |
+          docker pull -q "$TEXLIVE"
+          docker pull -q "$VERAPDF"
+          docker run --rm "$TEXLIVE" lualatex --version | head -1
+
+      - name: Build the paper
+        run: |
+          docker run --rm --network none -e STRICT=0 -v "$PWD:/paper" -w /paper "$TEXLIVE" ./build.sh
+          docker run --rm --network none -v "$PWD/listening:/paper" -w /paper "$TEXLIVE" bash -c \
+            'for pass in 1 2 3; do lualatex -interaction=nonstopmode -halt-on-error Pseudochiral_Phonons_Listening.tex > pass.txt || { tail -60 pass.txt; exit 1; }; done'
+          sudo chown -R "$(id -u):$(id -g)" .
+          if grep -HE 'Overfull \\[hv]box|Missing character' *.log listening/*.log; then
+            echo '::error::Text runs past its margin, or a letter is missing from the font.'
+            exit 1
+          fi
+
+      - name: Check all four PDFs for PDF/UA-2
+        run: |
+          mkdir check
+          cp Quantum_Multipolar_Magnetism.pdf listening/Pseudochiral_Phonons_Listening.pdf check/
+          cp "$GITHUB_WORKSPACE"/public/phonons/{quantum-multipolar-magnetism,listening-edition}.pdf check/
+          failed=0
+          for pdf in check/*.pdf; do
+            docker run --rm --network none -v "$PWD/check:/check:ro" "$VERAPDF" --flavour ua2 --format xml "/$pdf" > "${pdf%.pdf}.xml" || true
+            echo "$pdf"
+            grep -oE 'isCompliant="[a-z]+"|<details [^>]*>' "${pdf%.pdf}.xml" || true
+            grep -q 'isCompliant="true"' "${pdf%.pdf}.xml" || failed=1
+          done
+          cp check/Quantum_Multipolar_Magnetism.xml Validation_PDFUA2.xml
+          exit "$failed"
+
+      - name: Check tags, tables and equations
+        run: |
+          python3 -m pip install --disable-pip-version-check --no-input pypdf==6.17.0
+          python3 inspect_accessibility.py
+
+      - name: Check for a mailing address, and that the site copies match
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils pandoc > /dev/null
+          words() { pdftotext "check/$1.pdf" - | tr -s '[:space:]' '\n' > "check/$1.words"; test -s "check/$1.words"; }
+          for name in Quantum_Multipolar_Magnetism quantum-multipolar-magnetism Pseudochiral_Phonons_Listening listening-edition; do words "$name"; done
+          for file in check/*.words "$GITHUB_WORKSPACE/public/phonons/paper.html"; do
+            if tr '\n' ' ' < "$file" | grep -qE '\b[A-Z]{2},? +[0-9]{5}\b'; then
+              echo "::error::$file holds a state and ZIP code. Remove the address."
+              exit 1
+            fi
+          done
+          diff check/Quantum_Multipolar_Magnetism.words check/quantum-multipolar-magnetism.words
+          diff check/Pseudochiral_Phonons_Listening.words check/listening-edition.words
+          python3 -m pip install --disable-pip-version-check --no-input lxml==6.1.3
+          pandoc --version | head -1
+          python3 build_html.py
+          git diff --exit-code -- "$GITHUB_WORKSPACE/public/phonons/paper.html"
+          echo 'Every edition on the site matches its source.'
+
+      - name: Keep the files and reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: phonon-paper
+          path: |
+            papers/pseudochiral-phonons/check/
+            papers/pseudochiral-phonons/Accessibility_checks.json
+            papers/pseudochiral-phonons/*.log
+            public/phonons/paper.html
+          if-no-files-found: error
+          retention-days: 30
