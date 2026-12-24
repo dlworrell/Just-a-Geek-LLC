@@ -21,7 +21,7 @@ The Archivo and Atkinson Hyperlegible fonts in `public/fonts/` are under the
 Accessibility rules to keep:
 
 - Text meets WCAG 2.2 AA contrast. Never put white text on the card's green or olive.
-- Links to scripts, styles, fonts and recordings end in `?v=3`. Raise the number everywhere when one of those files changes, so nobody keeps an old copy.
+- Links to scripts, styles, fonts and recordings end in `?v=4`. Raise the number everywhere when one of those files changes, so nobody keeps an old copy.
 - A control's spoken name is its visible label, so voice control can find it.
 - The drawing animates once on load, and not at all under the reduced-motion setting.
 - Text is set for dyslexic readers: Atkinson Hyperlegible Next, left-aligned, 1.6
@@ -38,7 +38,9 @@ Rules for bots:
 - `public/.htaccess` makes Apache refuse the crawlers that robots.txt names.
   Keep the two lists in step.
 - The phone number and email are scrambled in `main.js` and appear only after a
-  button press. Do not write them out in any file in this public repository.
+  button press. Do not write them out in any file in this public repository. The
+  one exception is the phone number in `index.html`, spelled in words inside
+  `<noscript>`, so readers without JavaScript can still call.
 
 ## Releasing
 
@@ -60,5 +62,9 @@ It never reports private repositories. GitHub's commit search skips forks, so li
 fork to count in `FORKS`. Without PHP the page keeps the dated figures in `index.html`.
 Only commits on a repository's default branch count.
 
+`node --test tests/site_test.mjs` (Node 22) checks the Braille and binary, the
+phonon model against the Wolfram notebook and the paper's formulas, and the
+catch-up number against the ten recorded counts.
+
 `php tests/activity_test.php` (PHP 8) checks its caching, retries and counting without
-contacting GitHub. The Site tests workflow runs it on every pull request.
+contacting GitHub. The Site tests workflow runs both on every pull request.
