@@ -37,6 +37,15 @@ lxml).
 - Passing veraPDF is a machine result for PDF/UA-2. It does not show how the
   paper sounds in a screen reader. A person has to listen to it.
 
+## Checked by a person
+
+| Who | When | What | How | Found |
+|---|---|---|---|---|
+| Donovan Worrell | Before December 24, 2026 | The PDFs | Listened in Voice Dream | No problems reported |
+
+Voice Dream reads a file's text aloud. Moving by heading, table and equation in a
+screen reader such as VoiceOver, and listening to the web page, are still to do.
+
 ## Files
 
 | File | Purpose |
