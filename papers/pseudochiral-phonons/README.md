@@ -42,7 +42,7 @@ lxml).
 | Who | When | What | How | Found |
 |---|---|---|---|---|
 | Donovan Worrell | Before December 24, 2026 | The PDFs | Listened in Voice Dream | No problems reported |
-| Donovan Worrell | Before December 24, 2026 | The paper, before `paper.html` was made | Listened in Safari on iOS, the version current on that date | No problems reported |
+| Donovan Worrell | Before December 24, 2026 | The paper, before `paper.html` was made | Listened in Safari with the iPhone's built-in accessibility features, on the iOS version current on that date | No problems reported |
 
 Voice Dream reads a file's text aloud. Moving by heading, table and equation in a
 screen reader such as VoiceOver, and listening to the web page, are still to do.
