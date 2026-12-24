@@ -108,7 +108,7 @@ const VIEWS = [
     const gap = Math.abs(ps[0] - ps[1]);
     const notes = () => table("Where the two notes sit", ["", "Q+", "Q−"], [
       ["Frequency, in Ω₀", fix(ps[0]), fix(ps[1])],
-    ]) + `<p>They are ${fix(gap)} apart. That is ${(gap / (2 * a.g)).toFixed(1)} times the width of a peak.</p>`;
+    ]) + `<p>They are ${fix(gap)} apart.${a.g > 0 ? ` That is ${(gap / (2 * a.g)).toFixed(1)} times the width of a peak.` : ""}</p>`;
     switch (n) {
       case 3: case 7: case 8:
         return table("Checks", ["Check", "Result"], [
@@ -135,7 +135,7 @@ const VIEWS = [
         const near = (p) => fix(1 - 4 * a.l * a.l * (a.h + p * a.s) / (1 - 4 * a.h * a.h));
         return notes() + table("Full answer and quick estimate", ["", "Full", "Estimate"], [
           ["Q+", fix(ps[0]), near(1)], ["Q−", fix(ps[1]), near(-1)],
-          ["Splitting", fix(gap), fix(8 * a.l * a.l / (1 - 4 * a.h * a.h))],
+          ["Splitting", fix(gap), fix(8 * a.l * a.l / Math.abs(1 - 4 * a.h * a.h))],
         ]);
       }
       case 10:
@@ -474,7 +474,7 @@ const VIEWS = [
   /* One recording per view, in the same voice as the film and the explanation. */
   const voice = new Audio();
   voice.preload = "none";
-  let version = "v=3";
+  let version = "v=4";
   $("speech").hidden = false;
   $("speak").addEventListener("click", () => {
     voice.src = `voice/view-${n + 1}.mp3?${version}`;
