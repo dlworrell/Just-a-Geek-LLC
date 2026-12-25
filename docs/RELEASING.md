@@ -74,7 +74,8 @@ The workflow refuses before publishing if:
 
 Every change to `main` runs the **Publish website** workflow
 (`.github/workflows/publish-site.yml`). Merging the release candidate is the
-approval, and the version tag in steps 5 and 6 is separate. The workflow runs the
+approval ([ADR-0001](adr/ADR-0001-publish-website-from-main.md)), and the version
+tag in steps 5 and 6 is separate. The workflow runs the
 site tests, then `tools/publish_site.py`:
 
 - connects to the host by FTP over TLS and refuses an unencrypted or
