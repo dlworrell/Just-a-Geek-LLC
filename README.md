@@ -21,7 +21,7 @@ The Archivo and Atkinson Hyperlegible fonts in `public/fonts/` are under the
 Accessibility rules to keep:
 
 - Text meets WCAG 2.2 AA contrast. Never put white text on the card's green or olive.
-- Links to scripts, styles, fonts and recordings end in `?v=4`. Raise the number everywhere when one of those files changes, so nobody keeps an old copy.
+- Links to scripts, styles, fonts and recordings end in `?v=4`. Raise the number everywhere when one of those files changes after that number has been installed on the live site, so nobody keeps an old copy. `?v=4` was first installed on December 24, 2026 with the About page (update 05), so the next change to one of those files needs `?v=5`.
 - A control's spoken name is its visible label, so voice control can find it.
 - The drawing animates once on load, and not at all under the reduced-motion setting.
 - `logo-canvas.webp` and `logo-floor.webp` are the canvas drop cloths in the logo. Both were computer-generated for this site, and no photograph was used.
