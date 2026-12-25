@@ -22,7 +22,7 @@ The Archivo and Atkinson Hyperlegible fonts in `public/fonts/` are under the
 Accessibility rules to keep:
 
 - Text meets WCAG 2.2 AA contrast. Never put white text on the card's green or olive.
-- Links to scripts, styles, fonts and recordings end in `?v=4`. Raise the number everywhere when one of those files changes after that number has been installed on the live site, so nobody keeps an old copy. `?v=4` was first installed on December 24, 2026 with the About page (update 05), so the next change to one of those files needs `?v=5`.
+- Links to scripts, styles, fonts and recordings end in `?v=5` in this tree. Raise the number everywhere when one of those files changes, so nobody keeps an old copy. Update 05 used `?v=4`; this change prepares `?v=5` for the next deployment.
 - A control's spoken name is its visible label, so voice control can find it. The one exception is the logo button on the main page, below.
 - Pressing the logo turns its paint yellow until the next press. The button covers the drawing, so it has no visible words. Its spoken name and tooltip are "Paint the logo", and `aria-pressed` tells screen readers its state. It is decoration: nothing else depends on it. It works from the keyboard, is hidden without JavaScript, and changes colour at once under the reduced-motion setting. The colours still change in forced-colours mode.
 - The drawing animates once on load, and not at all under the reduced-motion setting.
