@@ -18,6 +18,13 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
 /* ---------- Press a symbol square and it keeps its colour ----------
    Decoration only, so it is hidden from screen readers and needs no keyboard. */
 document.querySelector(".table").addEventListener("click", (e) => e.target.closest("g")?.classList.toggle("lit"));
+/* ---------- Press the logo and its paint stays yellow until the next press ---------- */
+$("paint").hidden = false;
+$("paint").addEventListener("click", (e) => {
+  const paint = e.currentTarget;
+  paint.setAttribute("aria-pressed", String(paint.getAttribute("aria-pressed") !== "true"));
+});
+
 // Safari on iPhone shows pressed colours only when the page listens for touches.
 document.addEventListener("touchstart", () => {}, { passive: true });
 
