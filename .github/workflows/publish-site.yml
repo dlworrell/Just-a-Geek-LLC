@@ -37,7 +37,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Stop if main has moved on
+        id: current
+        # A re-run keeps its old commit, which would bring older pages back.
+        run: |
+          set -euo pipefail
+          head=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+          if [ "$head" = "$(git rev-parse HEAD)" ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::main is now at $head, which has its own run. Nothing was uploaded."
+          fi
       - name: Upload what changed and check it
+        if: steps.current.outputs.publish == 'true'
         env:
           FTP_HOST: just-a-geek.com
           # The host's certificate is for *.prod.phx3.secureserver.net, GoDaddy's

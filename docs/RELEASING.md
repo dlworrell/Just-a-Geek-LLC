@@ -89,7 +89,8 @@ site tests, then `tools/publish_site.py`:
 run unless the same change is on `main`.
 
 If a run fails, GitHub emails the person who merged. Open the run, read the red
-line, then choose **Re-run failed jobs**. Running it again is always safe. A failed run
+line, then choose **Re-run failed jobs**. Running it again is safe: a run
+for an older commit uploads nothing once `main` has moved on. A failed run
 also holds the Release workflow until it passes. To undo a publish, revert the
 change through the same three branches, or upload the older file in cPanel and
 then revert.
