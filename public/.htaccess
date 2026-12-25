@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: Donovan Worrell
+# SPDX-License-Identifier: Apache-2.0
+
+Options -Indexes
+# Only the new page may answer as the home page, never a leftover index.php.
+DirectoryIndex index.html
+AddType text/vtt .vtt
+
+# The hidden answer that activity.php keeps is for the server only.
+<Files ".activity-cache.json">
+Require all denied
+</Files>
+
+# Refuse the crawlers that robots.txt turns away, plus common bulk copiers.
+# robots.txt itself stays readable so they can see the rules.
+# Google-Extended and Applebot-Extended are missing on purpose: they are only
+# robots.txt names, and no crawler sends them.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP_USER_AGENT} (GPTBot|ClaudeBot|anthropic-ai|CCBot|Bytespider|meta-externalagent|Amazonbot|cohere-training-data-crawler|Diffbot|omgili|ImagesiftBot|PetalBot) [NC,OR]
+RewriteCond %{HTTP_USER_AGENT} (AhrefsBot|SemrushBot|MJ12bot|DotBot|BLEXBot|DataForSeoBot) [NC,OR]
+RewriteCond %{HTTP_USER_AGENT} (Scrapy|HTTrack|WebCopier|WebZIP|EmailCollector|EmailSiphon|EmailWolf|python-requests|python-urllib|aiohttp|Go-http-client|libwww-perl) [NC]
+RewriteRule !^robots\.txt$ - [F]
+</IfModule>
+
+<IfModule mod_headers.c>
+# Browsers ask each time whether a page, script or style has changed.
+<FilesMatch "\.(html|js|css)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+Header set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+</IfModule>

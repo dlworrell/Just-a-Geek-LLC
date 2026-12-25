@@ -1,0 +1,25 @@
+PSEUDOCHIRAL PHONONS — DESCRIPTIVE TRANSCRIPT
+
+0–8 seconds. Two oxygen cages surround stationary magnetic ions. The oxygen
+atoms move back and forth on straight tracks. In the symmetric reference
+state, the two E g vibration modes share a frequency.
+
+8–18 seconds. A diagram connects octupolar order to quadrupolar correlations,
+then to phonon self-energy. The linear interaction couples phonons directly
+to quadrupoles. The octupole acts indirectly through the background.
+
+18–32 seconds. Blue circles show Q plus; gold diamonds show Q minus.
+Each mode combines Q x with plus or minus i times Q z, divided by the square
+root of two. The different phases across the cage carry opposite
+pseudo-angular momentum. No atom moves in a circle.
+
+32–44 seconds. Incoming and scattered light travel in a backscattering
+geometry along the cubic body diagonal. Two schematic spectra distinguish
+opposite cross-circular polarization channels.
+
+44–54 seconds. Reversing the sign of octupolar order swaps the modes'
+frequency ordering. This compares domains; it does not simulate switching.
+The spectral positions and times are illustrative.
+
+Source: Sutcliffe, Hart, Chaudhary and Paramekanti,
+https://arxiv.org/html/2506.18978v2

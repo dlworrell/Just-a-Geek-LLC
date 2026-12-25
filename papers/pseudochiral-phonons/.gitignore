@@ -1,0 +1,11 @@
+*.aux
+*.log
+*.out
+*.toc
+*.pdf
+*-luamml-mathml.html
+MathML/
+Accessibility_checks.json
+Validation_*.xml
+check/
+pass.txt

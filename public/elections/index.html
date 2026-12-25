@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!--
+SPDX-FileCopyrightText: Donovan Worrell
+
+SPDX-License-Identifier: Apache-2.0
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a race gets called | Just a Geek, LLC</title>
+<meta name="description" content="How official counts show when an election is settled, and how we checked the math.">
+<meta name="theme-color" content="#ead7b5">
+<link rel="icon" href="../icon.svg?v=4" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css?v=4">
+<link rel="stylesheet" href="elections.css?v=4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+  <a class="mark" href="../index.html">
+    <svg viewBox="50 64 1100 420" aria-hidden="true" focusable="false">
+      <g class="guide"><path d="M50 410H1150"/><circle cx="170" cy="330" r="112"/><circle cx="950" cy="260" r="186"/></g>
+      <g class="letter"><path d="M250 100V330A80 80 0 0 1 90 330"/><path d="M400 410 560 100 720 410M457 300H663"/><path d="M1056 154A150 150 0 1 0 1100 260H950"/></g>
+      <g class="solid"><path class="blue" d="M560 326a34 34 0 0 1 0 68z"/><circle class="green" cx="90" cy="330" r="18"/><circle class="green" cx="950" cy="260" r="14"/><circle class="olive" cx="250" cy="100" r="14"/></g>
+    </svg>
+    <span>Just a Geek</span>
+  </a>
+  <h1>How a race gets called</h1>
+  <p>A race is settled when the side that is behind can no longer catch up. That takes two numbers: the lead, and the votes still to come.</p>
+</header>
+<main id="main" tabindex="-1">
+<section aria-labelledby="count">
+  <h2 id="count">Where the numbers come from</h2>
+  <p>State election offices post new totals as ballots are counted. Our tool saves each official file from Washington, Alaska and Maine with its date and a digital fingerprint, so any change shows.</p>
+  <p>News organizations call races. The Associated Press <a href="https://www.wbur.org/news/2026/11/02/how-the-associated-press-calls-election-winners">explains how it decides</a>. Election officials certify the result. The tool does neither.</p>
+</section>
+
+<div class="gate">
+  <svg viewBox="0 0 1240 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Logic diagram: the lead AND the votes left give a call."><circle class="dash" cx="620" cy="100" r="82"/><circle class="dash" cx="620" cy="100" r="64"/><path class="thin" d="M186 70V40M210 70V40M234 70V40M186 130V160M210 130V160M234 130V160M170 86H120L104 100L120 114H170M250 100H296M850 100L886 64H1010M880 100L932 48L956 24H1080M910 100L946 136H1060M940 100L1000 160L1016 176H1130M970 100L998 72H1150M500 114V142M512 114V142M620 0V200M604 6L620 26L636 6M604 194H636M740 100L768 128M765.0 131.0 769.1 128.2 773.7 126.3 778.4 125.4 783.2 125.6 787.7 126.7 791.9 128.7 795.4 131.4 798.3 134.8 800.3 138.7 801.5 142.8 801.8 147.0 801.2 151.0 799.8 154.8 797.7 158.2 795.0 161.0 791.8 163.1 788.3 164.4 784.7 165.0 781.1 164.9 777.7 163.9 774.7 162.4 772.1 160.3 770.0 157.7 768.6 154.8 767.8 151.8 767.7 148.8 768.2 145.8 769.3 143.1 770.9 140.8 772.9 138.9 775.2 137.5 777.6 136.6 780.1 136.3 782.6 136.5 784.9 137.2 786.9 138.4 788.6 139.9 789.9 141.6 790.7 143.6 791.1 145.6 791.1 147.5 790.7 149.4 789.9 151.0 788.8 152.4 787.5 153.5 786.1 154.2 784.5 154.6 783.1 154.7 781.7 154.5 780.4 153.9 779.4 153.2 778.5 152.3 778.0 151.3 777.7 150.2 777.6 149.2 777.7 148.2 778.1 147.4 778.6 146.7 779.2 146.2 779.8 145.8 780.5 145.7 781.1 145.7 781.7 145.8 782.1 146.1 782.4 146.4 782.6 146.8 782.7 147.1 782.7 147.5 782.6 147.7 782.4 147.9 782.2 148.0 782.0 148.0"/><path class="main" d="M424 72H384L352 40H300M300 40H0M424 128H384L352 160H0M170 70H250V130H170ZM816 100H1240M424 72H478l5-9 10 18 10-18 10 18 10-18 10 18 5-9H572M424 128H500M512 128H572M674 100H816"/><path class="pulse" d="M352 40L384 72H478l5-9 10 18 10-18 10 18 10-18 10 18 5-9H572M352 160L384 128H500M512 128H572M674 100H816" pathLength="100"/><path class="main shape" d="M572 48H622A52 52 0 0 1 622 152H572Z"/><circle class="open" cx="604" cy="6" r="5"/><circle class="open" cx="636" cy="6" r="5"/><circle class="open" cx="296" cy="100" r="5"/><circle class="open" cx="104" cy="100" r="5"/><circle class="open" cx="1016" cy="64" r="5"/><circle class="open" cx="1086" cy="24" r="5"/><circle class="open" cx="1066" cy="136" r="5"/><circle class="open" cx="1136" cy="176" r="5"/><circle class="open" cx="1156" cy="72" r="5"/><circle class="node" cx="186" cy="40" r="4"/><circle class="node" cx="234" cy="40" r="4"/><circle class="node" cx="210" cy="160" r="4"/><circle class="node" cx="850" cy="100" r="4"/><circle class="node" cx="880" cy="100" r="4"/><circle class="node" cx="910" cy="100" r="4"/><circle class="node" cx="940" cy="100" r="4"/><circle class="node" cx="970" cy="100" r="4"/><circle class="node" cx="740" cy="100" r="4"/><circle class="green" cx="424" cy="72" r="7"/><circle class="green" cx="424" cy="128" r="7"/><circle class="green" cx="816" cy="100" r="7"/><circle class="green" cx="210" cy="100" r="8"/><text x="424" y="54">the lead</text><text x="424" y="164">votes left</text><text x="816" y="82" text-anchor="end">a call</text></svg>
+</div>
+<section aria-labelledby="race">
+  <h2 id="race">One real race, count by count</h2>
+  <p>This is a Washington State House race from November 2026: <strong>District 12, position 1</strong>. Circle and Square stand in for the two candidates. The table shows 10 of the 15 different counts the tool saved.</p>
+  <div class="scroll" role="group" tabindex="0" aria-labelledby="table-title">
+  <table>
+  <caption id="table-title">Who led, and what the other side needed</caption>
+  <thead><tr><th scope="col">Count</th><th scope="col">Leader</th><th scope="col">Votes to come</th><th scope="col">Needed to pass</th></tr></thead>
+  <tbody>
+<tr><th scope="row">November 3, election night</th><td>Square by 1,455</td><td>24,488</td><td>12,972 (53.0%)</td></tr>
+<tr><th scope="row">November 5, morning</th><td>Square by 1,010</td><td>18,861</td><td>9,936 (52.7%)</td></tr>
+<tr><th scope="row">November 5, evening</th><td>Circle by 110</td><td>11,173</td><td>5,642 (50.5%)</td></tr>
+<tr><th scope="row">November 6</th><td>Circle by 96</td><td>5,847</td><td>2,972 (50.8%)</td></tr>
+<tr><th scope="row">November 7</th><td>Square by 541</td><td>2,000</td><td>1,271 (63.5%)</td></tr>
+<tr><th scope="row">November 9</th><td>Square by 692</td><td>901</td><td>797 (88.5%)</td></tr>
+<tr><th scope="row">November 10</th><td>Square by 698</td><td>737</td><td>718 (97.4%)</td></tr>
+<tr><th scope="row">November 13</th><td>Square by 893</td><td>342</td><td>Cannot catch up</td></tr>
+<tr><th scope="row">November 17</th><td>Square by 961</td><td>164</td><td>Cannot catch up</td></tr>
+<tr><th scope="row">November 24</th><td>Square by 995</td><td>0</td><td>None left</td></tr>
+  </tbody>
+  </table>
+  </div>
+  <p>The lead changed hands twice. By November 13, Square led by 893 with only 342 votes to come. Even if Circle won every one of them, it would fall short.</p>
+  <p><strong>The votes to come are hindsight.</strong> We worked them out from the last count, and they cover only votes for these two candidates. The official results files did not say how many were left, so nobody could read this table on the night.</p>
+</section>
+
+<section aria-labelledby="rule">
+  <h2 id="rule">The rule</h2>
+  <p>Call the lead M and the votes to come R. To pass, the side behind needs:</p>
+  <p class="rule"><math display="block" aria-label="M plus R, divided by 2, rounded down, plus 1"><mo>⌊</mo><mfrac><mrow><mi>M</mi><mo>+</mo><mi>R</mi></mrow><mn>2</mn></mfrac><mo>⌋</mo><mo>+</mo><mn>1</mn></math></p>
+  <p>In words: add the lead to the votes to come, halve it, round down, and add one. If the answer is more than the votes to come, passing is impossible.</p>
+</section>
+
+<div class="gate">
+  <svg viewBox="0 0 1240 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><circle class="dash" cx="620" cy="100" r="82"/><circle class="dash" cx="620" cy="100" r="64"/><path class="thin" d="M80 40V160M150 40V160M220 40V160M66 88H94L80 112ZM66 112H94M136 112H164L150 88ZM136 88H164M206 88H234L220 112ZM206 112H234M220 100M300 160V124L320 104V88M1019 39L1061 81M1061 39L1019 81M1040 22V8M1078 22L1088 12M1002 22L992 12M1130 60V92M1114 92H1146M1114 100H1146M1130 100V140M960 140V170M944 170H976M950 177H970M956 184H964M1190 60V140M500 114V142M512 114V142M620 0V200M604 6L620 26L636 6M604 194H636M740 100L768 128M765.0 131.0 769.1 128.2 773.7 126.3 778.4 125.4 783.2 125.6 787.7 126.7 791.9 128.7 795.4 131.4 798.3 134.8 800.3 138.7 801.5 142.8 801.8 147.0 801.2 151.0 799.8 154.8 797.7 158.2 795.0 161.0 791.8 163.1 788.3 164.4 784.7 165.0 781.1 164.9 777.7 163.9 774.7 162.4 772.1 160.3 770.0 157.7 768.6 154.8 767.8 151.8 767.7 148.8 768.2 145.8 769.3 143.1 770.9 140.8 772.9 138.9 775.2 137.5 777.6 136.6 780.1 136.3 782.6 136.5 784.9 137.2 786.9 138.4 788.6 139.9 789.9 141.6 790.7 143.6 791.1 145.6 791.1 147.5 790.7 149.4 789.9 151.0 788.8 152.4 787.5 153.5 786.1 154.2 784.5 154.6 783.1 154.7 781.7 154.5 780.4 153.9 779.4 153.2 778.5 152.3 778.0 151.3 777.7 150.2 777.6 149.2 777.7 148.2 778.1 147.4 778.6 146.7 779.2 146.2 779.8 145.8 780.5 145.7 781.1 145.7 781.7 145.8 782.1 146.1 782.4 146.4 782.6 146.8 782.7 147.1 782.7 147.5 782.6 147.7 782.4 147.9 782.2 148.0 782.0 148.0"/><path class="main" d="M424 72H384L352 40H310l-5-9-10 18-10-18-10 18-10-18-10 18-5-9H0M424 128H384L352 160H0M816 100H870L910 60H1010M1070 60H1240M870 100L910 140H1240M1010 60a30 30 0 1 0 60 0a30 30 0 1 0-60 0M424 72H478l5-9 10 18 10-18 10 18 10-18 10 18 5-9H572M424 128H500M512 128H572M690 100H816"/><path class="pulse" d="M352 40L384 72H478l5-9 10 18 10-18 10 18 10-18 10 18 5-9H572M352 160L384 128H500M512 128H572M690 100H816" pathLength="100"/><path class="main shape" d="M572 48H622A52 52 0 0 1 622 152H572Z"/><circle class="open" cx="682" cy="100" r="8"/><circle class="open" cx="604" cy="6" r="5"/><circle class="open" cx="636" cy="6" r="5"/><circle class="open" cx="320" cy="82" r="5"/><circle class="node" cx="80" cy="40" r="4"/><circle class="node" cx="150" cy="160" r="4"/><circle class="node" cx="220" cy="40" r="4"/><circle class="node" cx="300" cy="160" r="4"/><circle class="node" cx="870" cy="100" r="4"/><circle class="node" cx="1130" cy="60" r="4"/><circle class="node" cx="1130" cy="140" r="4"/><circle class="node" cx="960" cy="140" r="4"/><circle class="node" cx="1190" cy="60" r="4"/><circle class="node" cx="1190" cy="140" r="4"/><circle class="node" cx="740" cy="100" r="4"/><circle class="green" cx="424" cy="72" r="7"/><circle class="green" cx="424" cy="128" r="7"/><circle class="green" cx="816" cy="100" r="7"/></svg>
+</div>
+<section aria-labelledby="sound">
+  <h2 id="sound">How we made the math sound</h2>
+  <p>The first version made forecasts too easily. We audited it in October 2026 and changed these things:</p>
+  <ol role="list">
+    <li><h3>Keep the clocks apart</h3><p>When votes were counted, posted, downloaded and reported are four different times. Downloading an old file again does not make it new.</p></li>
+    <li><h3>Never match races by name alone</h3><p>Two files can use one name for different things. In the August primary, 244 guessed matches became 298 separate records.</p></li>
+    <li><h3>Unknown is not zero</h3><p>If nobody has said how many votes are left, the tool says “unknown”. It also flags files that do not add up.</p></li>
+    <li><h3>Count new votes once</h3><p>A correction, a recount or a repeated file is not a new batch of votes, so it cannot count as fresh evidence.</p></li>
+    <li><h3>Use whole votes, not a shortcut curve</h3><p>To estimate a chance, the tool adds up every possible split of the votes to come. We checked that sum against 1,080 exact answers and 16 from separate software.</p></li>
+    <li><h3>Ask for a second opinion</h3><p>A separate AI reviewer, not a human expert, found two faults in how new batches were recognized. We fixed both. The repair then passed 28 new cases and all 179 tests.</p></li>
+    <li><h3>Hold back when evidence is missing</h3><p>One failed check is enough to withhold a forecast. Every race in the current reports has its forecast withheld.</p></li>
+  </ol>
+</section>
+
+<section aria-labelledby="unproven">
+  <h2 id="unproven">What is not proven yet</h2>
+  <p>The arithmetic is checked. The forecasts are not. To prove them, we would need past counts, with the votes left as known at the time, and the final results to compare. We have not found a complete set.</p>
+  <p>So the tool is an experiment. It reports counts. It does not predict winners.</p>
+  <ul class="links">
+    <li><a href="https://github.com/dlworrell/code-noodling/blob/main/election-analysis/docs/engineering/audit-acceptance/INDEPENDENT-REVIEW-ACCEPTANCE.md">Read the audit result</a></li>
+    <li><a href="https://github.com/dlworrell/code-noodling/blob/main/election-analysis/docs/engineering/ADR-004-scientific-evidence-contract.md">Read the evidence rules</a></li>
+    <li><a href="https://github.com/dlworrell/code-noodling/blob/main/election-analysis/reports/washington/2026-11-03/election-analysis.md">Open the Washington report</a></li>
+    <li><a href="../index.html#projects">Replay the count on the main page</a></li>
+  </ul>
+</section>
+</main>
+<footer>
+  <p>Vote totals: Washington Secretary of State, <a href="https://results.votewa.gov/results/public/washington">results.votewa.gov</a>, saved from November 3 to December 3, 2026.</p>
+  <p>© 2026 Just a Geek, LLC. The election tool is open source under the Apache 2.0 license.</p>
+</footer>
+</body>
+</html>

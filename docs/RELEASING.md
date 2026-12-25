@@ -56,10 +56,18 @@ one into `main` whose head is not `fitment`.
    deploy**. Only then is the `v<version>` tag created on the tested commit,
    with a GitHub release and generated notes.
 
-The workflow refuses, before anything is published, when it is run from any
-branch but `main`, when the version is malformed, when the tag already exists
-(release tags are immutable), or when any check on `main`'s head has not
-passed.
+The workflow refuses before publishing if:
+
+- it was dispatched from a branch other than `main`, or the version is malformed;
+- the release tag already exists, or `git ls-remote` fails and cannot establish
+  whether it exists. The workflow does not treat a failed lookup as an absent
+  tag. If the lookup failed, resolve the network or access error and rerun;
+- a check run on the selected `main` commit is incomplete or did not conclude
+  `success`, `neutral`, or `skipped`; a latest commit status is not
+  `success` (including `pending`); or no independent check runs or commit
+  statuses are available. The Release workflow's own check runs are excluded
+  by run ID. Wait for pending checks or statuses, resolve failures, and then
+  rerun the Release workflow.
 
 ## One-time setup: the `release` environment
 
