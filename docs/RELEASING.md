@@ -46,6 +46,7 @@ one into `main` whose head is not `fitment`.
    `major` fitment issue is open.
 4. **Release candidate.** When the `fitment` check passes, AEMS opens the
    release candidate pull request `fitment` → `main`. The owner merges it.
+   Merging it also publishes the website, as described below.
 5. **Publish.** The owner runs the **Release** workflow
    (`.github/workflows/release.yml`) on `main`:
    [Actions → Release → Run workflow](https://github.com/dlworrell/Just-a-Geek-LLC/actions/workflows/release.yml),
@@ -68,6 +69,44 @@ The workflow refuses before publishing if:
   statuses are available. The Release workflow's own check runs are excluded
   by run ID. Wait for pending checks or statuses, resolve failures, and then
   rerun the Release workflow.
+
+## Publishing the website
+
+Every change to `main` runs the **Publish website** workflow
+(`.github/workflows/publish-site.yml`). Merging the release candidate is the
+approval, and the version tag in steps 5 and 6 is separate. The workflow runs the
+site tests, then `tools/publish_site.py`:
+
+- connects to the host by FTP over TLS and refuses an unencrypted or
+  unrecognised server;
+- reads every live file and uploads only those that differ from `public/`. Each
+  upload is read back and compared before it replaces the live file;
+- never deletes a live file. Remove a retired page by hand in cPanel;
+- never changes the live `.htaccess`, where cPanel keeps its own lines. When
+  `public/.htaccess` changes, the run warns, and the owner copies the rules in.
+
+`main` is the source of the site. A file uploaded by hand is replaced at the next
+run unless the same change is on `main`.
+
+If a run fails, GitHub emails the person who merged. Open the run, read the red
+line, then choose **Re-run failed jobs**. Running it again is always safe. A failed run
+also holds the Release workflow until it passes. To undo a publish, revert the
+change through the same three branches, or upload the older file in cPanel and
+then revert.
+
+### One-time setup: the `website` environment
+
+1. In cPanel, under **FTP Accounts**, add an account whose directory is exactly
+   `public_html`, with its own strong password.
+2. In <https://github.com/dlworrell/Just-a-Geek-LLC/settings/environments>, make an
+   environment named `website`. Under **Deployment branches and tags**, allow only
+   `main`.
+3. In that environment, add the secrets `FTP_USERNAME` (the full name, such as
+   `name@just-a-geek.com`) and `FTP_PASSWORD`.
+
+To change the password, change it in cPanel and then in the secret. If GoDaddy moves
+the account to another data centre, the certificate name in the workflow
+(`FTP_TLS_NAME`) must change too.
 
 ## One-time setup: the `release` environment
 
