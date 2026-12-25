@@ -24,6 +24,8 @@ import urllib.request
 
 PUBLIC = pathlib.Path(__file__).resolve().parent.parent / "public"
 SITE = "https://just-a-geek.com/"
+WEB_ROOT = "public_html"
+SITE_MARK = b"<title>Just a Geek, LLC</title>"
 KEEP_LIVE = ".htaccess"
 SUFFIX = ".publishing"
 ATTEMPTS = 3
@@ -65,6 +67,24 @@ def read(ftp, name):
     return data.getvalue()
 
 
+def enter_site(ftp):
+    """Go to the live site's folder, or stop when it can't be recognised.
+
+    An account may start in public_html or in the folder that holds it. Every
+    later name is relative to this folder, so nothing outside it is touched.
+    """
+    try:
+        ftp.cwd(WEB_ROOT)
+    except ftplib.error_perm as error:
+        if not str(error).startswith("550"):
+            raise
+    if SITE_MARK not in (read(ftp, "index.html") or b""):
+        raise PublishError(
+            "The FTP account does not open in public_html or the folder above it, or the "
+            "home page there is not this site's. Nothing was uploaded. Check the "
+            "account's directory in cPanel.")
+
+
 def make_folders(ftp, name):
     for folder in reversed(pathlib.PurePosixPath(name).parents[:-1]):
         try:
@@ -90,10 +110,7 @@ def site_files(public):
 
 def publish(ftp, public, log=print):
     """Make the live files match public. Returns (changed names, warnings)."""
-    if read(ftp, "index.html") is None:
-        raise PublishError(
-            "No index.html where this FTP account starts, so it is not pointed at "
-            "public_html. Nothing was uploaded. Fix the account's directory in cPanel.")
+    enter_site(ftp)
     changed = []
     for name in site_files(public):
         data = (public / name).read_bytes()

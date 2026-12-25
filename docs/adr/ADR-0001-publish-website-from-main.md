@@ -19,9 +19,9 @@ the website. Version tags and GitHub releases keep their separate approval.
 Each change to `main` runs the site tests, checks that the commit is still the
 head of `main`, and uploads the files that differ over FTP with verified TLS.
 Each upload is read back before it replaces the live file. The job never deletes
-a live file or changes the live `.htaccess`. The FTP account reaches only
-`public_html`, and its sign-in is kept in a GitHub environment that only `main`
-may use.
+a live file or changes the live `.htaccess`. The job works
+only inside `public_html`, and stops if this site's home page is not there. The
+FTP sign-in is kept in a GitHub environment that only `main` may use.
 
 ## Alternatives
 
@@ -36,4 +36,6 @@ may use.
 - A run that fails partway leaves some files new and some old until it is run
   again. It also holds the Release workflow.
 - The owner removes retired pages and copies `.htaccess` changes by hand.
+- If the FTP account opens above `public_html`, a leaked sign-in could reach the rest
+  of the hosting account. Limiting the account to `public_html` removes that risk.
 - Setup and recovery are in [Publishing the website](../RELEASING.md#publishing-the-website).

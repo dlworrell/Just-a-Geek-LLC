@@ -80,6 +80,7 @@ site tests, then `tools/publish_site.py`:
 
 - connects to the host by FTP over TLS and refuses an unencrypted or
   unrecognised server;
+- stops unless the folder it opens holds this site's home page;
 - reads every live file and uploads only those that differ from `public/`. Each
   upload is read back and compared before it replaces the live file;
 - never deletes a live file. Remove a retired page by hand in cPanel;
@@ -99,7 +100,9 @@ then revert.
 ### One-time setup: the `website` environment
 
 1. In cPanel, under **FTP Accounts**, add an account whose directory is exactly
-   `public_html`, with its own strong password.
+   `public_html`, with its own strong password. An account that opens in the folder
+   above also works: the job goes into `public_html` and touches nothing else. Its
+   sign-in could reach the rest of the hosting account, though, so `public_html` is safer.
 2. In <https://github.com/dlworrell/Just-a-Geek-LLC/settings/environments>, make an
    environment named `website`. Under **Deployment branches and tags**, allow only
    `main`.
