@@ -93,7 +93,10 @@ run unless the same change is on `main`.
 If a run fails, GitHub emails the person who merged. Open the run, read the red
 line, then choose **Re-run failed jobs**. Running it again is safe: a run
 for an older commit uploads nothing once `main` has moved on. A failed run
-also holds the Release workflow until it passes. To undo a publish, revert the
+also holds the Release workflow until it passes. A run removes its own temporary
+file when an upload arrives damaged. If the connection drops first, a file whose name
+ends in `.publishing` can stay in `public_html`. The next run that uploads the same file
+replaces it; otherwise delete it in cPanel. To undo a publish, revert the
 change through the same three branches, or upload the older file in cPanel and
 then revert.
 

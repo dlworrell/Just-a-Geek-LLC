@@ -6,7 +6,8 @@ Catalyst-File-ID: urn:uuid:81bc1d93-ab87-43ed-a66e-95247b4477c8
 -->
 
 # Just-a-Geek-LLC
-Website code base
+Website code base. The [charter](docs/charter.md) says what the site is for, and
+[hosting.md](docs/hosting.md) where it runs.
 
 ## The page
 
@@ -68,7 +69,8 @@ Only commits on a repository's default branch count.
 
 `node --test tests/site_test.mjs` (Node 22) checks the Braille and binary, the
 phonon model against the Wolfram notebook and the paper's formulas, and the
-catch-up number against the ten recorded counts.
+catch-up number against the ten recorded counts. It also checks every page
+against [the preview's list](docs/preview.md).
 
 `python3 tests/publish_test.py` checks the uploader against a pretend host.
 

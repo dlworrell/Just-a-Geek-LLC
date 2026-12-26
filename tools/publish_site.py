@@ -8,7 +8,7 @@ Reads each live file, and uploads only those that differ from the repository.
 An upload goes to a temporary name, is read back and compared, and only then
 takes the place of the live file, so visitors never see half a file.
 
-It never deletes a live file and never changes the live .htaccess, because
+It deletes only its own temporary files, never a live file, and it never changes the live .htaccess, because
 cPanel keeps its own lines there. It warns when the two have drifted apart.
 
 Needs FTP_HOST, FTP_TLS_NAME, FTP_USERNAME and FTP_PASSWORD in the environment.
@@ -97,6 +97,10 @@ def replace(ftp, name, data):
     temporary = name + SUFFIX
     ftp.storbinary(f"STOR {temporary}", io.BytesIO(data))
     if read(ftp, temporary) != data:
+        try:
+            ftp.delete(temporary)
+        except ftplib.error_perm:
+            pass  # The upload is the problem to report. The next run writes over it.
         raise OSError(f"{name} arrived damaged; the live copy was left alone")
     ftp.rename(temporary, name)
 
