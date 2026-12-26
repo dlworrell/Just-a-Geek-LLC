@@ -113,3 +113,24 @@ test("the catch-up number is the smallest that passes, at every recorded count",
     else assert.equal(needs(lead, left), least, when);
   }
 });
+
+/* ---------- Shared asset cache key (#43) ---------- */
+test("all published asset cache keys match the documented version", () => {
+  const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
+  const version = readme.match(/recordings end in `\?v=(\d+)`/)?.[1];
+  assert.ok(Number(version) >= 5, "the previous v=4 cache key must not be reused");
+  const files = [
+    "index.html", "about/index.html", "elections/index.html",
+    "phonons/index.html", "phonons/explained.html", "phonons/paper.html",
+    "phonons/walkthrough.html", "styles.css", "activity.js", "phonons/phonons.js",
+  ];
+  for (const file of files) {
+    const versions = [...read(file).matchAll(/\bv=(\d+)\b/g)].map((m) => m[1]);
+    assert.ok(versions.length, `${file} must retain its asset cache key`);
+    assert.ok(versions.every((v) => v === version), `${file} has a stale or mixed asset cache key`);
+  }
+  const generator = readFileSync(new URL("../papers/pseudochiral-phonons/build_html.py", import.meta.url), "utf8");
+  const generatedVersions = [...generator.matchAll(/\bv=(\d+)\b/g)].map((m) => m[1]);
+  assert.ok(generatedVersions.length === 4 && generatedVersions.every((v) => v === version),
+    "the paper generator must emit the same cache key as the deployed page");
+});
