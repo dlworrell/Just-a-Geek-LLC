@@ -474,7 +474,7 @@ const VIEWS = [
   /* One recording per view, in the same voice as the film and the explanation. */
   const voice = new Audio();
   voice.preload = "none";
-  let version = "v=4";
+  let version = "v=5";
   $("speech").hidden = false;
   $("speak").addEventListener("click", () => {
     voice.src = `voice/view-${n + 1}.mp3?${version}`;
