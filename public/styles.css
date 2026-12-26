@@ -5,10 +5,10 @@ SPDX-License-Identifier: Apache-2.0
 */
 /* Card colours on warm off-white. Green and olive are for marks only, never for text on it.
    Set for dyslexic readers: upright letters, left-aligned lines of 65 characters or so, 1.6 spacing. */
-@font-face{font-family:"Atkinson Hyperlegible Next";font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-400-normal.woff2?v=4) format("woff2")}
-@font-face{font-family:"Atkinson Hyperlegible Next";font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-700-normal.woff2?v=4) format("woff2")}
-@font-face{font-family:"Atkinson Hyperlegible Mono";font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-mono-latin-400-normal.woff2?v=4) format("woff2")}
-@font-face{font-family:"Archivo Expanded";font-weight:900;font-display:swap;src:url(fonts/archivo-expanded-black-latin.woff2?v=4) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-400-normal.woff2?v=5) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-700-normal.woff2?v=5) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible Mono";font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-mono-latin-400-normal.woff2?v=5) format("woff2")}
+@font-face{font-family:"Archivo Expanded";font-weight:900;font-display:swap;src:url(fonts/archivo-expanded-black-latin.woff2?v=5) format("woff2")}
 
 :root{
   color-scheme:light;

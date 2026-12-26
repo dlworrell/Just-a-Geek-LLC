@@ -12,8 +12,9 @@ Website code base
 
 `public/` is the whole site: static HTML, CSS and JavaScript with no build step.
 The browser makes no outside requests. To preview it, run `python3 -m http.server -d public`
-and open <http://localhost:8000>. To publish it, copy the contents of `public/`
-into the web root (`public_html` on cPanel).
+and open <http://localhost:8000>. The Publish
+website workflow uploads it to just-a-geek.com whenever `main` changes. See
+[Publishing the website](docs/RELEASING.md#publishing-the-website).
 
 The Archivo and Atkinson Hyperlegible fonts in `public/fonts/` are under the
 [SIL Open Font License 1.1](LICENSES/OFL-1.1.txt).
@@ -21,8 +22,9 @@ The Archivo and Atkinson Hyperlegible fonts in `public/fonts/` are under the
 Accessibility rules to keep:
 
 - Text meets WCAG 2.2 AA contrast. Never put white text on the card's green or olive.
-- Links to scripts, styles, fonts and recordings end in `?v=4`. Raise the number everywhere when one of those files changes, so nobody keeps an old copy.
-- A control's spoken name is its visible label, so voice control can find it.
+- Links to scripts, styles, fonts and recordings end in `?v=5` in this tree. Raise the number everywhere when one of those files changes, so nobody keeps an old copy. Update 05 used `?v=4`; this change prepares `?v=5` for the next deployment.
+- A control's spoken name is its visible label, so voice control can find it. The one exception is the logo button on the main page, below.
+- Pressing the logo turns its paint yellow until the next press. The button covers the drawing, so it has no visible words. Its spoken name and tooltip are "Paint the logo", and `aria-pressed` tells screen readers its state. It is decoration: nothing else depends on it. It works from the keyboard, is hidden without JavaScript, and changes colour at once under the reduced-motion setting. The colours still change in forced-colours mode.
 - The drawing animates once on load, and not at all under the reduced-motion setting.
 - `logo-canvas.webp` and `logo-floor.webp` are the canvas drop cloths in the logo. Both were computer-generated for this site, and no photograph was used.
 - Text is set for dyslexic readers: Atkinson Hyperlegible Next, left-aligned, 1.6
@@ -68,5 +70,7 @@ Only commits on a repository's default branch count.
 phonon model against the Wolfram notebook and the paper's formulas, and the
 catch-up number against the ten recorded counts.
 
+`python3 tests/publish_test.py` checks the uploader against a pretend host.
+
 `php tests/activity_test.php` (PHP 8) checks its caching, retries and counting without
-contacting GitHub. The Site tests workflow runs both on every pull request.
+contacting GitHub. The Site tests workflow runs all three on every pull request.
