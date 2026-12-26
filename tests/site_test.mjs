@@ -6,9 +6,15 @@
 // modules, so each test runs the part of the file between two of its own
 // headings, exactly as published. Run: node --test tests/site_test.mjs
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
+import { join, posix, relative } from "node:path";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 
+const published = readdirSync(new URL("../public/", import.meta.url), { recursive: true, withFileTypes: true })
+  .filter((entry) => entry.isFile())
+  .map((entry) => relative(fileURLToPath(new URL("../public/", import.meta.url)), join(entry.parentPath, entry.name)).replaceAll("\\", "/"))
+  .sort();
 const read = (name) => readFileSync(new URL(`../public/${name}`, import.meta.url), "utf8");
 function part(name, from, to, give, inputs = {}) {
   const text = read(name);
@@ -119,18 +125,68 @@ test("all published asset cache keys match the documented version", () => {
   const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
   const version = readme.match(/recordings end in `\?v=(\d+)`/)?.[1];
   assert.ok(Number(version) >= 5, "the previous v=4 cache key must not be reused");
-  const files = [
-    "index.html", "about/index.html", "elections/index.html",
-    "phonons/index.html", "phonons/explained.html", "phonons/paper.html",
-    "phonons/walkthrough.html", "styles.css", "activity.js", "phonons/phonons.js",
-  ];
+  const files = published.filter((name) => /\.(html|css|js)$/.test(name));
+  // Every page and every script or style that loads a versioned file must be found.
+  for (const file of ["index.html", "styles.css", "activity.js", "phonons/walkthrough.js"]) assert.ok(files.includes(file), file);
   for (const file of files) {
-    const versions = [...read(file).matchAll(/\bv=(\d+)\b/g)].map((m) => m[1]);
-    assert.ok(versions.length, `${file} must retain its asset cache key`);
+    const text = read(file);
+    const versions = [...text.matchAll(/\bv=(\d+)\b/g)].map((m) => m[1]);
+    if (file.endsWith(".html")) assert.ok(versions.length, `${file} must retain its asset cache key`);
     assert.ok(versions.every((v) => v === version), `${file} has a stale or mixed asset cache key`);
   }
   const generator = readFileSync(new URL("../papers/pseudochiral-phonons/build_html.py", import.meta.url), "utf8");
   const generatedVersions = [...generator.matchAll(/\bv=(\d+)\b/g)].map((m) => m[1]);
   assert.ok(generatedVersions.length === 4 && generatedVersions.every((v) => v === version),
     "the paper generator must emit the same cache key as the deployed page");
+});
+
+/* ---------- What a preview must pass (docs/preview.md) ---------- */
+const pages = published.filter((name) => name.endsWith(".html"));
+const tags = (html, name) => [...html.matchAll(new RegExp(`<${name}\\b[^>]*>`, "g"))].map((m) => m[0]);
+const attribute = (tag, name) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
+
+test("every page has a language, a title, one main landmark, one main heading and a skip link", () => {
+  assert.ok(pages.includes("index.html"));
+  for (const page of pages) {
+    const html = read(page);
+    assert.match(html, /<html lang="[a-z]{2}/, page);
+    assert.match(html, /<title>[^<]+<\/title>/, page);
+    for (const name of ["main", "h1"]) assert.equal(tags(html, name).length, 1, `${page} must have one ${name}`);
+    const skip = tags(html, "a")[0];
+    assert.equal(attribute(skip, "class"), "skip", `${page} must start with its skip link`);
+    assert.equal(attribute(skip, "href"), `#${attribute(tags(html, "main")[0], "id")}`, page);
+  }
+});
+test("every picture has alt text, and every film a spoken name", () => {
+  for (const page of pages) {
+    for (const tag of tags(read(page), "img")) assert.notEqual(attribute(tag, "alt"), undefined, `${page}: ${tag}`);
+    for (const tag of tags(read(page), "video")) assert.ok(attribute(tag, "aria-label") ?? attribute(tag, "aria-labelledby"), `${page}: ${tag}`);
+  }
+});
+test("links and files within the site exist, and nothing loads from another site", () => {
+  for (const page of pages) {
+    const html = read(page);
+    for (const tag of html.match(/<[a-z][^>]*>/g)) for (const name of ["href", "src", "poster"]) {
+      const value = attribute(tag, name);
+      if (value === undefined) continue;
+      if (/^([a-z]+:|\/\/)/.test(value)) {
+        assert.ok(tag.startsWith("<a "), `${page} loads from another site: ${tag}`);
+        continue;
+      }
+      const [path, target] = value.split("#");
+      const file = path ? posix.join(posix.dirname(page), path.split("?")[0]) : page;
+      assert.ok(published.includes(file), `${page}: ${value} does not exist`);
+      if (target) assert.ok(read(file).includes(`id="${target}"`), `${page}: ${value} has no target`);
+    }
+  }
+});
+test("every page and font states its license", () => {
+  for (const page of pages) {
+    assert.match(read(page), /SPDX-FileCopyrightText: \S/, page);
+    assert.match(read(page), /SPDX-License-Identifier: \S/, page);
+  }
+  const license = readFileSync(new URL("../LICENSES/OFL-1.1.txt", import.meta.url), "utf8");
+  const fonts = published.filter((name) => /\.(woff2?|ttf|otf)$/.test(name));
+  assert.ok(fonts.length);
+  for (const font of fonts) assert.match(license, new RegExp(posix.basename(font).split("-")[0], "i"), font);
 });

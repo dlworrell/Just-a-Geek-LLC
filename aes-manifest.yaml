@@ -1,0 +1,40 @@
+# Repository manifest (AES-003). Governance: dlworrell/Catylist.
+manifest_version: 1.0.0
+
+repository:
+  id: Just-a-Geek-LLC
+  name: Just-a-Geek-LLC
+  full_name: dlworrell/Just-a-Geek-LLC
+  owner: dlworrell
+  class: organizational
+  role: company-website-and-administrative-documents
+  ownership: organizational
+  lifecycle: active
+  primary_branch: main
+  issue_tracker: https://github.com/dlworrell/Just-a-Geek-LLC/issues
+
+documentation:
+  authority: local
+  roots:
+    - README.md
+    - docs
+    - papers
+
+governance:
+  authority_repository: dlworrell/Catylist
+  inventory_revision: 1
+  standards_repository: dlworrell/AES
+  managed_by: dlworrell/AEMS
+
+standards:
+  applicable:
+    - AES-002
+    - AES-003
+    - AES-BLD-001
+    - AES-DEV-001
+    - AES-SEC-001
+    - AES-SEC-003
+
+project_zero:
+  state: METADATA
+  accepted_deferrals: []

@@ -7,6 +7,7 @@ import ftplib
 import io
 import os
 import pathlib
+import ssl
 import sys
 import tempfile
 import unittest
@@ -22,8 +23,8 @@ OLD, NEW = (site.SITE_MARK + word for word in (b"old page", b"new page"))
 class Host:
     """Holds files in memory and refuses what a real FTP server refuses."""
 
-    def __init__(self, files, damage=False):
-        self.files, self.damage = dict(files), damage
+    def __init__(self, files, damage=False, keeps=False):
+        self.files, self.damage, self.keeps = dict(files), damage, keeps
         self.folders = {str(p) for f in files for p in pathlib.PurePosixPath(f).parents}
         self.folders.add(".")
         self.renamed = []
@@ -35,7 +36,8 @@ class Host:
         if not inside:
             raise ftplib.error_perm("550 No such folder")
         self.outside = {f: d for f, d in self.files.items() if f not in inside}
-        self.__init__({f.removeprefix(name + "/"): d for f, d in inside.items()}, self.damage)
+        self.__init__({f.removeprefix(name + "/"): d for f, d in inside.items()},
+                      self.damage, self.keeps)
 
     def retrbinary(self, command, write):
         name = command.removeprefix("RETR ")
@@ -55,6 +57,11 @@ class Host:
         if str(pathlib.PurePosixPath(name).parent) not in self.folders:
             raise ftplib.error_perm("550 No such folder")
         self.folders.add(name)
+
+    def delete(self, name):
+        if self.keeps:
+            raise ftplib.error_perm("550 Permission denied")
+        del self.files[name]
 
     def rename(self, old, new):
         self.files[new] = self.files.pop(old)
@@ -116,11 +123,15 @@ class Publish(unittest.TestCase):
             self.assertEqual(host.renamed, [])
 
     def test_a_damaged_upload_leaves_the_live_file_alone(self):
-        host = Host(self.live, damage=True)
-        with self.assertRaises(OSError):
-            self.run_publish(host)
-        self.assertEqual(host.files["index.html"], OLD)
-        self.assertEqual(host.renamed, [])
+        for keeps in (False, True):
+            host = Host(self.live, damage=True, keeps=keeps)
+            with self.assertRaisesRegex(OSError, "arrived damaged"):
+                self.run_publish(host)
+            left = {n: d for n, d in host.files.items() if not n.endswith(site.SUFFIX)}
+            self.assertEqual(left, self.live)
+            # The damaged copy is removed too, unless the host refuses.
+            self.assertEqual(len(host.files) - len(left), int(keeps))
+            self.assertEqual(host.renamed, [])
 
     def test_missing_sign_in_fails_with_a_plain_message(self):
         output = io.StringIO()
@@ -134,6 +145,79 @@ class Publish(unittest.TestCase):
         self.assertNotIn(".htaccess", names)
         # The next run knows the live site by this title. Change both together.
         self.assertIn(site.SITE_MARK, (site.PUBLIC / "index.html").read_bytes())
+
+
+class Main(unittest.TestCase):
+    """main() tries again after a dropped connection, and only then."""
+
+    def run_main(self, *connections, published=(["index.html"], [])):
+        output = io.StringIO()
+        with mock.patch.object(site, "connect", side_effect=connections) as connect, \
+                mock.patch.object(site, "publish", return_value=published), \
+                mock.patch.object(site, "seen_by_visitors", return_value=True), \
+                mock.patch.object(site.time, "sleep") as sleep, \
+                mock.patch.dict(os.environ, {}, clear=True), \
+                contextlib.redirect_stdout(output):
+            code = site.main()
+        return code, connect.call_count, [c.args[0] for c in sleep.call_args_list], output.getvalue()
+
+    def test_tries_again_after_a_dropped_connection(self):
+        for error in (OSError("reset"), EOFError(), ftplib.error_temp("421 Busy")):
+            code, tries, waits, output = self.run_main(error, mock.MagicMock())
+            self.assertEqual((code, tries, waits), (0, 2, [10]))
+            self.assertIn("This run changed 1.", output)
+            self.assertNotIn("::error::", output)
+
+    def test_gives_up_after_the_last_attempt(self):
+        code, tries, waits, output = self.run_main(*[OSError("reset")] * site.ATTEMPTS)
+        self.assertEqual((code, tries, waits), (1, 3, [10, 20]))
+        self.assertIn("::error::The live site may be partly updated", output)
+
+    def test_does_not_try_again_when_that_cannot_help(self):
+        for error in (site.PublishError("wrong folder"), ftplib.error_perm("550 No")):
+            code, tries, waits, output = self.run_main(error)
+            self.assertEqual((code, tries, waits), (1, 1, []))
+            self.assertIn("::error::", output)
+
+
+class Certificate(unittest.TestCase):
+    """Both connections check the certificate against tls_name, not the domain."""
+
+    def setUp(self):
+        self.context = mock.MagicMock(protocol=ssl.PROTOCOL_TLS_CLIENT)
+        with mock.patch.object(site.ssl, "create_default_context", return_value=self.context) as make, \
+                mock.patch.object(site.SecureFTP, "connect") as connect:
+            self.ftp = site.SecureFTP("ftp.example.test", "tls.example.test")
+        make.assert_called_once_with()  # The defaults verify the certificate and the name.
+        connect.assert_called_once_with("ftp.example.test", 21)
+
+    def test_the_sign_in_waits_for_a_checked_connection(self):
+        plain, steps = mock.Mock(), []
+        self.ftp.sock = plain
+        self.context.wrap_socket.side_effect = lambda *a, **k: steps.append("TLS") or mock.MagicMock()
+        with mock.patch.object(self.ftp, "voidcmd", side_effect=steps.append), \
+                mock.patch.object(site.ftplib.FTP, "login", lambda *a: steps.append("sign in")):
+            self.ftp.login("name", "word")
+        self.context.wrap_socket.assert_called_once_with(plain, server_hostname="tls.example.test")
+        self.assertEqual(steps, ["AUTH TLS", "TLS", "sign in"])
+
+    def test_a_refused_certificate_stops_the_sign_in(self):
+        self.ftp.sock = mock.Mock()
+        self.context.wrap_socket.side_effect = ssl.SSLCertVerificationError("wrong name")
+        with mock.patch.object(self.ftp, "voidcmd"), \
+                mock.patch.object(site.ftplib.FTP, "login") as login, \
+                self.assertRaises(ssl.SSLCertVerificationError):
+            self.ftp.login("name", "word")
+        login.assert_not_called()
+
+    def test_file_transfers_are_checked_and_resume_the_session(self):
+        control, data = mock.Mock(), mock.Mock()
+        self.ftp.sock, self.ftp._prot_p = control, True
+        with mock.patch.object(site.ftplib.FTP, "ntransfercmd", return_value=(data, 5)):
+            conn, size = self.ftp.ntransfercmd("RETR index.html")
+        self.context.wrap_socket.assert_called_once_with(
+            data, server_hostname="tls.example.test", session=control.session)
+        self.assertEqual((conn, size), (self.context.wrap_socket.return_value, 5))
 
 
 if __name__ == "__main__":
