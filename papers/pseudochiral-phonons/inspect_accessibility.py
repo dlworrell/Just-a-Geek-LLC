@@ -53,8 +53,12 @@ assert root['/MarkInfo']['/Marked']
 xml=ET.fromstring(root['/Metadata'].get_data())
 assert xml.find('.//{http://www.aiim.org/pdfua/ns/id/}part').text=='2'
 assert xml.find('.//{http://www.aiim.org/pdfua/ns/id/}rev').text=='2024'
-report=ET.parse(base/'Validation_PDFUA2.xml').find('.//validationReport')
+validation=ET.parse(base/'Validation_PDFUA2.xml')
+report=validation.find('.//validationReport')
 assert report is not None and report.get('isCompliant')=='true'
+# The report names the veraPDF release that wrote it.
+release=validation.find(".//buildInformation/releaseDetails[@id='core']")
+assert release is not None and release.get('version'), 'veraPDF version missing from its report'
 
 # Documentary supplements must remain byte-exact after compilation.
 supplements={}
@@ -72,7 +76,7 @@ result={
  'source_sha256':hashlib.sha256((base/'Quantum_Multipolar_Magnetism.tex').read_bytes()).hexdigest(),
  'supplementary_files':supplements,
  'pages':len(r.pages),'pdf_version':r.pdf_header,'language':str(root['/Lang']),
- 'validator': 'veraPDF 1.30.2, PDF/UA-2 + Tagged PDF validation profile',
+ 'validator': f"veraPDF {release.get('version')}, PDF/UA-2 + Tagged PDF validation profile",
  'automated_profile_pass':True,'validator_details':report.find('details').attrib,
  'formula_count':len(formulas), 'formula_with_mathml_file':len(formula_details),
  'mathml_subtrees':counts['/math'], 'formula_details':formula_details,
