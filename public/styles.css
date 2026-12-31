@@ -5,10 +5,10 @@ SPDX-License-Identifier: Apache-2.0
 */
 /* Card colours on warm off-white. Green and olive are for marks only, never for text on it.
    Set for dyslexic readers: upright letters, left-aligned lines of 65 characters or so, 1.6 spacing. */
-@font-face{font-family:"Atkinson Hyperlegible Next";font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-400-normal.woff2?v=5) format("woff2")}
-@font-face{font-family:"Atkinson Hyperlegible Next";font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-700-normal.woff2?v=5) format("woff2")}
-@font-face{font-family:"Atkinson Hyperlegible Mono";font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-mono-latin-400-normal.woff2?v=5) format("woff2")}
-@font-face{font-family:"Archivo Expanded";font-weight:900;font-display:swap;src:url(fonts/archivo-expanded-black-latin.woff2?v=5) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-400-normal.woff2?v=6) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-700-normal.woff2?v=6) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible Mono";font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-mono-latin-400-normal.woff2?v=6) format("woff2")}
+@font-face{font-family:"Archivo Expanded";font-weight:900;font-display:swap;src:url(fonts/archivo-expanded-black-latin.woff2?v=6) format("woff2")}
 
 :root{
   color-scheme:light;
@@ -135,6 +135,9 @@ main>.gate{margin:var(--gap) var(--gutter) 0}
 .gate svg .pulse{stroke:none}
 .gate svg text{fill:var(--navy);stroke:none;font:700 23px var(--text)}
 nav ul{display:flex;flex-wrap:wrap;gap:4px 32px;padding:12px var(--gutter) 0}
+/* On the inner pages the header already has the side margins. */
+body>header:not(.hero)>.menu ul{padding:0}
+.menu [aria-current]{text-decoration:underline var(--green) 5px}
 nav a{display:inline-block;padding:10px 0;color:inherit;font-weight:700;text-underline-offset:6px}
 [tabindex="-1"]:focus{outline:0}
 
@@ -156,6 +159,8 @@ input{flex:1;min-height:50px;padding:6px 2px;border:0;border-bottom:1.5px solid 
 #reveal{display:grid;gap:20px;justify-items:start}
 #details{display:grid;gap:14px}
 #details a{color:inherit;font-size:clamp(1rem,4.4vw,1.5rem);text-underline-offset:6px;text-decoration-thickness:1px;display:inline-block;padding:8px 0;overflow-wrap:anywhere}
+footer details{flex-basis:100%;max-width:65ch}
+footer summary{display:inline-block;padding:10px 0;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:6px}
 footer{background:var(--blue);color:var(--paper);padding:0 var(--gutter) 48px;display:flex;flex-wrap:wrap;gap:8px 48px;justify-content:space-between;font-size:1rem}
 
 .play{display:flex;flex-wrap:wrap;gap:12px}
@@ -168,6 +173,16 @@ footer{background:var(--blue);color:var(--paper);padding:0 var(--gutter) 48px;di
 .kernel p{max-width:65ch}
 .kernel .row{flex-wrap:wrap}
 .kernel input{flex:0 1 8rem}
+/* The workshop chain runs down one wire, and the green node marks the present step. */
+.workshop{grid-column:1/-1;display:grid;gap:14px}
+.workshop ol{margin:10px 0 0;padding:0;list-style:none}
+.workshop li{position:relative;display:grid;gap:4px;padding:0 0 28px 44px;border-left:2px solid var(--navy);margin-left:11px}
+.workshop li:last-child{padding-bottom:0}
+.workshop li::before{content:"";position:absolute;left:-12px;top:2px;width:22px;height:22px;border:2px solid var(--navy);border-radius:50%;background:var(--paper)}
+.workshop [aria-current]::before{background:var(--green);outline:2px solid var(--navy);outline-offset:4px}
+.where{font-weight:700}
+.workshop [aria-current] .where{justify-self:start;padding:2px 12px;background:var(--navy);color:var(--paper)}
+.workshop p{max-width:65ch}
 #listing{margin:0;padding:0;width:100%;list-style:none}
 #listing li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(20px,4vw,64px);padding:7px 0 7px 20px;border-left:1px solid var(--navy)}
 #listing [aria-current]{border-left:6px solid var(--blue);padding-left:15px;font-weight:700}

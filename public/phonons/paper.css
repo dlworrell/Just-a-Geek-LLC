@@ -6,9 +6,9 @@ SPDX-License-Identifier: Apache-2.0
 /* Loads after phonons.css, for the paper only. */
 h1{font-size:clamp(1.5rem,5vw,3.5rem)}
 h3{font-size:1.25rem}
-header nav{display:grid;gap:8px;padding-top:24px}
-header nav ul{display:grid;gap:0;padding:0}
-header nav a{padding:8px 0}
+header nav:not(.menu){display:grid;gap:8px;padding-top:24px}
+header nav:not(.menu) ul{display:grid;gap:0;padding:0}
+header nav:not(.menu) a{padding:8px 0}
 .reading main ul,.refs{margin:0;padding-left:1.4em;list-style:disc;display:grid;gap:12px}
 .refs{list-style:decimal;overflow-wrap:anywhere}
 .reading section section{padding-top:32px}
@@ -21,3 +21,6 @@ header nav a{padding:8px 0}
 img{max-width:100%;height:auto}
 @media print{.wide{overflow:visible}.wide table{min-width:0}}
 @media(max-width:360px){p math,li math{font-size:.82em}}
+mtd.left{text-align:left}
+mtd.center{text-align:center}
+mtd.right{text-align:right}
