@@ -1,0 +1,64 @@
+/*
+SPDX-FileCopyrightText: Donovan Worrell
+
+SPDX-License-Identifier: Apache-2.0
+*/
+/* Loads after ../about/about.css. */
+/* Each folder is a tab with its first picture. An open folder takes the full width. */
+.art{padding:var(--gap) var(--gutter) 0;display:grid;gap:20px}
+.folders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}
+.folder{border:1px solid var(--navy)}
+.folder[open]{grid-column:1/-1}
+.folder summary{display:grid;cursor:pointer;list-style:none}
+.folder summary::-webkit-details-marker{display:none}
+.folder summary img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.folder[open] summary img{display:none}
+.tab{display:flex;flex-wrap:wrap;gap:0 12px;justify-content:space-between;align-items:baseline;padding:14px 18px}
+.tab strong{font:900 1.25rem/1.3 var(--head)}
+.folder[open] .tab{background:var(--navy);color:var(--paper)}
+.folder[open] .tab::after{content:"Close folder";font-weight:700}
+.folder summary:is(:hover,:focus-visible) .tab{background:var(--tangerine);color:var(--navy)}
+.folder>p{padding:20px 18px 0}
+.pieces{columns:3 17rem;column-gap:16px;padding:18px}
+.pieces li{break-inside:avoid;padding-bottom:20px}
+/* The title comes first in the code, so speech and Braille give the name, then the description.
+   The link covers its picture, so a press anywhere on it opens the picture. */
+.pieces figure{position:relative;gap:8px}
+.pieces figcaption{order:1}
+.pieces a::after{content:"";position:absolute;inset:0}
+.pieces a:focus-visible{outline:0}
+.pieces a:focus-visible::after{outline:3px solid var(--navy);outline-offset:4px}
+.pieces img,.pieces video{width:100%;height:auto;background:#000}
+.pieces a{text-decoration-thickness:1px}
+.pieces a:is(:hover,:focus-visible){text-decoration:underline var(--tangerine) 5px}
+.films{columns:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:16px 24px}
+.films p{margin-top:8px}
+
+#viewer{width:min(1100px,100vw - 24px);max-width:none;max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--navy);background:var(--paper);color:var(--navy)}
+#viewer::backdrop{background:rgb(0 20 66/.85)}
+#viewer img{width:100%;height:calc(100dvh - 210px);object-fit:contain;background:#fff}
+#viewer .bar{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;padding:16px 20px;background:none;color:inherit;border-top:1px solid var(--navy)}
+.highlights{columns:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 16px;padding:0}
+.highlights li{padding:0}
+.highlights li:nth-child(-n+2){grid-column:span 2}
+.highlights img{aspect-ratio:3/2;object-fit:cover}
+.highlights figcaption span{margin-left:8px}
+@media(max-width:1000px){.folders{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+  .folders{gap:10px}
+  .tab{padding:12px}
+  .tab strong{font-size:1rem}
+  .pieces{padding:12px}
+  .highlights{grid-template-columns:minmax(0,1fr);padding:0}
+  .highlights li:nth-child(n){grid-column:auto}
+  #viewer .button{padding:8px 16px}
+}
+@media print{
+  .art{padding-left:0;padding-right:0}
+  .folders{display:block}
+  .folder{border:0}
+  .folder summary img{display:none}
+  .folder[open] .tab{background:none;color:var(--navy)}
+  .folder[open] .tab::after{content:none}
+  .films video{display:none}
+}

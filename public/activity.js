@@ -7,7 +7,7 @@
 "use strict";
 
 (async () => {
-  const response = await fetch("activity.php?v=5");
+  const response = await fetch("activity.php?v=6");
   if (!response.ok || !response.headers.get("Content-Type")?.includes("json")) return;
   const { as_of, total, days, top } = await response.json();
   if (!total || !top.length) return;

@@ -15,7 +15,7 @@ function show(index) {
   const link = pieces[at];
   image.removeAttribute('src');
   image.src = link.href;
-  image.alt = link.querySelector('img').alt;
+  image.alt = link.closest('figure').querySelector('img').alt;
   title.textContent = link.textContent;
   count.textContent = `${at + 1} of ${pieces.length}`;
 }

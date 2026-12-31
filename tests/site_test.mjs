@@ -157,6 +157,25 @@ test("every page has a language, a title, one main landmark, one main heading an
     assert.equal(attribute(skip, "href"), `#${attribute(tags(html, "main")[0], "id")}`, page);
   }
 });
+test("every page has the main menu in its header, with About Me and Gallery", () => {
+  for (const page of pages) {
+    const html = read(page);
+    const header = html.slice(html.indexOf("<header"), html.indexOf("</header>"));
+    const menu = header.match(/<nav class="menu" aria-label="Main">.*?<\/nav>/s)?.[0];
+    assert.ok(menu, `${page} needs the main menu in its header`);
+    for (const [name, target] of [["About Me", "about/index.html"], ["Gallery", "gallery/index.html"]]) {
+      const link = menu.match(new RegExp(`<a ([^>]*)>${name}</a>`))?.[0];
+      assert.ok(link, `${page}: ${name}`);
+      assert.equal(posix.join(posix.dirname(page), attribute(link, "href")), target, page);
+      assert.equal(attribute(link, "aria-current"), page === target ? "page" : undefined, page);
+    }
+  }
+});
+test("each folder in the gallery counts its pieces correctly", () => {
+  const folders = [...read("gallery/index.html").matchAll(/<details class="folder".*?<\/details>/gs)].map((m) => m[0]);
+  assert.ok(folders.length);
+  for (const folder of folders) assert.equal(Number(folder.match(/<span>(\d+) (?:pieces|films)</)[1]), folder.match(/<li>/g).length);
+});
 test("every picture has alt text, and every film a spoken name", () => {
   for (const page of pages) {
     for (const tag of tags(read(page), "img")) assert.notEqual(attribute(tag, "alt"), undefined, `${page}: ${tag}`);

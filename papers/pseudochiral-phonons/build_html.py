@@ -193,12 +193,14 @@ def build() -> str:
     text = LH.tostring(page, encoding="unicode", method="html")
     text = text.removeprefix("<div>").removesuffix("</div>")
     text = re.sub(r"\b(Equation|Eq\.)([ \u00a0])\((\d)\)", r'<a href="#eq-\3">\1\2(\3)</a>', text)
+    # The site's security policy blocks inline styles, so alignment goes in classes.
+    text = re.sub(r'style="text-align: (left|center|right)"', r'class="\1"', text)
     return page_around(text, contents)
 
 
 def page_around(text: str, contents: list[tuple[str, str]]) -> str:
     walkthrough = (SITE / "walkthrough.html").read_text(encoding="utf-8")
-    mark = re.search(r'  <a class="mark".*?</a>\n', walkthrough, re.S)[0]
+    mark = re.search(r'  <a class="mark".*?</a>\n  <nav class="menu".*?</nav>\n', walkthrough, re.S)[0]
     title, subtitle = macro("papertitle"), macro("papersubtitle")
     links = "\n".join(f'    <li><a href="#{name}">{label}</a></li>' for name, label in contents)
     return f"""<!DOCTYPE html>
@@ -216,10 +218,10 @@ Made by papers/pseudochiral-phonons/build_html.py. Change the LaTeX, not this fi
 <title>{title} | Just a Geek, LLC</title>
 <meta name="description" content="{subtitle}, by {macro("paperauthor")}.">
 <meta name="theme-color" content="#ead7b5">
-<link rel="icon" href="../icon.svg?v=5" type="image/svg+xml">
-<link rel="stylesheet" href="../styles.css?v=5">
-<link rel="stylesheet" href="phonons.css?v=5">
-<link rel="stylesheet" href="paper.css?v=5">
+<link rel="icon" href="../icon.svg?v=6" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css?v=6">
+<link rel="stylesheet" href="phonons.css?v=6">
+<link rel="stylesheet" href="paper.css?v=6">
 </head>
 <body class="reading">
 <a class="skip" href="#main">Skip to main content</a>
@@ -228,7 +230,7 @@ Made by papers/pseudochiral-phonons/build_html.py. Change the LaTeX, not this fi
   <p>{subtitle}</p>
   <p>By {macro("paperauthor")}, {macro("paperdate")}. Independent study draft. This reviews a theoretical model. Experimental confirmation and device performance are outside its scope.</p>
   <ul class="links">
-    <li><a href="quantum-multipolar-magnetism.pdf">The paper as a PDF (18 pages, 1.5 MB)</a></li>
+    <li><a href="quantum-multipolar-magnetism.pdf">Read the paper (PDF/UA-2 with MathML, 18 pages, 1.5 MB)</a></li>
     <li><a href="listening-edition.pdf">Listening edition, with the mathematics in words (PDF, 17 pages, 0.1 MB)</a></li>
     <li><a href="explained.html">The paper explained for family</a></li>
   </ul>
